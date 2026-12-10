@@ -22,10 +22,37 @@ HARD = {
     "pl": ['w tym artykule', 'w dzisiejszych czasach', 'w dzisiejszym świecie', 'witamy na naszej stronie', 'serdecznie witamy', 'indywidualne podejście', 'szeroki asortyment', 'zespół profesjonalistów', 'odgrywa kluczową rolę', 'odgrywa ważną rolę', 'warto zauważyć', 'warto podkreślić', 'podsumowując', 'rozwiązania szyte na miarę', 'kompleksowe rozwiązania', 'zanurz się w świat', 'przenieś na wyższy poziom', 'nieskończone możliwości', 'świat pełen możliwości', 'bezproblemowe doświadczenie', 'w dynamicznie zmieniającym się świecie', 'twój partner w', 'odkryj świat'],
     "es": ['en este artículo', 'en el mundo actual', 'bienvenidos a nuestra', 'le damos la bienvenida', 'atención personalizada', 'amplia gama de', 'equipo de profesionales', 'juega un papel crucial', 'juega un papel fundamental', 'cabe destacar', 'es importante destacar', 'en conclusión', 'soluciones a medida', 'no busque más', 'sumérgete en el mundo', 'sumérgete en la magia', 'llevar al siguiente nivel', 'lleva tu negocio al siguiente nivel', 'un sinfín de posibilidades', 'sin igual', 'experiencia sin interrupciones', 'en un mundo cada vez más', 'descubre el mundo de', 'tu socio ideal'],
     "fr": ['dans cet article', "dans le monde d'aujourd'hui", 'bienvenue sur notre site', 'nous sommes ravis de vous accueillir', 'approche personnalisée', 'large gamme de', 'équipe de professionnels', 'joue un rôle crucial', 'joue un rôle essentiel', 'il est important de noter', 'il convient de noter', 'en conclusion', 'solutions sur mesure', 'ne cherchez plus', "plongez dans l'univers", 'passer au niveau supérieur', 'une infinité de possibilités', 'expérience fluide', 'dans un monde en constante évolution', "découvrez l'univers de", 'votre partenaire idéal', 'sans égal', 'laissez-vous séduire'],
-    "it": ['in questo articolo', 'nel mondo di oggi', 'benvenuti nel nostro', 'siamo lieti di darvi il benvenuto', 'approccio personalizzato', 'ampia gamma di', 'team di professionisti', 'svolge un ruolo cruciale', 'svolge un ruolo fondamentale', 'è importante notare', 'vale la pena notare', 'in conclusione', 'soluzioni su misura', 'immergiti nel mondo', 'al livello successivo', 'al prossimo livello', 'infinite possibilità', 'esperienza senza interruzioni', 'in un mondo in continua evoluzione', 'scopri il mondo di', 'il tuo partner ideale', 'senza eguali', 'lasciati conquistare'],
-    "pt": ['neste artigo', 'no mundo atual', 'bem-vindo ao nosso', 'bem-vindos ao nosso', 'atendimento personalizado', 'ampla gama de', 'equipe de profissionais', 'equipa de profissionais', 'desempenha um papel crucial', 'desempenha um papel fundamental', 'vale ressaltar', 'é importante notar', 'em conclusão', 'soluções sob medida', 'soluções à medida', 'mergulhe no mundo', 'para o próximo nível', 'infinitas possibilidades', 'um mundo de possibilidades', 'experiência perfeita', 'em um mundo em constante evolução', 'num mundo em constante evolução', 'descubra o mundo de', 'o seu parceiro ideal', 'seu parceiro ideal', 'sem igual'],
-    "nl": ['in dit artikel', 'in de huidige wereld', 'welkom op onze website', 'hartelijk welkom', 'persoonlijke aanpak', 'breed assortiment', 'team van professionals', 'speelt een cruciale rol', 'speelt een belangrijke rol', 'het is belangrijk om op te merken', 'tot slot', 'oplossingen op maat', 'dompel je onder in de wereld', 'naar het volgende niveau', 'eindeloze mogelijkheden', 'een wereld vol mogelijkheden', 'naadloze ervaring', 'in een steeds veranderende wereld', 'ontdek de wereld van', 'uw ideale partner'],
+    "it": ['in questo articolo', 'nel mondo di oggi', 'benvenuti nel nostro', 'siamo lieti di darvi il benvenuto', 'approccio personalizzato', 'ampia gamma di', 'team di professionisti', 'svolge un ruolo cruciale', 'svolge un ruolo fondamentale', 'è importante notare', 'vale la pena notare', 'in conclusione', 'soluzioni su misura', 'immergiti nel mondo', 'infinite possibilità', 'esperienza senza interruzioni', 'in un mondo in continua evoluzione', 'scopri il mondo di', 'il tuo partner ideale', 'senza eguali', 'lasciati conquistare'],
+    "pt": ['neste artigo', 'no mundo atual', 'bem-vindo ao nosso', 'bem-vindos ao nosso', 'atendimento personalizado', 'ampla gama de', 'equipe de profissionais', 'equipa de profissionais', 'desempenha um papel crucial', 'desempenha um papel fundamental', 'vale ressaltar', 'é importante notar', 'em conclusão', 'soluções sob medida', 'soluções à medida', 'mergulhe no mundo', 'infinitas possibilidades', 'um mundo de possibilidades', 'experiência perfeita', 'em um mundo em constante evolução', 'num mundo em constante evolução', 'descubra o mundo de', 'o seu parceiro ideal', 'seu parceiro ideal', 'sem igual'],
+    "nl": ['in dit artikel', 'in de huidige wereld', 'welkom op onze website', 'hartelijk welkom', 'persoonlijke aanpak', 'breed assortiment', 'team van professionals', 'speelt een cruciale rol', 'speelt een belangrijke rol', 'het is belangrijk om op te merken', 'tot slot', 'oplossingen op maat', 'dompel je onder in de wereld', 'eindeloze mogelijkheden', 'een wereld vol mogelijkheden', 'naadloze ervaring', 'in een steeds veranderende wereld', 'ontdek de wereld van', 'uw ideale partner'],
     "tr": ['bu makalede', 'bu yazıda', 'günümüz dünyasında', 'web sitemize hoş geldiniz', 'kişiye özel yaklaşım', 'geniş ürün yelpazesi', 'uzman ekibimiz', 'önemli bir rol oynar', 'kritik bir rol oynar', 'belirtmek gerekir ki', 'sonuç olarak', 'size özel çözümler', 'bir üst seviyeye taşıyın', 'bir üst seviyeye taşı', 'sonsuz olanaklar', 'sonsuz imkanlar', 'kesintisiz deneyim', 'sürekli değişen dünyada', 'dünyasını keşfedin', 'ideal çözüm ortağınız'],
+}
+
+# Следы ИИ с разными формами слов (3.6.2): «unlocks endless possibilities», «lleva cada celebración al siguiente nivel».
+# Только узкие шаблоны: глагол-клише + устойчивое продолжение, .{0,30} между ними, без широких основ.
+HARD_RX = {
+    "en": [r"\bunlock(?:s|ed|ing)? (?:endless|limitless|infinite) possibilities", r"\bunlock(?:s|ed|ing)? the (?:full )?potential",
+           r"\belevat(?:e|es|ed|ing) (?:your|every|each) \w+", r"\b(?:take|takes|took|taking) (?:it|your \w+|every \w+|each \w+) to the next level",
+           r"\bseamless(?:ly)? (?:experience|journey|integration)", r"\bvibrant tapestr(?:y|ies)", r"\bembark(?:s|ed|ing)? on a journey",
+           r"\bdelv(?:e|es|ed|ing) into", r"\bnavigat(?:e|es|ing) the complexit(?:y|ies)"],
+    "de": [r"\bauf(?:s| das) nächste level", r"\btauch(?:en|t|e)? (?:sie |du )?ein in die welt", r"\beine welt (?:voller|an) möglichkeiten",
+           r"\bnahtlose[snmr]? (?:erlebnis|erfahrung)"],
+    "pl": [r"\bprzenie(?:ś|si|sie|siemy|sę|ść) .{0,30}na (?:wyższy|kolejny|następny) poziom", r"\bzanurz(?:cie)? się w (?:świat|świecie)",
+           r"\bnieskończon(?:e|ych) możliwości"],
+    "es": [r"\bllev(?:ar|a|as|amos|an|e|en|ará|aremos)\b.{0,30}al (?:siguiente|próximo) nivel", r"\bsumérge(?:te|nse)? en (?:el mundo|la magia|un mundo)",
+           r"\bun sinfín de (?:posibilidades|opciones)", r"\bexperiencias? sin (?:interrupciones|igual)"],
+    "fr": [r"\b(?:passe[rz]?|passons|emmène[rz]?|emmenons|porte[rz]?|portons)\b.{0,30}au niveau supérieur", r"\bplonge[rz]? dans (?:l'univers|le monde)",
+           r"\bune infinité de possibilités"],
+    "it": [r"\b(?:porta|portare|portate|portano|portiamo|porti|porto)\b.{0,30}al (?:livello successivo|prossimo livello)", r"\bimmerg(?:iti|etevi) nel mondo",
+           r"\binfinite possibilità"],
+    "pt": [r"\blev(?:e|a|ar|amos|am)\b.{0,30}para o próximo nível", r"\bmergulh(?:e|em|ar) no mundo", r"\binfinitas possibilidades"],
+    "nl": [r"\b(?:til|tilt|tillen|breng|brengt|brengen)\b.{0,30}naar (?:het volgende|een hoger) niveau", r"\bdompel (?:je|jezelf|u) onder in de wereld",
+           r"\beindeloze mogelijkheden"],
+    "tr": [r"bir üst seviyeye taşı\w*", r"sonsuz (?:olanak|imkan|imkân)\w*"],
+    "ru": [r"(?:вывести|выведет|выведем|выведите|выводит|выводим)\b.{0,40}на новый уровень", r"погрузи(?:тесь|сь|ться) в (?:мир|атмосферу)",
+           r"безграничны[ех] возможност\w*"],
+    "uk": [r"(?:вивести|виведе|виведемо|виведіть|виводить)\b.{0,40}на новий рівень", r"поринь(?:те)? у (?:світ|атмосферу)",
+           r"безмежн(?:і|их) можливост\w*"],
 }
 
 # Мягкие: ВНИМАНИЕ (бывают уместны).
@@ -155,6 +182,7 @@ def alt(d, escape=True):
 
 
 HARD_PHRASES = flat(HARD)
+HARD_FORMS_RE = re.compile("|".join("(?:%s)" % x for x in flat(HARD_RX)), re.I)
 SOFT_PHRASES = flat(SOFT)
 CLAIM_RE = re.compile(alt(CLAIM, escape=False), re.I)
 AI_HIDDEN_RE = re.compile("(" + alt(AI_CMD) + "|" + "|".join(AI_NAMES) + ")", re.I)
@@ -188,7 +216,7 @@ def iri(url):
 def test_langs():
     """Каждый язык есть в каждом словаре: иначе проверка на нём молча не работает."""
     miss = []
-    for name, d in (("HARD", HARD), ("SOFT", SOFT), ("CLAIM", CLAIM), ("AI_CMD", AI_CMD), ("QUESTION", QUESTION),
+    for name, d in (("HARD", HARD), ("HARD_RX", HARD_RX), ("SOFT", SOFT), ("CLAIM", CLAIM), ("AI_CMD", AI_CMD), ("QUESTION", QUESTION),
                     ("YES", YES), ("NO", NO), ("NOANS", NOANS), ("ON_REQUEST", ON_REQUEST), ("TERMS", TERMS),
                     ("STOP", STOP), ("ALPHABETS", ALPHABETS)):
         for lang in LANGS:

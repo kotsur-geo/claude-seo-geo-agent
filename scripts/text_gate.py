@@ -364,6 +364,11 @@ def phrases_in(text, lst):
         n = p.replace("ё", "е")
         if n in t and n not in found:
             found.append(n)
+    if lst is HARD_PHRASES:  # те же следы ИИ в других формах слов (lang_words.HARD_RX, 3.6.2)
+        for m in LW.HARD_FORMS_RE.finditer(t):
+            n = m.group(0).strip()
+            if n and n not in found:
+                found.append(n)
     # «in today's» внутри «in today's fast-paced world»: одно место, один БЛОК (3.6.0)
     return [p for p in found if not any(p != q and p in q for q in found)]
 
@@ -509,7 +514,11 @@ def check_page(path, raw, brands, is_home, is_article, mode, allow=(), voice=(),
         for ph in phrases_in(txt, voice):
             B.append(f"не голос бренда в зоне «{zone}»: «{ph}» (запрет из скилла голоса)")
     # скептик: «исследования показывают» без ссылки в том же абзаце
-    for blk in re.split(r"</(?:p|li|td|blockquote|dd)>", raw, flags=re.I):
+    # 3.6.2: только тело страницы. Раньше первый «абзац» захватывал <head>, и ссылка canonical / шрифтов
+    # считалась источником: утверждение в первом абзаце не показывалось. Источник = ссылка <a href="http...">.
+    body_raw = re.sub(r"<head\b.*?</head>", " ", raw, count=1, flags=re.S | re.I)
+    body_raw = re.sub(r"^.*?<body\b[^>]*>", " ", body_raw, count=1, flags=re.S | re.I)
+    for blk in re.split(r"</(?:p|li|td|blockquote|dd)>", body_raw, flags=re.I):
         if re.search(r"<script|<style", blk, re.I):
             blk = re.sub(r"<(script|style)\b.*?</\1>", " ", blk, flags=re.S | re.I)
         txt = norm(re.sub(r"<[^>]+>", " ", blk)).lower().replace("ё", "е")
@@ -518,7 +527,7 @@ def check_page(path, raw, brands, is_home, is_article, mode, allow=(), voice=(),
             h = hm.group(0).strip()
             if h.lower() not in [x.lower() for x in hits]:
                 hits.append(h)
-        if hits and not re.search(r'href="https?://', blk, re.I):
+        if hits and not re.search(r'<a\b[^>]*\bhref=["\']https?://', blk, re.I):
             for h in hits:
                 msg = f"утверждение без источника: «{h}» (нужна ссылка на первоисточник в этом абзаце или убрать)"
                 (B if is_article else W).append(msg)

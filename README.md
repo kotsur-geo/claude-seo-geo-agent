@@ -58,7 +58,7 @@ Update: `git pull` inside `.claude/skills/seo-geo-agent`.
 
 ## Want more: PRO
 
-When the quick start is done, [PRO](https://annakotsur.com/en/seo-geo-agent) goes further: rewrites your sales pages (services, packages, prices) for Google and AI, connects analytics (GA4, Clarity), runs the "after" measurement in 4 weeks with the same questions, and gives recommendations for your site. Questions: [Telegram @anettiya](https://t.me/anettiya) · info@annakotsur.com.
+When the quick start is done, [PRO](https://annakotsur.com/en/seo-geo-agent) goes further: rewrites your sales pages (services, packages, prices) for Google and AI, connects analytics (GA4, Clarity), runs the "after" measurement in 4 weeks with the same questions, and gives recommendations for your site. Includes 12 months of updates. Questions: [Telegram @anettiya](https://t.me/anettiya) · info@annakotsur.com.
 
 ## License
 
@@ -98,7 +98,7 @@ git clone https://github.com/kotsur-geo/claude-seo-geo-agent.git ~/.claude/skill
 
 ## Дальше: PRO
 
-После быстрого старта [PRO](https://annakotsur.com/seo-geo-agent) переписывает продающие страницы (услуги, пакеты, цены), подключает аналитику, через 4 недели делает замер «после» теми же вопросами и даёт рекомендации под ваш сайт. Вопросы: [Telegram @anettiya](https://t.me/anettiya), info@annakotsur.com.
+После быстрого старта [PRO](https://annakotsur.com/seo-geo-agent) переписывает продающие страницы (услуги, пакеты, цены), подключает аналитику, через 4 недели делает замер «после» теми же вопросами и даёт рекомендации под ваш сайт. 12 месяцев обновлений. Вопросы: [Telegram @anettiya](https://t.me/anettiya), info@annakotsur.com.
 
 ## Лицензия
 
