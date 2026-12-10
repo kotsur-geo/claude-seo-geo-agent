@@ -2,7 +2,13 @@
 <html lang="ru">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="canonical" href="https://kotsur-geo.github.io/claude-seo-geo-agent/ru/"><link rel="alternate" hreflang="en" href="https://kotsur-geo.github.io/claude-seo-geo-agent/"><link rel="alternate" hreflang="ru" href="https://kotsur-geo.github.io/claude-seo-geo-agent/ru/"><link rel="alternate" hreflang="x-default" href="https://kotsur-geo.github.io/claude-seo-geo-agent/">
+<link rel="canonical" href="https://kotsur-geo.github.io/claude-seo-geo-agent/ru/"><link rel="alternate" hreflang="en" href="https://kotsur-geo.github.io/claude-seo-geo-agent/"><link rel="alternate" hreflang="ru" href="https://kotsur-geo.github.io/claude-seo-geo-agent/ru/"><link rel="alternate" hreflang="uk" href="https://kotsur-geo.github.io/claude-seo-geo-agent/ru/"><link rel="alternate" hreflang="x-default" href="https://kotsur-geo.github.io/claude-seo-geo-agent/">
+<script>(function(){var K='guide-lang';try{
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-lang]');if(a)localStorage.setItem(K,a.getAttribute('data-lang'));});
+if(true)return;var s=localStorage.getItem(K);if(s){if(s==='ru')location.replace('ru/'+location.hash);return;}
+if(navigator.webdriver||/bot|crawl|spider|slurp|preview|lighthouse|headless/i.test(navigator.userAgent))return;
+var l=((navigator.languages&&navigator.languages[0])||navigator.language||'').toLowerCase();
+if(/^(ru|uk)\b/.test(l))location.replace('ru/'+location.hash);}catch(e){}})();</script>
 <title>SEO/GEO-агент для Claude Code: бесплатный гайд · Анна Коцур</title><meta name="description" content="Пошаговый гайд к бесплатному SEO/GEO-агенту для Claude Code: установка одной командой, диагноз сайта 0-100, замер в ChatGPT и Perplexity, правки, выкладка, Search Console и Bing.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
@@ -99,7 +105,7 @@ figcaption{font-size:13.5px;color:var(--dim);margin-top:8px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 <aside id="side">
- <div class="logo"><div class="logo-i">AK</div><div><b>SEO/GEO-АГЕНТ</b><small>Anna Kotsur · SEO &amp; GEO</small></div></div>
+ <div class="logo"><div class="logo-i">AK</div><div><b>SEO/GEO-АГЕНТ</b><small>Anna Kotsur · SEO &amp; GEO · <a href="../" data-lang="en" hreflang="en" style="color:inherit">EN</a></small></div></div>
  <div class="prog"><div class="prog-l"><span>Пройдено</span><span id="pct">0%</span></div><div class="bar"><i id="pbar"></i></div></div>
  <nav><a class="nav-item" href="#home" data-id="home"><span class="ni">◎</span>Обзор</a><a class="nav-item" href="#who" data-id="who"><span class="ni">☺</span>Для кого инструкция</a><a class="nav-item" href="#what" data-id="what"><span class="ni">✦</span>Что такое SEO и GEO</a><div class="nav-div"></div><a class="nav-item" href="#install" data-id="install"><span class="ni">⤓</span>Установка</a><a class="nav-item" href="#quick" data-id="quick"><span class="ni">▶</span>Быстрый старт</a><a class="nav-item" href="#gsc" data-id="gsc"><span class="ni">⌕</span>Search Console и Bing</a><div class="nav-div"></div><a class="nav-item" href="#rules" data-id="rules"><span class="ni">⚑</span>Правила агента</a><a class="nav-item" href="#help" data-id="help"><span class="ni">?</span>Если застряли</a><a class="nav-item" href="#next" data-id="next"><span class="ni">→</span>Что дальше</a></nav>
 </aside>
@@ -107,7 +113,7 @@ figcaption{font-size:13.5px;color:var(--dim);margin-top:8px}
  <div class="mob"><button type="button" id="burger" aria-label="Меню">☰</button><b id="mtitle">SEO/GEO-агент</b></div>
  <div class="topbar"><i id="tbar"></i></div>
  <section class="sec" id="s-home" data-id="home">
-<div class="eyebrow">Anna Kotsur · SEO &amp; GEO · бесплатный SEO/GEO-агент для Claude Code · <a href="../">English</a></div>
+<div class="eyebrow">Anna Kotsur · SEO &amp; GEO · бесплатный SEO/GEO-агент для Claude Code · <a href="../" data-lang="en" hreflang="en">English</a></div>
 <h1 class="h1">Сайт, который находят<br><em>Google и нейросети</em></h1>
 <p class="lead">Пошаговый гайд к бесплатному SEO/GEO-агенту: от установки до выкладки, Search Console и Bing. Всё по шагам, со скриншотами и подписями. Агент открытый: <a href="https://github.com/kotsur-geo/claude-seo-geo-agent">github.com/kotsur-geo/claude-seo-geo-agent</a>.</p>
 <div class="h2">Что понадобится</div>
@@ -139,7 +145,7 @@ figcaption{font-size:13.5px;color:var(--dim);margin-top:8px}
 <div class="h2">Что делает агент</div>
 <div class="path two">
  <div class="pc static"><b>A</b><span>Быстрый старт</span><small>Один заход, около часа. Диагноз баллом 0-100, замер «до» в нейросетях, семантика, заголовки и тексты, robots.txt, карта сайта, разметка, выкладка только после вашего «да», Search Console, Bing, юридический минимум.</small></div>
- <div class="pc static"><b>B</b><span>Дальше: PRO</span><small>Переписывает продающие страницы (услуги, пакеты, цены), подключает аналитику, через 4 недели замер «после» и рекомендации под ваш сайт. <a href="https://annakotsur.com/seo-geo-agent/">Подробно</a></small></div>
+ <div class="pc static"><b>B</b><span>Дальше: PRO</span><small>Переписывает продающие страницы (услуги, пакеты, цены), подключает аналитику, через 4 недели замер «после» и рекомендации под ваш сайт. <a href="https://annakotsur.com/seo-geo-agent">Подробно</a></small></div>
 </div>
 <div class="note note-green"><b>Главный принцип</b><p>Сначала увидеть сайт глазами ИИ и записать это цифрами, потом менять, потом проверить теми же вопросами.</p></div>
 <div class="pager"></div></section><section class="sec" id="s-install" data-id="install">
@@ -218,8 +224,8 @@ figcaption{font-size:13.5px;color:var(--dim);margin-top:8px}
 <div class="eyebrow">Дальше</div>
 <h1 class="h1">Что <em>дальше</em></h1>
 <p class="lead">Через 4-8 недель напишите агенту «повтори замер»: он задаст те же вопросы и покажет, что изменилось. Через неделю загляните в Search Console и Bing: по каким запросам сайт уже видят.</p>
-<div class="card"><h4>Если захотите идти дальше: PRO</h4><p>Версия PRO переписывает продающие страницы (услуги, пакеты, цены) под Google и ИИ, подключает аналитику (Google Analytics, Clarity), через 4 недели делает замер «после» теми же вопросами и даёт рекомендации под ваш сайт.</p><p><a href="https://annakotsur.com/seo-geo-agent/">Подробно о PRO</a></p></div>
-<div class="card contact"><h4>Анна Коцур, SEO и GEO</h4><p>Автор агента.</p><p class="contacts"><span><a href="https://annakotsur.com">annakotsur.com</a></span><span><a href="https://t.me/anettiya">Telegram: @anettiya</a></span><span>info@annakotsur.com</span></p></div>
+<div class="card"><h4>Если захотите идти дальше: PRO</h4><p>Версия PRO переписывает продающие страницы (услуги, пакеты, цены) под Google и ИИ, подключает аналитику (Google Analytics, Clarity), через 4 недели делает замер «после» теми же вопросами и даёт рекомендации под ваш сайт.</p><p><a href="https://annakotsur.com/seo-geo-agent">Подробно о PRO</a></p></div>
+<div class="card contact"><h4>Анна Коцур, SEO и GEO</h4><p>Автор агента.</p><p class="contacts"><span><a href="https://annakotsur.com/seo">Запуск SEO и GEO и сопровождение</a></span><span><a href="https://annakotsur.com/audit">Аудит сайта</a></span><span><a href="https://annakotsur.com/seo-geo-agent">Версия PRO</a></span></p><p class="contacts"><span><a href="https://annakotsur.com/">annakotsur.com</a></span><span><a href="https://t.me/anettiya">Telegram: @anettiya</a></span><span>info@annakotsur.com</span></p></div>
 <p class="muted">Агент бесплатный для своих сайтов и сайтов клиентов. Менять, разбирать на части, перепродавать и выкладывать его под своим именем нельзя: <a href="https://github.com/kotsur-geo/claude-seo-geo-agent/blob/main/LICENSE.md">лицензия</a>.</p>
 <div class="pager"></div></section>
 </main>
