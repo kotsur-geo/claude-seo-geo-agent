@@ -1,0 +1,15 @@
+{
+  "name": "kotsur-geo",
+  "owner": {
+    "name": "Anna Kotsur",
+    "url": "https://annakotsur.com"
+  },
+  "description": "SEO and GEO agent for Claude Code by Anna Kotsur (annakotsur.com).",
+  "plugins": [
+    {
+      "name": "kotsur-seo-geo",
+      "source": "./",
+      "description": "Free AI SEO and GEO agent for Claude Code: makes your website visible in Google and in AI answers (ChatGPT, Google AI Mode, Perplexity, Gemini, Copilot) and fixes it, not just reports. Diagnosis 0-100, before measurement, search demand, titles, schema, robots.txt and sitemap; preview first, live only after your yes."
+    }
+  ]
+}

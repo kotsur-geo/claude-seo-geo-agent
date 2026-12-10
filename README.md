@@ -33,6 +33,13 @@ Windows (PowerShell):
 git clone https://github.com/kotsur-geo/claude-seo-geo-agent.git "$env:USERPROFILE\.claude\skills\seo-geo-agent"
 ```
 
+Or as a Claude Code plugin (inside Claude Code):
+```
+/plugin marketplace add kotsur-geo/claude-seo-geo-agent
+/plugin install kotsur-seo-geo@kotsur-geo
+```
+Use one way, not both: two copies of the same agent would load twice.
+
 No git? Click **Code → Download ZIP**, unzip, rename the folder to `seo-geo-agent` and put it into `~/.claude/skills/` (Windows: `C:\Users\<you>\.claude\skills\`). You should end up with `.claude/skills/seo-geo-agent/SKILL.md`. Then quit Claude completely and open it again.
 
 ## First run
@@ -47,7 +54,7 @@ Continue SEO/GEO
 ```
 The agent talks to you in your language and builds its report (`REPORT.html`) in your language too. Its text checks know 11 languages: English, German, Polish, Spanish, French, Italian, Portuguese, Dutch, Turkish, Ukrainian, Russian. Its internal instructions are in Russian; you never need to read them. Progress is saved in `seo-geo-project.md` in your folder, so you can stop and come back any time.
 
-Update: `git pull` inside `.claude/skills/seo-geo-agent`.
+Update: `git pull` inside `.claude/skills/seo-geo-agent` (plugin: `/plugin marketplace update kotsur-geo`).
 
 ## Safe by design
 
@@ -96,6 +103,13 @@ macOS / Linux:
 ```bash
 git clone https://github.com/kotsur-geo/claude-seo-geo-agent.git ~/.claude/skills/seo-geo-agent
 ```
+Или плагином (внутри Claude Code):
+```
+/plugin marketplace add kotsur-geo/claude-seo-geo-agent
+/plugin install kotsur-seo-geo@kotsur-geo
+```
+Выберите один способ: две копии агента загрузятся дважды.
+
 Без git: **Code → Download ZIP**, распакуйте, папку переименуйте в `seo-geo-agent` и положите в `.claude/skills/`. Потом полностью закройте Claude и откройте снова.
 
 ## Первый запуск
@@ -104,7 +118,7 @@ git clone https://github.com/kotsur-geo/claude-seo-geo-agent.git ~/.claude/skill
 ```
 Вот мой сайт: https://ваш-сайт.com. Сделай SEO и GEO.
 ```
-В следующий раз в той же папке: `Продолжим SEO/GEO`. Обновление: `git pull` в папке агента.
+В следующий раз в той же папке: `Продолжим SEO/GEO`. Обновление: `git pull` в папке агента (плагин: `/plugin marketplace update kotsur-geo`).
 
 ## Дальше: PRO
 

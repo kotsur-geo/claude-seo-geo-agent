@@ -2,9 +2,9 @@
 
 ## 3.6.4-free · 2026-12-10
 
-License clarified with the author's [additional permissions and conditions](ADDITIONAL-PERMISSIONS.md): SEO and GEO services for your clients, including paid ones, are allowed; selling, giving away or publishing the agent or changed versions of it, renaming it or presenting it as your own are not. The author attribution in the license files stays.
+License clarified with the author's [additional permissions and conditions](ADDITIONAL-PERMISSIONS.md): SEO and GEO services for your clients, including paid ones, are allowed; selling, giving away or publishing the agent or changed versions of it, renaming it or presenting it as your own are not. The author attribution in the license files stays. Installable as a Claude Code plugin: `/plugin marketplace add kotsur-geo/claude-seo-geo-agent`, then `/plugin install kotsur-seo-geo@kotsur-geo`.
 
-Лицензия дополнена разрешениями и условиями автора (ADDITIONAL-PERMISSIONS.md): SEO/GEO-услуги клиентам, в том числе платные, можно; продавать, раздавать и выкладывать агента или его переделки, переименовывать и выдавать за своего нельзя. Указание автора в файлах лицензии сохраняется.
+Лицензия дополнена разрешениями и условиями автора (ADDITIONAL-PERMISSIONS.md): SEO/GEO-услуги клиентам, в том числе платные, можно; продавать, раздавать и выкладывать агента или его переделки, переименовывать и выдавать за своего нельзя. Указание автора в файлах лицензии сохраняется. Агента можно поставить плагином Claude Code (команды в README).
 
 ## 3.6.2-free · 2026-12-10
 
