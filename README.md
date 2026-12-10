@@ -72,7 +72,7 @@ When the quick start is done, [PRO](https://annakotsur.com/en/seo-geo-agent) goe
 
 Work with the agent on your clients' websites, including paid work. You may not sell or give away the agent itself or your changed versions of it, or present it as your own. Author: Anna Kotsur.
 
-Legally: [PolyForm Shield 1.0.0](LICENSE.md) plus the author's [additional permissions and conditions](ADDITIONAL-PERMISSIONS.md), which allow SEO and GEO services for your clients and keep the author line "Made with the SEO/GEO agent by Anna Kotsur · annakotsur.com" in the report. The integrity check doesn't contradict the license: it only catches accidental edits, and edits on purpose are marked with `--modified`.
+Legally: [PolyForm Shield 1.0.0](LICENSE.md) plus the author's [additional permissions and conditions](ADDITIONAL-PERMISSIONS.md), which allow SEO and GEO services for your clients and keep the author attribution in the license files. The integrity check doesn't contradict the license: it only catches accidental edits, and edits on purpose are marked with `--modified`.
 
 ---
 
@@ -118,4 +118,4 @@ git clone https://github.com/kotsur-geo/claude-seo-geo-agent.git ~/.claude/skill
 
 Работайте с агентом на сайтах своих клиентов, в том числе за деньги. Нельзя продавать или раздавать сам агент или его переделки и выдавать его за своего. Автор: Anna Kotsur.
 
-Юридически: [PolyForm Shield 1.0.0](LICENSE.md) и [дополнительные разрешения и условия автора](ADDITIONAL-PERMISSIONS.md): они разрешают SEO/GEO-услуги вашим клиентам и сохраняют в отчёте строку «Сделано с SEO/GEO агентом Anna Kotsur · annakotsur.com». Проверка целостности лицензии не противоречит: она ловит только случайные правки, а осознанные помечаются через `--modified`.
+Юридически: [PolyForm Shield 1.0.0](LICENSE.md) и [дополнительные разрешения и условия автора](ADDITIONAL-PERMISSIONS.md): они разрешают SEO/GEO-услуги вашим клиентам и сохраняют указание автора в файлах лицензии. Проверка целостности лицензии не противоречит: она ловит только случайные правки, а осознанные помечаются через `--modified`.

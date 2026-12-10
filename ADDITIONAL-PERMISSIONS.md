@@ -17,10 +17,7 @@ You may not:
 
 ## 3. Attribution stays
 
-Keep these in every copy and in every report made with the software:
-
-- the files LICENSE.md and ADDITIONAL-PERMISSIONS.md;
-- the line in the report for people: "Made with the SEO/GEO agent by Anna Kotsur · annakotsur.com" (in a Russian report: «Сделано с SEO/GEO агентом Anna Kotsur · annakotsur.com», in other report languages its translation).
+Keep the files LICENSE.md and ADDITIONAL-PERMISSIONS.md and the author attribution in them and in SKILL.md in every copy of the software.
 
 ## 4. Integrity check
 
@@ -49,10 +46,7 @@ Questions about the license: annakotsur.com
 
 ## 3. Указание автора сохраняется
 
-В каждой копии и в каждом отчёте, сделанном агентом, остаются:
-
-- файлы LICENSE.md и ADDITIONAL-PERMISSIONS.md;
-- строка в отчёте для человека: «Сделано с SEO/GEO агентом Anna Kotsur · annakotsur.com» (в английском отчёте: "Made with the SEO/GEO agent by Anna Kotsur · annakotsur.com", на других языках отчёта её перевод).
+В каждой копии агента остаются файлы LICENSE.md и ADDITIONAL-PERMISSIONS.md и указание автора в них и в SKILL.md.
 
 ## 4. Проверка целостности
 

@@ -1,10 +1,10 @@
 # Changelog · Изменения
 
-## 3.6.3-free · 2026-12-10
+## 3.6.4-free · 2026-12-10
 
-License clarified with the author's [additional permissions and conditions](ADDITIONAL-PERMISSIONS.md): SEO and GEO services for your clients, including paid ones, are allowed; selling, giving away or publishing the agent or changed versions of it, renaming it or presenting it as your own are not. The report now ends with a small line "Made with the SEO/GEO agent by Anna Kotsur · annakotsur.com", which stays.
+License clarified with the author's [additional permissions and conditions](ADDITIONAL-PERMISSIONS.md): SEO and GEO services for your clients, including paid ones, are allowed; selling, giving away or publishing the agent or changed versions of it, renaming it or presenting it as your own are not. The author attribution in the license files stays.
 
-Лицензия дополнена разрешениями и условиями автора (ADDITIONAL-PERMISSIONS.md): SEO/GEO-услуги клиентам, в том числе платные, можно; продавать, раздавать и выкладывать агента или его переделки, переименовывать и выдавать за своего нельзя. Внизу отчёта мелкая строка автора, её не удаляют.
+Лицензия дополнена разрешениями и условиями автора (ADDITIONAL-PERMISSIONS.md): SEO/GEO-услуги клиентам, в том числе платные, можно; продавать, раздавать и выкладывать агента или его переделки, переименовывать и выдавать за своего нельзя. Указание автора в файлах лицензии сохраняется.
 
 ## 3.6.2-free · 2026-12-10
 
