@@ -1,3 +1,4 @@
+Required Notice: This software is licensed under the PolyForm Shield License 1.0.0 below together with the licensor's additional permissions and conditions in ADDITIONAL-PERMISSIONS.md.
 Required Notice: Copyright (c) 2026 Anna Kotsur (annakotsur.com)
 
 # PolyForm Shield License 1.0.0

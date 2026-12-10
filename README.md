@@ -2,7 +2,7 @@
 
 **An AI SEO agent for Claude Code that makes your website visible in Google and in AI answers (ChatGPT, Google AI Mode, Perplexity, Gemini, Copilot), and fixes it, not just reports.** One session, about an hour: it connects to your site, scores it 0-100, measures whether AI assistants mention you today, collects what your customers actually search for, rewrites titles, descriptions, H1 and key texts, adds schema, robots.txt and sitemap.xml, shows everything on a preview link first, and publishes to the live site only after your "yes". Free, by [Anna Kotsur · SEO & GEO](https://annakotsur.com).
 
-[Step-by-step guide with video](https://kotsur-geo.github.io/claude-seo-geo-agent/) · [PRO version](https://annakotsur.com/en/seo-geo-agent) · [License](LICENSE.md)
+[Step-by-step guide with video](https://kotsur-geo.github.io/claude-seo-geo-agent/) · [PRO version](https://annakotsur.com/en/seo-geo-agent) · [License](LICENSE.md) · [Additional permissions](ADDITIONAL-PERMISSIONS.md)
 
 ## What it does (steps 1-8)
 
@@ -58,7 +58,7 @@ Update: `git pull` inside `.claude/skills/seo-geo-agent`.
 
 ## Changing the agent
 
-You may change the agent for your own use (see License). Its integrity check stops the scripts when files differ from this release, so an accidental edit can't silently break a client's site. If you changed files on purpose, run once inside the agent folder:
+You may change your copy of the agent for your own work and your clients' sites (see License). Its integrity check stops the scripts when files differ from this release, so an accidental edit can't silently break a client's site. If you changed files on purpose, run once inside the agent folder:
 ```
 py -X utf8 scripts/_guard.py --modified
 ```
@@ -70,7 +70,9 @@ When the quick start is done, [PRO](https://annakotsur.com/en/seo-geo-agent) goe
 
 ## License
 
-[PolyForm Shield 1.0.0](LICENSE.md). In plain words: you may install it for free, change it for yourself and use it for your own and your clients' websites. You may not give away or sell the agent or anything made from it as your own product, or use it to compete with the author. Copyright (c) 2026 Anna Kotsur (annakotsur.com).
+Work with the agent on your clients' websites, including paid work. You may not sell or give away the agent itself or your changed versions of it, or present it as your own. Author: Anna Kotsur.
+
+Legally: [PolyForm Shield 1.0.0](LICENSE.md) plus the author's [additional permissions and conditions](ADDITIONAL-PERMISSIONS.md), which allow SEO and GEO services for your clients and keep the author line "Made with the SEO/GEO agent by Anna Kotsur · annakotsur.com" in the report. The integrity check doesn't contradict the license: it only catches accidental edits, and edits on purpose are marked with `--modified`.
 
 ---
 
@@ -78,7 +80,7 @@ When the quick start is done, [PRO](https://annakotsur.com/en/seo-geo-agent) goe
 
 Агент делает сайт видимым в Google и в ответах ИИ (ChatGPT, Google AI-режим, Perplexity, Gemini, Copilot) и сам вносит правки, а не только пишет отчёт. Один заход, около часа: подключение к сайту, диагноз баллом 0-100, замер «до» в нейросетях, запросы клиентов, заголовки и тексты, разметка, robots.txt и карта сайта, пробная ссылка и выкладка только после вашего «да», Search Console и Bing, юридический минимум по стране, итог.
 
-[Пошаговый гайд с видео](https://kotsur-geo.github.io/claude-seo-geo-agent/ru/) · [Версия PRO](https://annakotsur.com/seo-geo-agent) · [Лицензия](LICENSE.md) · [Запуск SEO и GEO и сопровождение](https://annakotsur.com/seo) · [Аудит сайта](https://annakotsur.com/audit)
+[Пошаговый гайд с видео](https://kotsur-geo.github.io/claude-seo-geo-agent/ru/) · [Версия PRO](https://annakotsur.com/seo-geo-agent) · [Лицензия](LICENSE.md) · [Дополнительные разрешения](ADDITIONAL-PERMISSIONS.md) · [Запуск SEO и GEO и сопровождение](https://annakotsur.com/seo) · [Аудит сайта](https://annakotsur.com/audit)
 
 **Честно:** гарантий позиций и заявок нет, ответы ИИ меняются. Доступ для ИИ открывается сразу после выкладки, первые упоминания обычно через 2-8 недель.
 
@@ -110,8 +112,10 @@ git clone https://github.com/kotsur-geo/claude-seo-geo-agent.git ~/.claude/skill
 
 ## Изменения под себя
 
-Менять агента под себя можно (см. лицензию). Проверка целостности останавливает скрипты, если файлы отличаются от выпуска: так случайная правка не сломает сайт клиента. Меняли файлы нарочно: один раз запустите в папке агента `py -X utf8 scripts/_guard.py --modified`. Копия станет вашей изменённой версией (`LOCAL-CHANGES.md`): проверка выключится, официальной версией она больше не считается, обновлять её вы будете сами (`git pull` может конфликтовать с правками). Вернуться к официальной: удалить папку и поставить заново.
+Менять свою копию агента под свою работу и сайты клиентов можно (см. лицензию). Проверка целостности останавливает скрипты, если файлы отличаются от выпуска: так случайная правка не сломает сайт клиента. Меняли файлы нарочно: один раз запустите в папке агента `py -X utf8 scripts/_guard.py --modified`. Копия станет вашей изменённой версией (`LOCAL-CHANGES.md`): проверка выключится, официальной версией она больше не считается, обновлять её вы будете сами (`git pull` может конфликтовать с правками). Вернуться к официальной: удалить папку и поставить заново.
 
 ## Лицензия
 
-[PolyForm Shield 1.0.0](LICENSE.md). Простыми словами: бесплатно ставить, менять под себя и использовать для своих сайтов и сайтов клиентов можно. Нельзя раздавать или продавать агента или то, что сделано на его основе, как свой продукт, и использовать его, чтобы конкурировать с автором. Copyright (c) 2026 Anna Kotsur (annakotsur.com).
+Работайте с агентом на сайтах своих клиентов, в том числе за деньги. Нельзя продавать или раздавать сам агент или его переделки и выдавать его за своего. Автор: Anna Kotsur.
+
+Юридически: [PolyForm Shield 1.0.0](LICENSE.md) и [дополнительные разрешения и условия автора](ADDITIONAL-PERMISSIONS.md): они разрешают SEO/GEO-услуги вашим клиентам и сохраняют в отчёте строку «Сделано с SEO/GEO агентом Anna Kotsur · annakotsur.com». Проверка целостности лицензии не противоречит: она ловит только случайные правки, а осознанные помечаются через `--modified`.

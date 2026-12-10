@@ -43,6 +43,23 @@ UI = {
     "nl": ["← Volledig rapport", "Het bestand is leeg.", "Waar we nu staan", "Alle rapporten", "Screenshots van de meting", "Gemaakt op %s. Klik op een onderdeel om het te openen.", "SEO/GEO-rapport", "klaar", "bezig", "niet begonnen"],
     "tr": ["← Tüm rapor", "Dosya boş.", "Şu an neredeyiz", "Tüm raporlar", "Ölçüm ekran görüntüleri", "%s tarihinde oluşturuldu. Açmak için bir bölüme tıklayın.", "SEO/GEO raporu", "tamamlandı", "devam ediyor", "başlanmadı"],
 }
+# >>> credit: строка автора в подвале каждой страницы отчёта (3.6.3). По лицензии её не удаляют.
+CREDIT = {
+    "ru": "Сделано с SEO/GEO агентом Anna Kotsur · %s",
+    "uk": "Зроблено з SEO/GEO агентом Anna Kotsur · %s",
+    "en": "Made with the SEO/GEO agent by Anna Kotsur · %s",
+    "de": "Erstellt mit dem SEO/GEO-Agenten von Anna Kotsur · %s",
+}
+CREDIT_LINK = '<a href="https://annakotsur.com">annakotsur.com</a>'
+# <<< credit
+
+
+def credit():
+    if not CREDIT:
+        return ""
+    return '<p class="made">%s</p>' % (CREDIT.get(LANG) or CREDIT["en"]) % CREDIT_LINK
+
+
 # Названия разделов (кроме русского). Нет перевода: английский, нет и его: имя файла.
 TITLES_I18N = {
     "en": {"seo-geo-project.md": "Project file: where we are, what we decided, what's next", "audit-report.md": "Site diagnosis: score and what gets in the way",
@@ -186,6 +203,8 @@ CSS = """
 @media (prefers-color-scheme:dark){:root{--bg:#141917;--card:#1c2320;--fg:#e6ece8;--muted:#9aa8a1;--line:#2f3a35;
 --accent:#5cc4a5;--soft:#1d3a31;--warn:#f0a65a;--warnbg:#3a2a17;--ok:#7fd3a0;--okbg:#17301f;--bad:#ef8a84;--badbg:#3d2120;color-scheme:dark}}
 *{box-sizing:border-box}
+.made{margin:40px 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+.made a{color:var(--muted)}
 body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
 .wrap{max-width:980px;margin:0 auto;padding:28px max(16px,env(safe-area-inset-left)) 64px}
 h1{font-size:clamp(24px,4vw,32px);line-height:1.2;margin:0 0 8px}
@@ -358,8 +377,8 @@ def page(title, body, back=None):
     nav = '<a class="back" href="%s">%s</a>' % (back, ui(0)) if back else ""
     return ("<!doctype html><html lang=\"" + LANG + "\"><head><meta charset=\"utf-8\">"
             "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">"
-            "<title>%s</title><style>%s</style></head><body><div class=\"wrap\">%s%s</div></body></html>"
-            % (esc(title), CSS, nav, body))
+            "<title>%s</title><style>%s</style></head><body><div class=\"wrap\">%s%s%s</div></body></html>"
+            % (esc(title), CSS, nav, body, credit()))
 
 
 def read(path):
