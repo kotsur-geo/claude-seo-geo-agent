@@ -104,7 +104,7 @@ PLACEHOLDER_RAW = [
     (re.compile(r"<\.\.\.>|<__|ГГГГ-ММ-ДД|YYYY-MM-DD"), "незаполненное место шаблона"),
     (re.compile(r"lorem ipsum", re.I), "Lorem ipsum"),
     (re.compile(r"example\.(com|org)", re.I), "example.com"),
-    (re.compile(r"\bTODO\b|\bTBD\b|\bXXX+\b|\bуточнить\b|\bуточнити\b|\bergänzen\b|\buzupełnić\b|à compléter|por completar|da completare", re.I), "пометка «TODO / XXX / уточнить»"),
+    (re.compile(r"(?-i:\bTODO\b|\bTBD\b|\bXXX+\b)|\bуточнить\b|\bуточнити\b|\bergänzen\b|\buzupełnić\b|à compléter|por completar|da completare", re.I), "пометка «TODO / XXX / уточнить»"),
     (re.compile(r"\b0{2,3}[\s\-]?0{2,3}[\s\-]?0{2,4}\b"), "телефон из нулей"),
     (re.compile(r"Иван Иванов|Іван Іванов|John Doe|Jane Doe|Max Mustermann|Erika Musterfrau|Jan Kowalski|Juan Pérez|Jean Dupont|Mario Rossi|Jan Jansen", re.I), "имя-заглушка"),
 ]
@@ -970,7 +970,11 @@ def fix_path(x):
     return x
 
 
+iri = LW.iri  # адреса с буквами любого языка (lang_words.py)
+
+
 def fetch(url):
+    url = iri(url)
     req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (seo-geo-agent text_gate)"})
     try:
         with urllib.request.urlopen(req, timeout=25) as r:
@@ -989,6 +993,7 @@ class _NoRedirect(urllib.request.HTTPRedirectHandler):
 
 def head_no_redirect(url):
     """Код ответа и Location без перехода по редиректу."""
+    url = iri(url)
     req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (seo-geo-agent text_gate)"})
     try:
         with urllib.request.build_opener(_NoRedirect).open(req, timeout=25) as r:

@@ -2,7 +2,7 @@
 
 **An AI SEO agent for Claude Code that makes your website visible in Google and in AI answers (ChatGPT, Google AI Mode, Perplexity, Gemini, Copilot), and fixes it, not just reports.** One session, about an hour: it connects to your site, scores it 0-100, measures whether AI assistants mention you today, collects what your customers actually search for, rewrites titles, descriptions, H1 and key texts, adds schema, robots.txt and sitemap.xml, shows everything on a preview link first, and publishes to the live site only after your "yes". Free, by [Anna Kotsur · SEO & GEO](https://annakotsur.com).
 
-[Step-by-step guide with screenshots](https://kotsur-geo.github.io/claude-seo-geo-agent/) · [PRO version](https://annakotsur.com/seo-geo-agent/) · [License](LICENSE.md)
+[Step-by-step guide with video](https://kotsur-geo.github.io/claude-seo-geo-agent/) · [PRO version](https://annakotsur.com/en/seo-geo-agent) · [License](LICENSE.md)
 
 ## What it does (steps 1-8)
 
@@ -45,7 +45,7 @@ Next time, in the same folder:
 ```
 Continue SEO/GEO
 ```
-The agent answers in your language. Its internal instructions are in Russian, you don't need to read them. Progress is saved in `seo-geo-project.md` in your folder, so you can stop and come back any time.
+The agent talks to you in your language and builds its report (`REPORT.html`) in your language too. Its text checks know 11 languages: English, German, Polish, Spanish, French, Italian, Portuguese, Dutch, Turkish, Ukrainian, Russian. Its internal instructions are in Russian; you never need to read them. Progress is saved in `seo-geo-project.md` in your folder, so you can stop and come back any time.
 
 Update: `git pull` inside `.claude/skills/seo-geo-agent`.
 
@@ -58,7 +58,7 @@ Update: `git pull` inside `.claude/skills/seo-geo-agent`.
 
 ## Want more: PRO
 
-When the quick start is done, [PRO](https://annakotsur.com/seo-geo-agent/) goes further: rewrites your sales pages (services, packages, prices) for Google and AI, connects analytics (GA4, Clarity), runs the "after" measurement in 4 weeks with the same questions, and gives recommendations for your site. Questions: [Telegram @anettiya](https://t.me/anettiya) · info@annakotsur.com.
+When the quick start is done, [PRO](https://annakotsur.com/en/seo-geo-agent) goes further: rewrites your sales pages (services, packages, prices) for Google and AI, connects analytics (GA4, Clarity), runs the "after" measurement in 4 weeks with the same questions, and gives recommendations for your site. Questions: [Telegram @anettiya](https://t.me/anettiya) · info@annakotsur.com.
 
 ## License
 
@@ -70,7 +70,7 @@ Free for your own and your clients' websites. Do not modify, take apart, resell 
 
 Агент делает сайт видимым в Google и в ответах ИИ (ChatGPT, Google AI-режим, Perplexity, Gemini, Copilot) и сам вносит правки, а не только пишет отчёт. Один заход, около часа: подключение к сайту, диагноз баллом 0-100, замер «до» в нейросетях, запросы клиентов, заголовки и тексты, разметка, robots.txt и карта сайта, пробная ссылка и выкладка только после вашего «да», Search Console и Bing, юридический минимум по стране, итог.
 
-[Пошаговый гайд со скриншотами](https://kotsur-geo.github.io/claude-seo-geo-agent/) · [Версия PRO](https://annakotsur.com/seo-geo-agent/) · [Лицензия](LICENSE.md)
+[Пошаговый гайд с видео](https://kotsur-geo.github.io/claude-seo-geo-agent/ru/) · [Версия PRO](https://annakotsur.com/seo-geo-agent) · [Лицензия](LICENSE.md) · [Запуск SEO и GEO и сопровождение](https://annakotsur.com/seo) · [Аудит сайта](https://annakotsur.com/audit)
 
 **Честно:** гарантий позиций и заявок нет, ответы ИИ меняются. Доступ для ИИ открывается сразу после выкладки, первые упоминания обычно через 2-8 недель.
 
@@ -98,7 +98,7 @@ git clone https://github.com/kotsur-geo/claude-seo-geo-agent.git ~/.claude/skill
 
 ## Дальше: PRO
 
-После быстрого старта [PRO](https://annakotsur.com/seo-geo-agent/) переписывает продающие страницы (услуги, пакеты, цены), подключает аналитику, через 4 недели делает замер «после» теми же вопросами и даёт рекомендации под ваш сайт. Вопросы: [Telegram @anettiya](https://t.me/anettiya), info@annakotsur.com.
+После быстрого старта [PRO](https://annakotsur.com/seo-geo-agent) переписывает продающие страницы (услуги, пакеты, цены), подключает аналитику, через 4 недели делает замер «после» теми же вопросами и даёт рекомендации под ваш сайт. Вопросы: [Telegram @anettiya](https://t.me/anettiya), info@annakotsur.com.
 
 ## Лицензия
 

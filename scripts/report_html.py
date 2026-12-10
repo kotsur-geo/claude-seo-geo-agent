@@ -85,6 +85,56 @@ TITLES_I18N = {
 LANG = "ru"
 
 
+# Служебные слова файла проекта и таблиц: в файле они остаются по-русски (по ним проверяют скрипты),
+# в отчёте человек видит их на своём языке. Языки без своей колонки видят английский.
+TERMS_I18N = {
+    # разделы и колонки
+    "Паспорт": ("Passport", "Steckbrief", "Паспорт"), "Статус шагов": ("Step status", "Status der Schritte", "Статус кроків"),
+    "Текущий шаг": ("Current step", "Aktueller Schritt", "Поточний крок"), "Цифры": ("Numbers", "Zahlen", "Цифри"),
+    "Карта страниц": ("Page map", "Seitenplan", "Карта сторінок"), "Решения": ("Decisions", "Entscheidungen", "Рішення"),
+    "Файлы проекта": ("Project files", "Projektdateien", "Файли проєкту"), "Открытые вопросы": ("Open questions", "Offene Fragen", "Відкриті питання"),
+    "Журнал сессий": ("Session log", "Sitzungsprotokoll", "Журнал сесій"),
+    "Шаг": ("Step", "Schritt", "Крок"), "Название": ("Name", "Name", "Назва"), "Статус": ("Status", "Status", "Статус"),
+    "Дата": ("Date", "Datum", "Дата"), "Доказательство": ("Proof", "Nachweis", "Доказ"), "Итог": ("Result", "Ergebnis", "Підсумок"),
+    # шаги
+    "Подключение и проект": ("Connection and project", "Verbindung und Projekt", "Підключення і проєкт"), "Диагноз": ("Diagnosis", "Diagnose", "Діагноз"),
+    "Замер «до» (короткий)": ("\"Before\" measurement (short)", "Messung \"vorher\" (kurz)", "Замір «до» (короткий)"),
+    "Семантика и карта страниц": ("Keywords and page map", "Suchbegriffe und Seitenplan", "Семантика і карта сторінок"),
+    "Правки": ("Fixes", "Korrekturen", "Правки"), "Пробная версия и выкладка": ("Preview and publishing", "Vorschau und Veröffentlichung", "Пробна версія і викладка"),
+    "Юридический минимум": ("Legal minimum", "Rechtliches Minimum", "Юридичний мінімум"), "Итог и что дальше": ("Summary and next steps", "Fazit und nächste Schritte", "Підсумок і що далі"),
+    "Панели": ("Dashboards", "Dashboards", "Панелі"), "Бизнес и портрет клиента": ("Business and customer profile", "Unternehmen und Kundenprofil", "Бізнес і портрет клієнта"),
+    "Голос бренда": ("Brand voice", "Markenstimme", "Голос бренду"), "Полный замер и конкуренты": ("Full measurement and competitors", "Volle Messung und Wettbewerber", "Повний замір і конкуренти"),
+    "Полная семантика": ("Full keyword research", "Volle Keyword-Recherche", "Повна семантика"), "Статьи и страницы": ("Articles and pages", "Artikel und Seiten", "Статті і сторінки"),
+    "Замер «после»": ("\"After\" measurement", "Messung \"nachher\"", "Замір «після»"), "План на 3 месяца": ("3-month plan", "3-Monats-Plan", "План на 3 місяці"),
+    # опись страниц
+    "Адрес": ("URL", "Adresse", "Адреса"), "Код": ("Code", "Code", "Код"), "Тип": ("Type", "Typ", "Тип"), "С главной": ("Linked from home", "Von Startseite verlinkt", "З головної"),
+    "В карте сайта": ("In sitemap", "In Sitemap", "У карті сайту"), "canonical на себя": ("Self canonical", "Canonical auf sich", "canonical на себе"),
+    "title знаков": ("Title length", "Title-Länge", "Довжина title"), "description знаков": ("Description length", "Description-Länge", "Довжина description"),
+    "H1 сколько": ("H1 count", "Anzahl H1", "Скільки H1"), "Слов текста": ("Words", "Wörter", "Слів тексту"), "Главный запрос": ("Main query", "Hauptsuchanfrage", "Головний запит"),
+    "Пачка": ("Batch", "Paket", "Пачка"), "Дата выкладки": ("Published", "Veröffentlicht", "Дата викладки"), "Заметка": ("Note", "Notiz", "Нотатка"),
+    "главная": ("home", "Startseite", "головна"), "главная (язык)": ("home (language)", "Startseite (Sprache)", "головна (мова)"), "услуга": ("service", "Leistung", "послуга"),
+    "статья": ("article", "Artikel", "стаття"), "карточка/каталог": ("product/catalog", "Produkt/Katalog", "картка/каталог"), "город/район": ("city/area", "Stadt/Bezirk", "місто/район"),
+    "служебная": ("utility page", "Hilfsseite", "службова"), "юридическая": ("legal", "Rechtliches", "юридична"),
+    "да": ("yes", "ja", "так"), "нет": ("no", "nein", "ні"), "не начата": ("not started", "nicht begonnen", "не почата"), "в работе": ("in progress", "in Arbeit", "в роботі"),
+    "выложена": ("published", "veröffentlicht", "викладена"), "не трогаем": ("left as is", "bleibt unverändert", "не чіпаємо"),
+}
+STEP_CODE = re.compile(r"^(Б|П)(\d)$|^ПГ$")
+
+
+def tr(s):
+    """Служебное слово файла проекта на язык отчёта (только для показа)."""
+    if LANG == "ru":
+        return s
+    k = s.strip()
+    m = STEP_CODE.match(k)
+    if m:
+        return ("PV" if k == "ПГ" else (m.group(2) if m.group(1) == "Б" else "P" + m.group(2)))
+    v = TERMS_I18N.get(k)
+    if not v:
+        return s
+    return v[{"en": 0, "de": 1, "uk": 2}.get(LANG, 0)]
+
+
 def ui(i):
     return UI.get(LANG, UI["en"])[i]
 
@@ -203,15 +253,16 @@ def table_html(rows):
         return ""
     head, body = rows[0], rows[1:]
     out = ['<div class="tbl"><table><thead><tr>']
-    out += ["<th>%s</th>" % inline(c) for c in head]
+    out += ["<th>%s</th>" % inline(tr(c)) for c in head]
     out.append("</tr></thead><tbody>")
     for r in body:
-        out.append("<tr>" + "".join("<td>%s</td>" % status_cell(c) for c in r) + "</tr>")
+        out.append("<tr>" + "".join("<td>%s</td>" % (status_cell(c) if c.strip().lower() in ("сделан", "в работе", "не начат") else inline(tr(c))) for c in r) + "</tr>")
     out.append("</tbody></table></div>")
     return "".join(out)
 
 
 def md_to_html(text):
+    text = re.sub(r"<!--.*?-->", "", text, flags=re.S)  # служебные комментарии шаблона человеку не показываем
     lines = text.replace("\r\n", "\n").split("\n")
     out, i = [], 0
     para = []
@@ -242,7 +293,7 @@ def md_to_html(text):
         if m:
             flush()
             lvl = len(m.group(1))
-            out.append("<h%d>%s</h%d>" % (lvl, inline(m.group(2)), lvl))
+            out.append("<h%d>%s</h%d>" % (lvl, inline(tr(m.group(2))), lvl))
             i += 1
             continue
         if re.match(r"^(-{3,}|\*{3,})$", st):

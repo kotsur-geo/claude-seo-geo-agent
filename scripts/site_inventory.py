@@ -34,10 +34,13 @@ ASSET = re.compile(r"\.(css|js|mjs|json|png|jpe?g|gif|svg|webp|avif|ico|pdf|xml|
 
 TYPE_RULES = [
     ("юридическая", g.LEGAL),
-    ("статья", re.compile(r"/(blog[\w-]*|stati|statti|statt\w*|articles?|posts?|news|novosti|novyny|journal|magazin|ratgeber|wiki|insights?|guides?|porady|sovety)(/|$)", re.I)),
+    ("статья", re.compile(r"/(blog[\w-]*|stati|statti|statt\w*|articles?|posts?|news|novosti|novyny|journal|magazin|ratgeber|wiki|insights?|guides?|porady|sovety|"
+                          r"artyku\w*|articulos?|artículos?|articoli|artigos?|artikel\w*|makale\w*|noticias|actualites|actualités|notizie|nieuws|haberler|aktuelles|beitr\w*|tipps?|tips)(/|$)", re.I)),
     ("карточка/каталог", re.compile(r"/(katalog|catalog|products?|produkt\w*|tovar\w*|shop|store|cars?|fleet|items?)(/|$)", re.I)),
-    ("город/район", re.compile(r"/(rajon\w*|raion\w*|district\w*|city|goroda?|mista|misto|stadt|bezirk\w*|regions?|oblast\w*)(/|$)", re.I)),
-    ("служебная", re.compile(r"/(kontakt\w*|contacts?|o-nas|pro-nas|about\w*|ueber-uns|team|komanda|ceny|cin\w*|prices?|preise|faq|voprosy|otzyv\w*|vidguk\w*|reviews?|portfolio|raboty|gallery|galereya|vakansi\w*|jobs|karriere|akci\w*|sale)(/|$)", re.I)),
+    ("город/район", re.compile(r"/(rajon\w*|raion\w*|district\w*|city|goroda?|mista|misto|stadt|bezirk\w*|regions?|oblast\w*|miasto|ciudad|ville|citta|cidade|stad|sehir|wijk|barrio|quartier)(/|$)", re.I)),
+    ("служебная", re.compile(r"/(kontakt\w*|contacts?|o-nas|pro-nas|about\w*|ueber-uns|team|komanda|ceny|cin\w*|prices?|preise|faq|voprosy|otzyv\w*|vidguk\w*|reviews?|portfolio|raboty|gallery|galereya|vakansi\w*|jobs|karriere|akci\w*|sale|"
+                          r"categor\w*|kategori\w*|tags?|schlagwort|author|autor\w*|ueber-mich|uber-mich|about-me|o-mnie|o-nas|sobre\w*|chi-siamo|qui-sommes-nous|a-propos|over-ons|hakkimizda|hakkinda|"
+                          r"contacto|contatti|contato|iletisim|cennik|precios|tarifs?|prezzi|precos|prijzen|fiyat\w*|opinie|opiniones|avis|recensioni|avaliacoes|beoordelingen|yorumlar|impressum)(/|$)", re.I)),
 ]
 
 
@@ -58,6 +61,7 @@ def guess_type(path):
 # (WordPress+Yoast так делает только для записей), Product/Car/Vehicle на карточки.
 # og:type не берём: Yoast пишет "article" на всех страницах.
 LD_ARTICLE = re.compile(r'"@type"\s*:\s*\[?\s*"(?:BlogPosting|NewsArticle|Article)"', re.I)
+LD_LISTING = re.compile(r'"@type"\s*:\s*\[?\s*"(?:CollectionPage|ProfilePage)"', re.I)  # рубрики, метки, авторы (WordPress+Yoast)
 LD_PRODUCT = re.compile(r'"@type"\s*:\s*\[?\s*"(?:Product|Car|Vehicle|IndividualProduct|ProductModel)"', re.I)
 
 
@@ -68,6 +72,8 @@ def type_by_body(kind, raw):
         return "карточка/каталог"
     if LD_ARTICLE.search(raw):
         return "статья"
+    if LD_LISTING.search(raw):
+        return "служебная"
     return kind
 
 

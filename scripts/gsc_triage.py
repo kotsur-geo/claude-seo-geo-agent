@@ -57,7 +57,7 @@ def host_of(u):
 
 def get(url):
     try:
-        with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=25) as r:
+        with urllib.request.urlopen(urllib.request.Request(LW.iri(url), headers=UA), timeout=25) as r:
             return r.status, r.geturl(), r.read().decode(r.headers.get_content_charset() or "utf-8", "replace")
     except urllib.error.HTTPError as e:
         return e.code, url, ""

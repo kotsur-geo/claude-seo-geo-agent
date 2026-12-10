@@ -26,6 +26,7 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+import lang_words as LW  # адреса и слова на всех языках (3.6.0)
 from html.parser import HTMLParser
 
 BROWSER_UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
@@ -92,6 +93,7 @@ VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "met
 
 def fetch(url, ua=BROWSER_UA):
     """(код, заголовки, текст, итоговый адрес). Ошибка сети: код 0."""
+    url = LW.iri(url)  # адреса с буквами любого языка (3.6.0)
     req = urllib.request.Request(url, headers={"User-Agent": ua, "Accept-Encoding": "gzip",
                                                "Accept": "text/html,application/xml,*/*"})
     try:
@@ -536,6 +538,7 @@ def grade(score):
 
 def fetch_bin(url):
     """(код, тип содержимого, первые байты) для картинки."""
+    url = LW.iri(url)
     req = urllib.request.Request(url, headers={"User-Agent": BROWSER_UA, "Accept": "image/*,*/*"})
     try:
         with urllib.request.urlopen(req, timeout=TIMEOUT) as r:

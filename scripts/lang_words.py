@@ -210,6 +210,24 @@ TERMS_RE = re.compile("(" + alt(TERMS) + ")", re.I)
 STOP_WORDS = set(" ".join(STOP[l] for l in LANGS).split())
 
 
+import urllib.parse
+
+
+def iri(url):
+    """Адрес с буквами любого языка (ç, ü, ł, кириллица) в вид для запроса: /elçin-evi -> /el%C3%A7in-evi.
+    Без этого такая ссылка давала ошибку запроса и считалась битой (3.6.0)."""
+    try:
+        p = urllib.parse.urlsplit(url)
+        host = p.hostname.encode("idna").decode("ascii") if p.hostname and not p.hostname.isascii() else p.netloc
+        if p.hostname and not p.hostname.isascii() and p.port:
+            host += ":%d" % p.port
+        safe = "/:@!$&'()*+,;=%~-._"
+        return urllib.parse.urlunsplit((p.scheme, host if not p.hostname or not p.hostname.isascii() else p.netloc,
+                                        urllib.parse.quote(p.path, safe=safe), urllib.parse.quote(p.query, safe=safe + "?/"), p.fragment))
+    except Exception:
+        return url
+
+
 def test_langs():
     """Каждый язык есть в каждом словаре: иначе проверка на нём молча не работает."""
     miss = []
