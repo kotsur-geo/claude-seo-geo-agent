@@ -27,7 +27,7 @@ def is_owner():
         return False
 MANIFEST = "MANIFEST.sha256"
 IGNORE_DIRS = {"__pycache__", ".git"}
-IGNORE_FILES = {MANIFEST, ".gitignore", ".DS_Store", "desktop.ini", "Thumbs.db"}
+IGNORE_FILES = {MANIFEST, "LOCAL-CHANGES.md", ".gitignore", ".DS_Store", "desktop.ini", "Thumbs.db"}
 
 
 def file_hash(path):
@@ -74,21 +74,33 @@ def problems(root=ROOT):
     return out
 
 
+LOCAL = "LOCAL-CHANGES.md"
+
+
+def modified():
+    return os.path.isfile(os.path.join(ROOT, LOCAL))
+
+
 def check():
     if is_owner():
+        return
+    if modified():  # пользователь сам пометил копию как изменённую (README, Changing the agent)
+        print("(изменённая копия агента: проверка целостности выключена, LOCAL-CHANGES.md)", file=sys.stderr)
         return
     p = problems()
     if not p:
         return
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
-    print("СТОП: АГЕНТ ИЗМЕНЁН ИЛИ НЕПОЛНЫЙ. Эта версия работает только целиком и в исходном виде (LICENSE.md).")
+    print("СТОП: АГЕНТ ИЗМЕНЁН ИЛИ НЕПОЛНЫЙ. Это проверка целостности, чтобы агент не сломался от случайных правок.")
     for x in p[:8]:
         print("  - " + x)
     if len(p) > 8:
         print("  - и ещё %d" % (len(p) - 8))
     print("Что делать: переустановите агента: " + "https://github.com/kotsur-geo/claude-seo-geo-agent (README.md, раздел Install / Установка).")
-    print("Скажи это пользователю первой строкой и дальше не работай, пока агент не переустановлен.")
+    print("Меняли файлы нарочно: один раз запустите  py -X utf8 scripts/_guard.py --modified  (копия станет вашей изменённой версией: "
+          "проверка выключится, официальной версией она не считается и сама не обновляется).")
+    print("Скажи это пользователю первой строкой. --modified запускай только если пользователь сам сказал, что менял файлы нарочно.")
     sys.exit(3)
 
 
@@ -105,8 +117,15 @@ if __name__ == "__main__":
     # py _guard.py --owner : печатает «ВЛАДЕЛЕЦ», если на компьютере ключ автора агента, иначе «ПОЛЬЗОВАТЕЛЬ»
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
-    if "--owner" in sys.argv:
+    if "--modified" in sys.argv:
+        import datetime
+        with open(os.path.join(ROOT, LOCAL), "w", encoding="utf-8") as f:
+            f.write("# Local changes\n\nThis copy of the agent was changed by its user on %s. It is not the official release: "
+                    "the integrity check is off and it does not update itself. To return to the official version, delete this folder "
+                    "and install again: https://github.com/kotsur-geo/claude-seo-geo-agent\n" % datetime.date.today().isoformat())
+        print("ИЗМЕНЁННАЯ КОПИЯ: проверка целостности выключена (%s)" % LOCAL)
+    elif "--owner" in sys.argv:
         print("ВЛАДЕЛЕЦ" if is_owner() else "ПОЛЬЗОВАТЕЛЬ")
     else:
         p = problems()
-        print("ЦЕЛЫЙ" if not p else "\n".join(p))
+        print(("ИЗМЕНЁННАЯ КОПИЯ (%s)\n" % LOCAL if modified() else "") + ("ЦЕЛЫЙ" if not p else "\n".join(p)))

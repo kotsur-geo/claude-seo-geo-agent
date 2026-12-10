@@ -1,32 +1,91 @@
-# License · Лицензия
+Required Notice: Copyright (c) 2026 Anna Kotsur (annakotsur.com)
 
-**SEO/GEO agent for Claude Code (free edition)**
-Copyright (c) 2026 Anna Kotsur · SEO & GEO, https://annakotsur.com · info@annakotsur.com
+# PolyForm Shield License 1.0.0
 
-## English
+<https://polyformproject.org/licenses/shield/1.0.0>
 
-1. **Free to use.** You may install and use this agent free of charge for your own websites and for your clients' websites, including paid client work. Everything you create with it (audits, texts, reports, plans) belongs to you and your clients.
-2. **Sharing the link is welcome.** Point people to this repository: https://github.com/kotsur-geo/claude-seo-geo-agent
-3. **Not allowed:**
-   - selling, renting, re-licensing or bundling the agent or any part of it, modified or not (including in paid courses, communities, products or services sold as "the agent");
-   - modifying the agent, taking it apart or using its modules, templates or scripts outside the agent, adding steps, removing or bypassing the integrity check (`scripts/_guard.py`, `MANIFEST.sha256`);
-   - republishing copies, forks or translations of the agent under another name or author;
-   - removing this file or the author's name.
-   Forking on GitHub only to install or to follow updates is fine.
-4. **No warranty.** The agent gives a working order and checks. Rankings, mentions in AI answers, traffic and sales depend on search engines, AI services, the market and your actions, so no result is guaranteed. You are responsible for the changes made to your sites. Liability is limited to the extent permitted by law.
-5. **Law.** German law applies. Mandatory consumer protection rules of your country remain unaffected.
-6. **Questions, team or commercial licences:** info@annakotsur.com.
+## Acceptance
 
-## Русский
+In order to get any license under these terms, you must agree to them as both strict obligations and conditions to all your licenses.
 
-1. **Бесплатно.** Ставить и пользоваться агентом можно бесплатно: для своих сайтов и для сайтов клиентов, в том числе за деньги. Всё, что вы с ним сделали (аудиты, тексты, отчёты, планы), принадлежит вам и вашим клиентам.
-2. **Делиться ссылкой можно и нужно:** https://github.com/kotsur-geo/claude-seo-geo-agent
-3. **Нельзя:**
-   - продавать, сдавать в аренду, перелицензировать агента или его части, в исходном или изменённом виде (в том числе в платных курсах, сообществах, продуктах и услугах «под видом агента»);
-   - менять агента, разбирать его на части и использовать его модули, шаблоны и скрипты отдельно от агента, дописывать шаги, удалять или обходить проверку целостности (`scripts/_guard.py`, `MANIFEST.sha256`);
-   - выкладывать копии, переводы и переделки агента под другим именем или автором;
-   - удалять этот файл и имя автора.
-   Форк на GitHub только для установки и обновлений можно.
-4. **Без гарантий результата.** Агент даёт порядок работы и проверки. Позиции, упоминания в ответах ИИ, трафик и продажи зависят от поисковых систем, ИИ-сервисов, рынка и ваших действий, поэтому не гарантируются. За изменения на своих сайтах отвечаете вы. Ответственность автора ограничена в пределах, допустимых законом.
-5. **Право.** Действует право Германии. Обязательные нормы защиты потребителей вашей страны сохраняются.
-6. **Вопросы, командные и коммерческие лицензии:** info@annakotsur.com.
+## Copyright License
+
+The licensor grants you a copyright license for the software to do everything you might do with the software that would otherwise infringe the licensor's copyright in it for any permitted purpose.  However, you may only distribute the software according to [Distribution License](#distribution-license) and make changes or new works based on the software according to [Changes and New Works License](#changes-and-new-works-license).
+
+## Distribution License
+
+The licensor grants you an additional copyright license to distribute copies of the software.  Your license to distribute covers distributing the software with changes and new works permitted by [Changes and New Works License](#changes-and-new-works-license).
+
+## Notices
+
+You must ensure that anyone who gets a copy of any part of the software from you also gets a copy of these terms or the URL for them above, as well as copies of any plain-text lines beginning with `Required Notice:` that the licensor provided with the software.  For example:
+
+> Required Notice: Copyright Yoyodyne, Inc. (http://example.com)
+
+## Changes and New Works License
+
+The licensor grants you an additional copyright license to make changes and new works based on the software for any permitted purpose.
+
+## Patent License
+
+The licensor grants you a patent license for the software that covers patent claims the licensor can license, or becomes able to license, that you would infringe by using the software.
+
+## Noncompete
+
+Any purpose is a permitted purpose, except for providing any product that competes with the software or any product the licensor or any of its affiliates provides using the software.
+
+## Competition
+
+Goods and services compete even when they provide functionality through different kinds of interfaces or for different technical platforms.  Applications can compete with services, libraries with plugins, frameworks with development tools, and so on, even if they're written in different programming languages or for different computer architectures.  Goods and services compete even when provided free of charge.  If you market a product as a practical substitute for the software or another product, it definitely competes.
+
+## New Products
+
+If you are using the software to provide a product that does not compete, but the licensor or any of its affiliates brings your product into competition by providing a new version of the software or another product using the software, you may continue using versions of the software available under these terms beforehand to provide your competing product, but not any later versions.
+
+## Discontinued Products
+
+You may begin using the software to compete with a product or service that the licensor or any of its affiliates has stopped providing, unless the licensor includes a plain-text line beginning with `Licensor Line of Business:` with the software that mentions that line of business.  For example:
+
+> Licensor Line of Business: YoyodyneCMS Content Management System (http://example.com/cms)
+
+## Sales of Business
+
+If the licensor or any of its affiliates sells a line of business developing the software or using the software to provide a product, the buyer can also enforce [Noncompete](#noncompete) for that product.
+
+## Fair Use
+
+You may have "fair use" rights for the software under the law. These terms do not limit them.
+
+## No Other Rights
+
+These terms do not allow you to sublicense or transfer any of your licenses to anyone else, or prevent the licensor from granting licenses to anyone else.  These terms do not imply any other licenses.
+
+## Patent Defense
+
+If you make any written claim that the software infringes or contributes to infringement of any patent, your patent license for the software granted under these terms ends immediately. If your company makes such a claim, your patent license ends immediately for work on behalf of your company.
+
+## Violations
+
+The first time you are notified in writing that you have violated any of these terms, or done anything with the software not covered by your licenses, your licenses can nonetheless continue if you come into full compliance with these terms, and take practical steps to correct past violations, within 32 days of receiving notice.  Otherwise, all your licenses end immediately.
+
+## No Liability
+
+***As far as the law allows, the software comes as is, without any warranty or condition, and the licensor will not be liable to you for any damages arising out of these terms or the use or nature of the software, under any kind of legal claim.***
+
+## Definitions
+
+The **licensor** is the individual or entity offering these terms, and the **software** is the software the licensor makes available under these terms.
+
+A **product** can be a good or service, or a combination of them.
+
+**You** refers to the individual or entity agreeing to these terms.
+
+**Your company** is any legal entity, sole proprietorship, or other kind of organization that you work for, plus all its affiliates.
+
+**Affiliates** means the other organizations than an organization has control over, is under the control of, or is under common control with.
+
+**Control** means ownership of substantially all the assets of an entity, or the power to direct its management and policies by vote, contract, or otherwise.  Control can be direct or indirect.
+
+**Your licenses** are all the licenses granted to you for the software under these terms.
+
+**Use** means anything you do with the software requiring one of your licenses.

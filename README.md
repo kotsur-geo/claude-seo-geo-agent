@@ -54,7 +54,15 @@ Update: `git pull` inside `.claude/skills/seo-geo-agent`.
 - Nothing goes live without your "yes"; preview first, backup before the first change.
 - No passwords in chat: you log in to your accounts yourself in the browser.
 - Does not delete anything on hosting, does not touch DNS, does not switch on anything paid.
-- Integrity check: if a file of the agent is changed or missing, it stops and asks you to reinstall (`scripts/_guard.py`).
+- Integrity check, so the agent doesn't break from accidental edits: if a file is changed or missing, its scripts stop and tell you how to fix it (`scripts/_guard.py`).
+
+## Changing the agent
+
+You may change the agent for your own use (see License). Its integrity check stops the scripts when files differ from this release, so an accidental edit can't silently break a client's site. If you changed files on purpose, run once inside the agent folder:
+```
+py -X utf8 scripts/_guard.py --modified
+```
+This marks your copy as modified (`LOCAL-CHANGES.md`): the integrity check is switched off, your copy is no longer the official version, and `git pull` may conflict with your edits, so you update it yourself. To go back to the official version, delete the folder and install again.
 
 ## Want more: PRO
 
@@ -62,7 +70,7 @@ When the quick start is done, [PRO](https://annakotsur.com/en/seo-geo-agent) goe
 
 ## License
 
-Free for your own and your clients' websites. Do not modify, take apart, resell or republish the agent. Full text: [LICENSE.md](LICENSE.md). © Anna Kotsur.
+[PolyForm Shield 1.0.0](LICENSE.md). In plain words: you may install it for free, change it for yourself and use it for your own and your clients' websites. You may not give away or sell the agent or anything made from it as your own product, or use it to compete with the author. Copyright (c) 2026 Anna Kotsur (annakotsur.com).
 
 ---
 
@@ -100,6 +108,10 @@ git clone https://github.com/kotsur-geo/claude-seo-geo-agent.git ~/.claude/skill
 
 После быстрого старта [PRO](https://annakotsur.com/seo-geo-agent) переписывает продающие страницы (услуги, пакеты, цены), подключает аналитику, через 4 недели делает замер «после» теми же вопросами и даёт рекомендации под ваш сайт. 12 месяцев обновлений. Вопросы: [Telegram @anettiya](https://t.me/anettiya), info@annakotsur.com.
 
+## Изменения под себя
+
+Менять агента под себя можно (см. лицензию). Проверка целостности останавливает скрипты, если файлы отличаются от выпуска: так случайная правка не сломает сайт клиента. Меняли файлы нарочно: один раз запустите в папке агента `py -X utf8 scripts/_guard.py --modified`. Копия станет вашей изменённой версией (`LOCAL-CHANGES.md`): проверка выключится, официальной версией она больше не считается, обновлять её вы будете сами (`git pull` может конфликтовать с правками). Вернуться к официальной: удалить папку и поставить заново.
+
 ## Лицензия
 
-Бесплатно для своих сайтов и сайтов клиентов. Менять, разбирать, перепродавать и выкладывать агента под своим именем нельзя: [LICENSE.md](LICENSE.md). © Анна Коцур, [annakotsur.com](https://annakotsur.com).
+[PolyForm Shield 1.0.0](LICENSE.md). Простыми словами: бесплатно ставить, менять под себя и использовать для своих сайтов и сайтов клиентов можно. Нельзя раздавать или продавать агента или то, что сделано на его основе, как свой продукт, и использовать его, чтобы конкурировать с автором. Copyright (c) 2026 Anna Kotsur (annakotsur.com).

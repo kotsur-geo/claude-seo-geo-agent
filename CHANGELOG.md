@@ -4,4 +4,6 @@
 
 First public free release: quick start, steps 1-8 (connect, diagnosis 0-100, "before" measurement, search demand, fixes, preview and publish, legal minimum, summary), "repeat the measurement" on request. Works in any language: the report opens in the user's language, text checks cover 11 languages (en, de, pl, es, fr, it, pt, nl, tr, uk, ru).
 
-Первый публичный бесплатный выпуск: быстрый старт, шаги Б1-Б8, повтор замера по просьбе. Работает на любом языке: отчёт на языке пользователя, проверки текстов на 11 языках.
+License: PolyForm Shield 1.0.0 (use and change it for yourself, do not resell it or compete with the author). Changed files on purpose: `py -X utf8 scripts/_guard.py --modified` marks your copy as modified.
+
+Первый публичный бесплатный выпуск: быстрый старт, шаги Б1-Б8, повтор замера по просьбе. Работает на любом языке: отчёт на языке пользователя, проверки текстов на 11 языках. Лицензия PolyForm Shield 1.0.0: пользоваться и менять под себя можно, перепродавать и конкурировать с автором нельзя.
