@@ -359,7 +359,13 @@ def corridor(n, c, label, unit, out_block, out_warn):
 
 def phrases_in(text, lst):
     t = norm(text).lower().replace("ё", "е")
-    return [p for p in lst if p.replace("ё", "е") in t]
+    found = []
+    for p in lst:
+        n = p.replace("ё", "е")
+        if n in t and n not in found:
+            found.append(n)
+    # «in today's» внутри «in today's fast-paced world»: одно место, один БЛОК (3.6.0)
+    return [p for p in found if not any(p != q and p in q for q in found)]
 
 
 def load_voice(path):
@@ -507,10 +513,15 @@ def check_page(path, raw, brands, is_home, is_article, mode, allow=(), voice=(),
         if re.search(r"<script|<style", blk, re.I):
             blk = re.sub(r"<(script|style)\b.*?</\1>", " ", blk, flags=re.S | re.I)
         txt = norm(re.sub(r"<[^>]+>", " ", blk)).lower().replace("ё", "е")
-        hit = CLAIM_NO_SOURCE.search(txt)
-        if hit and not re.search(r'href="https?://', blk, re.I):
-            msg = f"утверждение без источника: «{hit.group(0)}» (нужна ссылка на первоисточник в этом абзаце или убрать)"
-            (B if is_article else W).append(msg)
+        hits = []
+        for hm in CLAIM_NO_SOURCE.finditer(txt):  # все разные утверждения абзаца, не только первое (3.6.0)
+            h = hm.group(0).strip()
+            if h.lower() not in [x.lower() for x in hits]:
+                hits.append(h)
+        if hits and not re.search(r'href="https?://', blk, re.I):
+            for h in hits:
+                msg = f"утверждение без источника: «{h}» (нужна ссылка на первоисточник в этом абзаце или убрать)"
+                (B if is_article else W).append(msg)
     if voice and is_article:
         # голос не только «без запретов»: в статье должны быть приёмы владельца (раздел «## Маркеры голоса»)
         if not VOICE_MARKERS:
