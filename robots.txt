@@ -1,2 +1,3 @@
 User-agent: *
 Allow: /
+Sitemap: https://kotsur-geo.github.io/claude-seo-geo-agent/sitemap.xml
