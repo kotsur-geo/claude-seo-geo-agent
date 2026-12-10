@@ -22,9 +22,10 @@ import re
 import sys
 import urllib.parse
 
-YES = {"да", "yes", "ja", "так", "1", "+", "y", "true"}
-NO = {"нет", "no", "nein", "ні", "0", "-", "n", "false"}
-NOANS = {"нет ответа", "no answer", "н/о", "нет ai-обзора", "keine antwort", "немає відповіді"}
+import lang_words as LW  # да / нет / нет ответа на всех языках (3.6.0)
+YES = LW.YES_SET
+NO = LW.NO_SET
+NOANS = LW.NOANS_SET
 
 
 def norm(v):

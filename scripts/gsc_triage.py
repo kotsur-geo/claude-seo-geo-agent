@@ -38,7 +38,8 @@ if hasattr(sys.stdout, "reconfigure"):
 
 UA = {"User-Agent": "Mozilla/5.0 (seo-geo-agent gsc_triage)"}
 THIN_WORDS = 300
-STOP = set("и в на с по для о от до из к у за не что как это the a an of to in for on and or is are with your you der die das und mit für von zu in ein eine на та і з у до від для як що це".split())
+import lang_words as LW  # служебные слова на всех языках (3.6.0)
+STOP = LW.STOP_WORDS
 
 
 def norm_url(u, base_host=""):

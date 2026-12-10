@@ -25,13 +25,8 @@ if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
     sys.stderr.reconfigure(encoding="utf-8")
 
-QUESTION = re.compile(
-    r"^(как|что|где|сколько|какой|какая|какие|почему|зачем|когда|можно ли|нужно ли|чем|кто|"
-    r"як|що|де|скільки|який|яка|які|чому|навіщо|коли|чи|"
-    r"how|what|where|which|why|when|who|can|is|are|does|do|"
-    r"wie|was|wo|welche|welcher|warum|wann|wer|kann)\b",
-    re.I,
-)
+import lang_words as LW  # слова вопросов на всех языках (3.6.0)
+QUESTION = LW.QUESTION_RE
 
 
 def num(s):

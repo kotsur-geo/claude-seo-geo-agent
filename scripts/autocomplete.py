@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-autocomplete.py: подсказки Google для семантики (шаг П4). Бесплатно, без ключей.
+autocomplete.py: подсказки Google для семантики (шаги Б4 и П4). Бесплатно, без ключей.
 
 Берёт «семена» (по одному на строку) и собирает подсказки поиска Google.
 С --alphabet добавляет к каждому семени буквы алфавита языка: шире, но дольше.
@@ -25,13 +25,8 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
-ALPHABETS = {
-    "de": "abcdefghijklmnopqrstuvwxyzäöü",
-    "en": "abcdefghijklmnopqrstuvwxyz",
-    "ru": "абвгдежзийклмнопрстуфхцчшщэюя",
-    "uk": "абвгґдеєжзиіїйклмнопрстуфхцчшщюя",
-    "pl": "abcćdeęfghijklłmnńoóprsśtuwyzźż",
-}
+import lang_words as LW  # буквы для расширения подсказок на всех языках (3.6.0)
+ALPHABETS = LW.ALPHABETS
 URL = "https://suggestqueries.google.com/complete/search"
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36"
 
@@ -57,6 +52,8 @@ def main():
     with open(a.seeds, encoding="utf-8-sig") as f:
         seeds = [s.strip() for s in f if s.strip()]
     letters = ALPHABETS.get(a.lang, ALPHABETS["en"]) if a.alphabet else ""
+    if a.alphabet and a.lang not in ALPHABETS:
+        print("ВНИМАНИЕ: для языка %s нет своего алфавита в lang_words.py, беру латиницу en" % a.lang, file=sys.stderr)
     seen, out = set(), []
     total = 0
     for seed in seeds:

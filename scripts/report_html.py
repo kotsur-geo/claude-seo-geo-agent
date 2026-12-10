@@ -11,6 +11,8 @@ report_html.py: всё, что агент записал в папку прое�
     python3 report_html.py --all "<папка проекта>" --open           (macOS / Linux)
 Один файл:
     py -X utf8 report_html.py "<путь к файлу .md / .csv / .txt>" --open
+Язык отчёта (3.6.0): строка «Язык пользователя: <код>» в файле проекта (en, de, pl, es, fr, it, pt, nl, tr, uk, ru)
+или флаг --lang=<код>. Нет ни того, ни другого: русский. Для ru и uk главная страница ОТЧЁТ.html, для остальных REPORT.html.
 
 Только стандартная библиотека Python 3.8+. Ничего не отправляет в интернет.
 """
@@ -25,6 +27,84 @@ import sys
 import time
 
 INDEX_NAME = "ОТЧЁТ.html"
+INDEX_NAMES = ("ОТЧЁТ.html", "REPORT.html")
+
+# Интерфейс отчёта на языке пользователя. Нет языка в словаре: английский.
+UI = {
+    "ru": ["← Весь отчёт", "Файл пустой.", "Где мы сейчас", "Все отчёты", "Скрины замеров", "Собрано %s. Нажмите на любой раздел, чтобы открыть.", "SEO/GEO отчёт", "сделан", "в работе", "не начат"],
+    "uk": ["← Весь звіт", "Файл порожній.", "Де ми зараз", "Усі звіти", "Скріни замірів", "Зібрано %s. Натисніть на будь-який розділ, щоб відкрити.", "SEO/GEO звіт", "зроблено", "в роботі", "не почато"],
+    "en": ["← Full report", "The file is empty.", "Where we are now", "All reports", "Measurement screenshots", "Built %s. Click any section to open it.", "SEO/GEO report", "done", "in progress", "not started"],
+    "de": ["← Gesamter Bericht", "Die Datei ist leer.", "Wo wir gerade stehen", "Alle Berichte", "Screenshots der Messung", "Erstellt am %s. Klicken Sie auf einen Abschnitt, um ihn zu öffnen.", "SEO/GEO-Bericht", "erledigt", "in Arbeit", "nicht begonnen"],
+    "pl": ["← Cały raport", "Plik jest pusty.", "Gdzie jesteśmy", "Wszystkie raporty", "Zrzuty ekranu z pomiaru", "Zebrano %s. Kliknij dowolną sekcję, aby ją otworzyć.", "Raport SEO/GEO", "zrobione", "w toku", "nie rozpoczęto"],
+    "es": ["← Informe completo", "El archivo está vacío.", "Dónde estamos", "Todos los informes", "Capturas de la medición", "Generado el %s. Haz clic en cualquier sección para abrirla.", "Informe SEO/GEO", "hecho", "en curso", "sin empezar"],
+    "fr": ["← Rapport complet", "Le fichier est vide.", "Où nous en sommes", "Tous les rapports", "Captures de la mesure", "Généré le %s. Cliquez sur une section pour l'ouvrir.", "Rapport SEO/GEO", "fait", "en cours", "pas commencé"],
+    "it": ["← Report completo", "Il file è vuoto.", "A che punto siamo", "Tutti i report", "Screenshot della misurazione", "Generato il %s. Clicca su una sezione per aprirla.", "Report SEO/GEO", "fatto", "in corso", "non iniziato"],
+    "pt": ["← Relatório completo", "O arquivo está vazio.", "Onde estamos", "Todos os relatórios", "Capturas da medição", "Gerado em %s. Clique em qualquer seção para abrir.", "Relatório SEO/GEO", "feito", "em andamento", "não iniciado"],
+    "nl": ["← Volledig rapport", "Het bestand is leeg.", "Waar we nu staan", "Alle rapporten", "Screenshots van de meting", "Gemaakt op %s. Klik op een onderdeel om het te openen.", "SEO/GEO-rapport", "klaar", "bezig", "niet begonnen"],
+    "tr": ["← Tüm rapor", "Dosya boş.", "Şu an neredeyiz", "Tüm raporlar", "Ölçüm ekran görüntüleri", "%s tarihinde oluşturuldu. Açmak için bir bölüme tıklayın.", "SEO/GEO raporu", "tamamlandı", "devam ediyor", "başlanmadı"],
+}
+# Названия разделов (кроме русского). Нет перевода: английский, нет и его: имя файла.
+TITLES_I18N = {
+    "en": {"seo-geo-project.md": "Project file: where we are, what we decided, what's next", "audit-report.md": "Site diagnosis: score and what gets in the way",
+           "pages.csv": "All pages of the site", "zamer-table.csv": "Measurement: what AI answers", "semantics.csv": "What people search for (keywords)",
+           "page-map.md": "Page map: which query on which page", "changes.md": "Changes: before and after", "gate-log.txt": "Code check log",
+           "recommendations.md": "Recommendations: what to do next for this site", "article-plans.md": "Article plans", "topics-table.csv": "Article topics",
+           "plan-3-months.md": "3-month plan", "business-dna.md": "Business and customer profile", "client-research.md": "Customer voice: calls and reviews",
+           "semantics-paid.csv": "Queries from paid tools", "link-candidates.csv": "Sites for links and mentions", "paid-spend.csv": "Spend on paid tools",
+           "skeptic.md": "Skeptic check", "content-check.md": "Article check"},
+    "de": {"seo-geo-project.md": "Projektdatei: wo wir stehen, was beschlossen ist, was als Nächstes kommt", "audit-report.md": "Diagnose der Website: Punktzahl und was stört",
+           "pages.csv": "Alle Seiten der Website", "zamer-table.csv": "Messung: was KI antwortet", "semantics.csv": "Wonach Menschen suchen (Suchbegriffe)",
+           "page-map.md": "Seitenplan: welche Suchanfrage auf welcher Seite", "changes.md": "Änderungen: vorher und nachher", "gate-log.txt": "Protokoll der Code-Prüfungen",
+           "recommendations.md": "Empfehlungen: nächste Schritte für diese Website"},
+    "uk": {"seo-geo-project.md": "Файл проєкту: де ми, що вирішили, що далі", "audit-report.md": "Діагноз сайту: бал і що заважає",
+           "pages.csv": "Усі сторінки сайту", "zamer-table.csv": "Замір: що відповідає ШІ", "semantics.csv": "Що шукають люди (семантика)",
+           "page-map.md": "Карта сторінок: який запит на якій сторінці", "changes.md": "Правки: було і стало", "gate-log.txt": "Журнал перевірок кодом",
+           "recommendations.md": "Рекомендації: що робити далі цьому сайту"},
+    "pl": {"seo-geo-project.md": "Plik projektu: gdzie jesteśmy, co ustaliliśmy, co dalej", "audit-report.md": "Diagnoza strony: wynik i co przeszkadza",
+           "pages.csv": "Wszystkie strony serwisu", "zamer-table.csv": "Pomiar: co odpowiada AI", "semantics.csv": "Czego szukają ludzie (frazy)",
+           "page-map.md": "Mapa stron: które zapytanie na której stronie", "changes.md": "Zmiany: przed i po", "gate-log.txt": "Dziennik kontroli kodem"},
+    "es": {"seo-geo-project.md": "Archivo del proyecto: dónde estamos, qué decidimos, qué sigue", "audit-report.md": "Diagnóstico del sitio: puntuación y qué lo frena",
+           "pages.csv": "Todas las páginas del sitio", "zamer-table.csv": "Medición: qué responde la IA", "semantics.csv": "Qué busca la gente (palabras clave)",
+           "page-map.md": "Mapa de páginas: qué búsqueda en qué página", "changes.md": "Cambios: antes y después", "gate-log.txt": "Registro de comprobaciones"},
+    "fr": {"seo-geo-project.md": "Fichier du projet : où nous en sommes, ce qui est décidé, la suite", "audit-report.md": "Diagnostic du site : score et freins",
+           "pages.csv": "Toutes les pages du site", "zamer-table.csv": "Mesure : ce que répond l'IA", "semantics.csv": "Ce que les gens recherchent (mots-clés)",
+           "page-map.md": "Plan des pages : quelle requête sur quelle page", "changes.md": "Modifications : avant et après", "gate-log.txt": "Journal des contrôles"},
+    "it": {"seo-geo-project.md": "File del progetto: dove siamo, cosa abbiamo deciso, cosa viene dopo", "audit-report.md": "Diagnosi del sito: punteggio e cosa lo frena",
+           "pages.csv": "Tutte le pagine del sito", "zamer-table.csv": "Misurazione: cosa risponde l'IA", "semantics.csv": "Cosa cercano le persone (parole chiave)",
+           "page-map.md": "Mappa delle pagine: quale ricerca su quale pagina", "changes.md": "Modifiche: prima e dopo", "gate-log.txt": "Registro dei controlli"},
+    "pt": {"seo-geo-project.md": "Arquivo do projeto: onde estamos, o que decidimos, o que vem a seguir", "audit-report.md": "Diagnóstico do site: pontuação e o que atrapalha",
+           "pages.csv": "Todas as páginas do site", "zamer-table.csv": "Medição: o que a IA responde", "semantics.csv": "O que as pessoas procuram (palavras-chave)",
+           "page-map.md": "Mapa de páginas: qual busca em qual página", "changes.md": "Alterações: antes e depois", "gate-log.txt": "Registro de verificações"},
+    "nl": {"seo-geo-project.md": "Projectbestand: waar we staan, wat besloten is, wat volgt", "audit-report.md": "Diagnose van de site: score en wat in de weg zit",
+           "pages.csv": "Alle pagina's van de site", "zamer-table.csv": "Meting: wat AI antwoordt", "semantics.csv": "Waar mensen naar zoeken (zoekwoorden)",
+           "page-map.md": "Paginakaart: welke zoekopdracht op welke pagina", "changes.md": "Wijzigingen: voor en na", "gate-log.txt": "Logboek van controles"},
+    "tr": {"seo-geo-project.md": "Proje dosyası: neredeyiz, ne karar verdik, sırada ne var", "audit-report.md": "Site teşhisi: puan ve engeller",
+           "pages.csv": "Sitenin tüm sayfaları", "zamer-table.csv": "Ölçüm: yapay zeka ne cevaplıyor", "semantics.csv": "İnsanlar ne arıyor (anahtar kelimeler)",
+           "page-map.md": "Sayfa haritası: hangi sorgu hangi sayfada", "changes.md": "Değişiklikler: önce ve sonra", "gate-log.txt": "Kontrol kaydı"},
+}
+LANG = "ru"
+
+
+def ui(i):
+    return UI.get(LANG, UI["en"])[i]
+
+
+def title_of(name):
+    if LANG == "ru":
+        return TITLES.get(name, name)
+    return TITLES_I18N.get(LANG, {}).get(name) or TITLES_I18N["en"].get(name, name)
+
+
+def detect_lang(proj_txt, argv):
+    for a in argv:
+        if a.startswith("--lang="):
+            return a.split("=", 1)[1].strip().lower()[:2] or "ru"
+    m = re.search(r"(?im)^\W*(?:язык пользователя|user language)\W*\s*([a-z]{2})\b", proj_txt or "")
+    return m.group(1).lower() if m else "ru"
+
+
+def index_name():
+    return "ОТЧЁТ.html" if LANG in ("ru", "uk") else "REPORT.html"
 SKIP_FILES = {"autocomplete.err"}
 IMG_EXT = (".png", ".jpg", ".jpeg", ".webp", ".gif")
 # понятные названия для оглавления
@@ -110,11 +190,11 @@ def inline(s):
 def status_cell(c):
     low = c.strip().lower()
     if low == "сделан":
-        return '<span class="st-ok">сделан</span>'
+        return '<span class="st-ok">%s</span>' % ui(7)
     if low == "в работе":
-        return '<span class="st-wip">в работе</span>'
+        return '<span class="st-wip">%s</span>' % ui(8)
     if low == "не начат":
-        return '<span class="st-no">не начат</span>'
+        return '<span class="st-no">%s</span>' % ui(9)
     return inline(c)
 
 
@@ -220,12 +300,12 @@ def csv_to_html(text):
     sample = text[:4000]
     delim = ";" if sample.count(";") > sample.count(",") else ","
     rows = [r for r in csv.reader(io.StringIO(text), delimiter=delim) if any(c.strip() for c in r)]
-    return table_html(rows) if rows else "<p>Файл пустой.</p>"
+    return table_html(rows) if rows else "<p>%s</p>" % ui(1)
 
 
 def page(title, body, back=None):
-    nav = '<a class="back" href="%s">← Весь отчёт</a>' % back if back else ""
-    return ("<!doctype html><html lang=\"ru\"><head><meta charset=\"utf-8\">"
+    nav = '<a class="back" href="%s">%s</a>' % (back, ui(0)) if back else ""
+    return ("<!doctype html><html lang=\"" + LANG + "\"><head><meta charset=\"utf-8\">"
             "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">"
             "<title>%s</title><style>%s</style></head><body><div class=\"wrap\">%s%s</div></body></html>"
             % (esc(title), CSS, nav, body))
@@ -239,7 +319,7 @@ def read(path):
 def render_file(path, back=None):
     """Один файл → рядом .html. Возвращает путь к html."""
     name = os.path.basename(path)
-    title = TITLES.get(name, name)
+    title = title_of(name)
     txt = read(path)
     low = name.lower()
     if low.endswith(".md"):
@@ -280,9 +360,14 @@ def collect(base):
 
 def build_all(base):
     base = os.path.abspath(base)
-    index = os.path.join(base, INDEX_NAME)
     files, images = collect(base)
     proj_txt = read(os.path.join(base, "seo-geo-project.md")) if os.path.isfile(os.path.join(base, "seo-geo-project.md")) else ""
+    global LANG
+    LANG = detect_lang(proj_txt, sys.argv)
+    index = os.path.join(base, index_name())
+    for other in INDEX_NAMES:  # язык сменился: старая главная другого языка не висит рядом
+        if other != index_name() and os.path.isfile(os.path.join(base, other)):
+            os.remove(os.path.join(base, other))
     dom = re.search(r"Домен:\s*(\S+)", proj_txt)
     domain = dom.group(1).strip("<>") if dom else os.path.basename(base)
     cards = []
@@ -291,24 +376,24 @@ def build_all(base):
         name = os.path.basename(p)
         rel = os.path.relpath(out, base).replace("\\", "/")
         cards.append('<a href="%s"><b>%s</b><span>%s</span></a>'
-                     % (html.escape(rel), esc(TITLES.get(name, name)), esc(os.path.relpath(p, base).replace("\\", "/"))))
+                     % (html.escape(rel), esc(title_of(name)), esc(os.path.relpath(p, base).replace("\\", "/"))))
     # статус шагов прямо на главной странице отчёта
     status = ""
     m = re.search(r"##\s*Статус шагов\s*\n(.*?)(?=\n##\s|\Z)", proj_txt, re.S)
     if m:
-        status = "<h2>Где мы сейчас</h2>" + md_to_html(m.group(1))
+        status = "<h2>%s</h2>" % ui(2) + md_to_html(m.group(1))
     gal = ""
     if images:
         figs = "".join('<figure><a href="%s"><img src="%s" loading="lazy" alt="%s"></a><figcaption>%s</figcaption></figure>'
                        % ((html.escape(os.path.relpath(p, base).replace("\\", "/")),) * 2
                           + (esc(os.path.basename(p)), esc(os.path.relpath(p, base).replace("\\", "/"))))
                        for p in images)
-        gal = "<h2>Скрины замеров (%d)</h2><div class=\"gal\">%s</div>" % (len(images), figs)
-    body = ("<h1>SEO/GEO: %s</h1><p class=\"sub\">Собрано %s. Нажмите на любой раздел, чтобы открыть.</p>"
-            "%s<h2>Все отчёты</h2><div class=\"toc\">%s</div>%s"
-            % (esc(domain), time.strftime("%d.%m.%Y %H:%M"), status, "".join(cards), gal))
+        gal = "<h2>%s (%d)</h2><div class=\"gal\">%s</div>" % (ui(4), len(images), figs)
+    body = ("<h1>SEO/GEO: %s</h1><p class=\"sub\">%s</p>"
+            "%s<h2>%s</h2><div class=\"toc\">%s</div>%s"
+            % (esc(domain), esc(ui(5) % time.strftime("%d.%m.%Y %H:%M")), status, ui(3), "".join(cards), gal))
     with open(index, "w", encoding="utf-8") as f:
-        f.write(page("SEO/GEO отчёт · %s" % domain, body))
+        f.write(page("%s · %s" % (ui(6), domain), body))
     return index, len(files), len(images)
 
 
@@ -342,6 +427,8 @@ def main(argv):
         if not os.path.isfile(target):
             print("Нет такого файла: %s" % target)
             return 2
+        global LANG
+        LANG = detect_lang("", argv)
         out = render_file(target)
         print("Готово: %s" % out)
     if "--open" in argv:

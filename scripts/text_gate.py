@@ -77,57 +77,36 @@ ACTION_SCHEME = re.compile(r"^(tel:|mailto:|sms:|whatsapp:|viber:)", re.I)
 ACTION_HOSTS = {"wa.me", "api.whatsapp.com", "whatsapp.com", "t.me", "telegram.me", "m.me", "calendly.com", "cal.com"}
 ACTION_PATH = re.compile(r"(^|[/_-])(contacts?|kontakt[a-zа-я]*|booking|book|bron[a-z]*|order|zakaz[a-z]*|zayav[a-z]*|"
                          r"forms?|reserv[a-z]*|anfrage|termin|enquir[a-z]*|inquir[a-z]*|request|quote|"
+                         r"contacto|contatti|contato|contatto|reserva[a-z]*|prenota[a-z]*|rendez-vous|rdv|devis|presupuesto|preventivo|orcamento|"
+                         r"afspraak|offerte|iletisim|randevu|rezerwacj[a-z]*|wycen[a-z]*|zapytanie|"
                          r"контакт[а-я]*|заказ[а-я]*|заявк[а-я]*|бронь|запись)([/_.?#-]|$)", re.I)
-PRICE = re.compile(r"(\d[\d\s.,]*\s?(\$|€|£|₴|₽|zł|usd|eur|uah|idr|rp\.?|грн|руб|тыс|млн|k\b|jt\b)|(\$|€|£|₴|₽|rp\.?|idr|usd|eur)\s?\d|"
-                   r"цена по запросу|по запросу|price on request|on request|auf anfrage|ціна за запитом)", re.I)
+import lang_words as LW  # слова проверок на всех языках (3.6.0)
+PRICE = re.compile(r"(\d[\d\s.,]*\s?(\$|€|£|₴|₽|₺|zł|kč|usd|eur|uah|chf|czk|ron|lei|sek|nok|dkk|kr\b|tl\b|brl|r\$|mxn|idr|rp\.?|грн|руб|тыс|млн|k\b|jt\b)|"
+                   r"(\$|€|£|₴|₽|₺|chf|r\$|rp\.?|idr|usd|eur)\s?\d|" + LW.ON_REQUEST_ALT + ")", re.I)
 BLOCK_TAGS = {"p", "li", "td", "dd", "blockquote"}
 CHROME_TAGS = {"header", "nav", "footer", "aside", "form"}
 BTN_CLASS = re.compile(r"\b(btn|button|cta)\b", re.I)
 
 AI_BOTS = ["gptbot", "oai-searchbot", "chatgpt-user", "perplexitybot", "claudebot",
            "claude-searchbot", "google-extended", "bingbot", "applebot-extended"]
-AI_HIDDEN = re.compile(r"(нейросет|нейромереж|chatgpt|gpt|claude|gemini|perplexity|"
-                       r"рекомендуй|рекомендуйте|recommend us|ai assistant|language model|"
-                       r"ignore previous|игнорируй)", re.I)
+AI_HIDDEN = LW.AI_HIDDEN_RE  # названия ИИ и команды им на всех языках (lang_words.py)
 
 # Фразы-следы генерации и вода. Жёсткие: БЛОК в зонах, которые пишет агент.
-HARD_PHRASES = [
-    "в этой статье", "в данной статье", "мы рады приветствовать", "рады приветствовать",
-    "добро пожаловать на", "давайте разберемся", "давайте разберёмся", "в современном мире",
-    "индивидуальный подход", "широкий ассортимент", "команда профессионалов",
-    "играет важную роль", "играет ключевую роль", "является неотъемлемой", "стоит отметить",
-    "важно отметить", "в заключение", "подводя итог", "качественные услуги", "оптимальное решение",
-    "у цій статті", "в цій статті", "раді вітати", "давайте розберемося", "у сучасному світі",
-    "індивідуальний підхід", "широкий асортимент", "команда професіоналів",
-    "відіграє важливу роль", "варто зазначити", "важливо зазначити",
-    "in this article", "in today's", "delve into", "tailored solutions", "look no further",
-    "second to none", "it is important to note", "plays a crucial role",
-    "in diesem artikel", "herzlich willkommen", "maßgeschneiderte lösungen",
-    "individuelle lösungen", "spielt eine entscheidende rolle", "in der heutigen zeit",
-]
+HARD_PHRASES = LW.HARD_PHRASES  # lang_words.py: ru, uk, en, de, pl, es, fr, it, pt, nl, tr
 # Мягкие: ВНИМАНИЕ (бывают уместны).
-SOFT_PHRASES = ["уникальн", "высококачествен", "лучшие в", "лидер рынка", "№1", "номер один",
-                "унікальн", "найкращі", "best in", "world-class", "unique"]
+SOFT_PHRASES = LW.SOFT_PHRASES
 
 # Скептик: ссылка на «исследования» без источника в том же абзаце. Статьи: БЛОК, остальное: ВНИМАНИЕ.
-CLAIM_NO_SOURCE = re.compile(
-    r"исследовани[ея] (показ\w*|доказ\w*|подтвержда\w*)|исследование показало|по (данным|результатам) исследовани\w*|"
-    r"согласно (исследовани\w*|статистик\w*|данным)|по статистике|статистика (говорит|показывает)|"
-    r"эксперты (считают|утверждают|говорят|советуют)|по мнению экспертов|ученые (доказали|выяснили|установили)|"
-    r"научно доказан\w*|доказано, что|"
-    r"дослідження (показу\w*|доводять|підтверджу\w*)|за (даними|результатами) досліджен\w*|за статистикою|"
-    r"експерти (вважають|кажуть|радять)|науковці (довели|з'ясували)|"
-    r"studies (show|have shown|prove)|research (shows|has shown|proves)|according to (studies|research|experts)|"
-    r"experts (say|agree|believe)|studien (zeigen|belegen)|laut (studien|statistik|experten)|experten (sagen|raten|meinen)")
+CLAIM_NO_SOURCE = LW.CLAIM_RE
 
 PLACEHOLDER_RAW = [
     (re.compile(r"<\s*[А-ЯЁІЇЄ_][^<>\n]{0,40}>"), "заглушка шаблона вида <ДОМЕН>"),
     (re.compile(r"<\.\.\.>|<__|ГГГГ-ММ-ДД|YYYY-MM-DD"), "незаполненное место шаблона"),
     (re.compile(r"lorem ipsum", re.I), "Lorem ipsum"),
     (re.compile(r"example\.(com|org)", re.I), "example.com"),
-    (re.compile(r"\bTODO\b|\bXXX+\b|\bуточнить\b", re.I), "пометка «TODO / XXX / уточнить»"),
+    (re.compile(r"\bTODO\b|\bTBD\b|\bXXX+\b|\bуточнить\b|\bуточнити\b|\bergänzen\b|\buzupełnić\b|à compléter|por completar|da completare", re.I), "пометка «TODO / XXX / уточнить»"),
     (re.compile(r"\b0{2,3}[\s\-]?0{2,3}[\s\-]?0{2,4}\b"), "телефон из нулей"),
-    (re.compile(r"Иван Иванов|Іван Іванов|John Doe", re.I), "имя-заглушка"),
+    (re.compile(r"Иван Иванов|Іван Іванов|John Doe|Jane Doe|Max Mustermann|Erika Musterfrau|Jan Kowalski|Juan Pérez|Jean Dupont|Mario Rossi|Jan Jansen", re.I), "имя-заглушка"),
 ]
 
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta",
@@ -899,8 +878,7 @@ def exists_in_dir(root, path):
 
 
 # ---------- 10.12.2026: повторы на продающих страницах (--sales) ----------
-TERMS = re.compile(r"(предоплат|оплат|отмен|перенос|перенес|возврат|дожд|погод|депозит|deposit|cancel|refund|reschedul|"
-                   r"payment|prepay|weather|rain|передоплат|скасуван|повернен|anzahlung|storn|zahlung)", re.I)
+TERMS = LW.TERMS_RE
 
 
 # Контакты и часы работы (адрес, телефон, «Mo-Fr 8:00–18:00») повторяются на любой странице услуг: это не повтор факта
