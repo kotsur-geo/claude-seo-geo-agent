@@ -1,0 +1,253 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SEO/GEO agent for Claude Code: free guide · Anna Kotsur</title><meta name="description" content="Пошаговый гайд к бесплатному SEO/GEO-агенту для Claude Code: установка одной командой, диагноз сайта 0-100, замер в ChatGPT и Perplexity, правки, выкладка, Search Console и Bing.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Тёмная тема, цвета annakotsur.com: ночной синий и сине-фиолетовый акцент логотипа */
+:root{--bg:#0a0a18;--bg2:#0d0d20;--card:#11112a;--card2:#16163a;--side:#08081a;--line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.14);
+--text:#f4f4fb;--mid:#a9abc9;--dim:#6f7196;--acc:#5b5bf6;--acc2:#818cf8;--grad:linear-gradient(135deg,#003bf8 0%,#6366f1 100%);--gradt:linear-gradient(120deg,#6f95ff 0%,#a5b4fc 100%);
+--acc-d:rgba(91,91,246,.16);--acc-b:rgba(129,140,248,.38);--green:#4ade80;--green-d:rgba(34,197,94,.12);--green-b:rgba(34,197,94,.32);
+--violet:#a78bfa;--violet-d:rgba(124,58,237,.14);--violet-b:rgba(124,58,237,.35);--red:#f87171;--red-d:rgba(239,68,68,.12);--red-b:rgba(239,68,68,.34);
+--blue:#7aa2ff;--teal:#5eead4;--sw:270px;--disp:'Unbounded',system-ui,sans-serif;--body:'Manrope',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 var(--body)}
+a{color:var(--acc2)}
+#side{position:fixed;inset:0 auto 0 0;width:var(--sw);background:var(--side);border-right:1px solid var(--line);overflow-y:auto;z-index:20;padding-top:env(safe-area-inset-top,0px);padding-left:env(safe-area-inset-left,0px);display:flex;flex-direction:column}
+.logo{display:flex;gap:12px;align-items:center;padding:22px 20px;border-bottom:1px solid var(--line)}
+.logo-i{width:38px;height:38px;border-radius:11px;background:var(--grad);display:grid;place-items:center;font:800 14px var(--disp);color:#fff}
+.logo b{display:block;font:800 13px/1.2 var(--disp);letter-spacing:.02em}
+.logo small{font:10px var(--mono);color:var(--dim);letter-spacing:.06em;text-transform:uppercase}
+.prog{padding:14px 20px;border-bottom:1px solid var(--line)}
+.prog-l{display:flex;justify-content:space-between;font:10px var(--mono);color:var(--dim);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px}
+.bar{height:3px;background:var(--line2);border-radius:2px}.bar i{display:block;height:100%;width:0;background:var(--grad);border-radius:2px;transition:width .3s}
+nav{padding:10px 10px 24px;display:flex;flex-direction:column;gap:2px}
+.nav-item{display:flex;gap:10px;align-items:center;padding:9px 12px;border-radius:9px;color:var(--mid);text-decoration:none;font-weight:600;font-size:14px}
+.nav-item:hover{background:var(--card);color:var(--text)}
+.nav-item.on{background:var(--acc-d);color:#fff;box-shadow:inset 2px 0 0 var(--acc2)}
+.ni{width:20px;text-align:center;color:var(--acc2);font-size:14px}
+.nav-div{height:1px;background:var(--line);margin:8px 10px}
+main{margin-left:var(--sw);min-height:100vh}
+.topbar{position:sticky;top:env(safe-area-inset-top,0px);height:3px;background:transparent;z-index:10}.topbar i{display:block;height:100%;width:0;background:var(--grad)}
+.mob{display:none}
+.sec{display:none;max-width:860px;margin:0 auto;padding-block:48px 80px;padding-left:max(28px,env(safe-area-inset-left,0px));padding-right:max(28px,env(safe-area-inset-right,0px))}
+.sec.on{display:block}
+.eyebrow{font:500 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--acc2);margin-bottom:12px}
+.h1{font:800 clamp(28px,4.2vw,44px)/1.12 var(--disp);margin:0 0 18px;text-wrap:balance;letter-spacing:-.01em}
+.h1 em{font-style:normal;background:var(--gradt);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:18px;color:var(--mid);max-width:66ch;margin:0 0 28px}
+.h2{font:800 20px var(--disp);margin:40px 0 16px;text-wrap:balance}
+p{margin:0 0 12px}.muted{color:var(--dim);font-size:14px}
+code{font:13.5px var(--mono);background:var(--card2);border:1px solid var(--line);padding:1px 6px;border-radius:6px;color:#dfe2ff;word-break:break-word}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{font:12px var(--mono);padding:5px 11px;border-radius:7px;border:1px solid}
+.t-acc{color:var(--acc2);background:var(--acc-d);border-color:var(--acc-b)}.t-blue{color:var(--blue);background:rgba(59,130,246,.12);border-color:rgba(59,130,246,.32)}
+.t-green{color:var(--green);background:var(--green-d);border-color:var(--green-b)}.t-violet{color:var(--violet);background:var(--violet-d);border-color:var(--violet-b)}
+.t-teal{color:var(--teal);background:rgba(20,184,166,.12);border-color:rgba(20,184,166,.32)}.t-gray{color:var(--mid);background:rgba(148,163,184,.1);border-color:rgba(148,163,184,.28)}
+.path{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.path.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pc{display:flex;flex-direction:column;gap:4px;padding:18px;border-radius:14px;background:var(--card);border:1px solid var(--line);text-decoration:none;color:var(--text);min-width:0}
+a.pc:hover{border-color:var(--acc-b);background:var(--card2)}
+.pc b{font:800 26px var(--disp);background:var(--gradt);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pc span{font-weight:700}.pc small{color:var(--dim);font-size:13px;line-height:1.45}
+.vids{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:10px}
+.vid{padding:16px 18px;border-radius:14px;background:var(--card);border:1px solid var(--line)}.vid b{display:block;margin-bottom:4px}.vid p{color:var(--mid);font-size:14px;margin:0}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;min-width:0}
+.card h4{margin:0 0 8px;font:800 15px var(--disp)}.card p{color:var(--mid);font-size:15px;margin:0}
+.list{margin:0;padding-left:20px;color:var(--mid)}.list li{margin:4px 0}.list b{color:var(--text)}
+.note{border-radius:12px;padding:14px 16px;margin:18px 0;border:1px solid}.note b{display:block;margin-bottom:4px}.note p{margin:0;color:var(--mid)}
+.note-acc{background:var(--acc-d);border-color:var(--acc-b)}.note-acc b{color:var(--acc2)}
+.note-green{background:var(--green-d);border-color:var(--green-b)}.note-green b{color:var(--green)}
+.note-violet{background:var(--violet-d);border-color:var(--violet-b)}.note-violet b{color:var(--violet)}
+.note-red{background:var(--red-d);border-color:var(--red-b)}.note-red b{color:var(--red)}
+.step{display:grid;grid-template-columns:40px minmax(0,1fr);gap:16px;padding:22px 0;border-bottom:1px solid var(--line)}
+.step-n{width:40px;height:40px;border-radius:12px;background:var(--grad);display:grid;place-items:center;font:800 15px var(--disp);color:#fff}
+.step-b h3{margin:6px 0 10px;font:800 17px var(--disp);text-wrap:balance}.step-b p{color:var(--mid)}
+.shot{margin:14px 0 6px}
+.zoom{display:block;width:100%;padding:0;border:1px solid var(--line2);border-radius:12px;overflow:hidden;background:#000;cursor:zoom-in}
+.zoom img{display:block;width:100%;height:auto;aspect-ratio:1920/1158;object-fit:cover}
+.zoom:focus-visible{outline:2px solid var(--acc2);outline-offset:2px}
+figcaption{font-size:13.5px;color:var(--dim);margin-top:8px}
+.tc{font:11px var(--mono);color:var(--acc2);background:var(--acc-d);border:1px solid var(--acc-b);border-radius:5px;padding:1px 6px;margin-right:8px}
+.code{position:relative;background:var(--card);border:1px solid var(--line2);border-radius:12px;padding:16px 18px;margin:8px 0 18px;overflow-x:auto}
+.code code{background:none;border:0;padding:0;font-size:14px;white-space:pre-wrap}
+.copy{position:absolute;top:8px;right:8px;font:11px var(--mono);background:var(--card2);color:var(--mid);border:1px solid var(--line2);border-radius:6px;padding:4px 8px;cursor:pointer}
+.copy:hover{color:#fff}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:10px}
+.faq summary{cursor:pointer;font-weight:700}.faq p{color:var(--mid);margin:10px 0 0}
+.contact{margin:20px 0}.contacts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.contacts span{font:13px var(--mono);background:var(--card2);border:1px solid var(--line2);border-radius:7px;padding:5px 10px;user-select:all}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:44px}
+.pager a{flex:1;max-width:50%;padding:14px 16px;border-radius:12px;background:var(--card);border:1px solid var(--line);text-decoration:none;color:var(--text);font-weight:700}
+.pager a small{display:block;font:10px var(--mono);color:var(--dim);text-transform:uppercase;letter-spacing:.08em}
+.pager a.nx{text-align:right;margin-left:auto}
+#lb{position:fixed;inset:0;background:rgba(4,4,14,.92);display:none;align-items:center;justify-content:center;z-index:50;padding:20px;cursor:zoom-out}
+#lb.on{display:flex}#lb img{max-width:100%;max-height:100%;border-radius:10px}
+@media (max-width:900px){
+ #side{transform:translateX(-100%);transition:transform .25s;width:min(86vw,300px)}#side.open{transform:none}
+ main{margin-left:0}
+ .mob{display:flex;align-items:center;gap:12px;position:sticky;top:env(safe-area-inset-top,0px);z-index:15;background:var(--bg2);border-bottom:1px solid var(--line);padding:12px max(16px,env(safe-area-inset-right,0px)) 12px max(16px,env(safe-area-inset-left,0px))}
+ .mob button{background:var(--card);border:1px solid var(--line2);color:#fff;border-radius:8px;font-size:18px;padding:4px 10px;cursor:pointer}
+ .mob b{font:800 13px var(--disp)}
+ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg2);z-index:16}
+ .sec{padding-block:28px 60px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+ .path,.path.two,.grid2,.vids{grid-template-columns:minmax(0,1fr)}
+ .step{grid-template-columns:32px minmax(0,1fr);gap:12px}.step-n{width:32px;height:32px;font-size:13px;border-radius:10px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<aside id="side">
+ <div class="logo"><div class="logo-i">AK</div><div><b>SEO/GEO-АГЕНТ</b><small>Anna Kotsur · SEO &amp; GEO</small></div></div>
+ <div class="prog"><div class="prog-l"><span>Пройдено</span><span id="pct">0%</span></div><div class="bar"><i id="pbar"></i></div></div>
+ <nav><a class="nav-item" href="#home" data-id="home"><span class="ni">◎</span>Обзор</a><a class="nav-item" href="#who" data-id="who"><span class="ni">☺</span>Для кого инструкция</a><a class="nav-item" href="#what" data-id="what"><span class="ni">✦</span>Что такое SEO и GEO</a><div class="nav-div"></div><a class="nav-item" href="#install" data-id="install"><span class="ni">⤓</span>Установка</a><a class="nav-item" href="#quick" data-id="quick"><span class="ni">▶</span>Быстрый старт</a><a class="nav-item" href="#gsc" data-id="gsc"><span class="ni">⌕</span>Search Console и Bing</a><div class="nav-div"></div><a class="nav-item" href="#rules" data-id="rules"><span class="ni">⚑</span>Правила агента</a><a class="nav-item" href="#help" data-id="help"><span class="ni">?</span>Если застряли</a><a class="nav-item" href="#next" data-id="next"><span class="ni">→</span>Что дальше</a></nav>
+</aside>
+<main>
+ <div class="mob"><button type="button" id="burger" aria-label="Меню">☰</button><b id="mtitle">SEO/GEO-агент</b></div>
+ <div class="topbar"><i id="tbar"></i></div>
+ <section class="sec" id="s-home" data-id="home">
+<div class="eyebrow">Anna Kotsur · SEO &amp; GEO · бесплатный SEO/GEO-агент для Claude Code</div>
+<h1 class="h1">Сайт, который находят<br><em>Google и нейросети</em></h1>
+<p class="lead">Пошаговый гайд к бесплатному SEO/GEO-агенту: от установки до выкладки, Search Console и Bing. Всё по шагам, со скриншотами и подписями. Агент открытый: <a href="https://github.com/kotsur-geo/claude-seo-geo-agent">github.com/kotsur-geo/claude-seo-geo-agent</a>.</p>
+<div class="h2">Что понадобится</div>
+<div class="tags"><span class="tag t-acc">Claude Code</span><span class="tag t-blue">Google Search Console</span><span class="tag t-teal">Bing Webmaster</span></div>
+<div class="h2">Путь</div>
+<div class="path">
+ <a class="pc" href="#install"><b>01</b><span>Установка</span><small>Одна команда, агент в Claude Code</small></a>
+ <a class="pc" href="#quick"><b>02</b><span>Быстрый старт</span><small>Диагноз, замер, семантика, правки, выкладка. Около часа</small></a>
+ <a class="pc" href="#gsc"><b>03</b><span>Search Console и Bing</span><small>Сайт подтверждён, карта отправлена</small></a>
+</div>
+<div class="pager"></div></section><section class="sec" id="s-who" data-id="who">
+<div class="eyebrow">Перед стартом</div>
+<h1 class="h1">Для кого эта <em>инструкция</em></h1>
+<p class="lead">Инструкция написана для совсем новичков: для тех, кто никогда раньше не встречал Google Search Console и Bing Webmaster и не умеет ими пользоваться. Поэтому здесь всё пошагово, с каждым кликом.</p>
+<div class="note note-acc"><b>Если Search Console у вас уже есть</b><p>Скажите агенту об этом. Он и сам увидит код подтверждения на сайте и пропустит то, что уже сделано.</p></div>
+<div class="note note-violet"><b>Платные сервисы</b><p>Агента можно докрутить и на платные сервисы и API: замеры, семантика, данные по конкурентам. Их нужно оплатить и подключить, в рамках урока этого не будет. На первых этапах бесплатного хватает с головой. Захотите докрутить агента до крутого монстра, пишите, расскажу как.</p></div>
+<div class="pager"></div></section><section class="sec" id="s-what" data-id="what">
+<div class="eyebrow">Немного теории</div>
+<h1 class="h1">SEO, GEO и что делает <em>агент</em></h1>
+<p class="lead"><b>SEO</b> делает так, чтобы сайт находили в Google и Bing. <b>GEO</b> (Generative Engine Optimization) делает так, чтобы ваш бизнес называли и цитировали нейросети: ChatGPT, Google AI-режим, Perplexity, Gemini, Copilot.</p>
+<div class="grid2">
+ <div class="card"><h4>Как ИИ выбирает, кого назвать</h4><p>Нейросеть ищет в интернете, режет страницы на куски и берёт те, где есть прямой ответ на вопрос, факты и цифры. Поэтому важно, чтобы первая фраза страницы сразу отвечала на вопрос человека, а каждый абзац был понятен сам по себе.</p></div>
+ <div class="card"><h4>Почему поиск всё ещё важен</h4><p>ChatGPT и Copilot во многом опираются на поиск Bing, Google AI-режим на поиск Google. Сайт, которого нет в индексе, ИИ просто не найдёт. Поэтому Search Console и Bing подключаем в первый же заход.</p></div>
+ <div class="card"><h4>Что даёт разметка</h4><p>Разметка schema.org объясняет машинам, кто вы: организация, услуги, цены, частые вопросы. Агент пишет её сам и проверяет кодом.</p></div>
+ <div class="card"><h4>Чего ждать и когда</h4><p>Доступ для ИИ открывается сразу после выкладки. Первые упоминания в ответах ИИ обычно приходят через 2-8 недель. Гарантий никто не даёт, но после агента ИИ есть что про вас найти и процитировать.</p></div>
+</div>
+<div class="h2">Что делает агент</div>
+<div class="path two">
+ <div class="pc static"><b>A</b><span>Быстрый старт</span><small>Один заход, около часа. Диагноз баллом 0-100, замер «до» в нейросетях, семантика, заголовки и тексты, robots.txt, карта сайта, разметка, выкладка только после вашего «да», Search Console, Bing, юридический минимум.</small></div>
+ <div class="pc static"><b>B</b><span>Дальше: PRO</span><small>Переписывает продающие страницы (услуги, пакеты, цены), подключает аналитику, через 4 недели замер «после» и рекомендации под ваш сайт. <a href="https://annakotsur.com/seo-geo-agent/">Подробно</a></small></div>
+</div>
+<div class="note note-green"><b>Главный принцип</b><p>Сначала увидеть сайт глазами ИИ и записать это цифрами, потом менять, потом проверить теми же вопросами.</p></div>
+<div class="pager"></div></section><section class="sec" id="s-install" data-id="install">
+<div class="eyebrow">Шаг 01</div>
+<h1 class="h1">Установка <em>агента</em></h1>
+<p class="lead">Несколько минут. Агент работает в приложении Claude на компьютере, во вкладке Code.</p>
+<div class="h2">Что нужно на компьютере</div>
+<ul class="list">
+ <li><b>Claude Code:</b> приложение Claude, вкладка Code. В обычном чате Claude в браузере агент не сможет подключиться к сайту и выложить правки.</li>
+ <li><b>Node.js</b> (nodejs.org, версия LTS): чтобы агент выкладывал сайт на Vercel или Cloudflare.</li>
+ <li><b>Python</b> (python.org/downloads, на Windows отметить «Add python.exe to PATH»): им агент проверяет свою работу, считает балл сайта и подбирает запросы.</li>
+ <li><b>Git</b> (git-scm.com): чтобы поставить агента одной командой и обновлять. Можно и без него, через ZIP.</li>
+ <li><b>Доступ к сайту:</b> аккаунт Vercel или Cloudflare и код сайта (GitHub или папка на компьютере). Сайт на WordPress, Shopify, Тильде или Wix тоже подходит: правки вы вставите сами по подсказкам агента.</li>
+</ul>
+<div class="h2">Установка</div>
+<div class="step"><div class="step-n">1</div><div class="step-b"><h3>Скачайте агента одной командой</h3><p>Откройте терминал и выполните одну команду.</p><p>Windows (PowerShell):</p><pre class="code"><button class="copy" type="button">Копировать</button><code>git clone https://github.com/kotsur-geo/claude-seo-geo-agent.git &quot;$env:USERPROFILE\.claude\skills\seo-geo-agent&quot;</code></pre><p>macOS и Linux:</p><pre class="code"><button class="copy" type="button">Копировать</button><code>git clone https://github.com/kotsur-geo/claude-seo-geo-agent.git ~/.claude/skills/seo-geo-agent</code></pre><p><b>Без git.</b> На странице <a href="https://github.com/kotsur-geo/claude-seo-geo-agent">агента на GitHub</a> зелёная кнопка «Code» → «Download ZIP». Распакуйте, папку переименуйте в <code>seo-geo-agent</code> и положите в папку скиллов: на Windows <code>C:\Users\&lt;вы&gt;\.claude\skills\</code>, на macOS <code>~/.claude/skills/</code>. Должно получиться <code>.claude/skills/seo-geo-agent/SKILL.md</code>.</p></div></div>
+<div class="step"><div class="step-n">2</div><div class="step-b"><h3>Перезапустите Claude полностью</h3><p>Закрыть окно мало: Claude продолжает работать в фоне и нового агента не увидит. Нужно выйти из приложения совсем.</p><p><b>Windows:</b> справа внизу на панели задач нажмите стрелку «^» (скрытые значки), найдите значок Claude, нажмите на него правой кнопкой и выберите «Выйти» (Quit). <b>macOS:</b> в верхнем меню Claude → Quit Claude или Cmd+Q.</p><p>Потом откройте Claude снова.</p></div></div>
+<div class="step"><div class="step-n">3</div><div class="step-b"><h3>Создайте рабочую папку</h3><p>Например <code>Документы/SEO-сайт</code>, и откройте её в Claude Code. В ней агент будет хранить проект, отчёты и ключи. Под каждый сайт своя папка: сайтов можно вести сколько угодно.</p></div></div>
+<div class="h2">Как запустить</div>
+<p>Первый раз:</p><pre class="code"><button class="copy" type="button">Копировать</button><code>Вот мой сайт: https://ваш-сайт.com. Сделай SEO и GEO.</code></pre>
+<p>В следующий раз, в той же папке:</p><pre class="code"><button class="copy" type="button">Копировать</button><code>Продолжим SEO/GEO</code></pre>
+<p>Агент отвечает на вашем языке: можно писать по-английски, по-немецки, по-украински.</p>
+<div class="note note-acc"><b>Агент помнит прогресс</b><p>Всё, что сделано, он записывает в файл проекта и в отчёт. Закончились токены, отвлеклись, вернулись через неделю: он продолжит с того же места.</p></div>
+<div class="note note-violet"><b>Агент работает только целиком</b><p>Файлы агента не меняйте и не разбирайте на части: если файл изменён или удалён, агент остановится и попросит переустановить его. Обновление: в папке агента команда <code>git pull</code> или новый ZIP целиком.</p></div>
+<div class="pager"></div></section><section class="sec" id="s-quick" data-id="quick">
+<div class="eyebrow">Шаг 02</div>
+<h1 class="h1">Быстрый <em>старт</em></h1>
+<p class="lead">Один заход, около часа. Агент ведёт по шагам и делает всё сам. От вас: войти в свои аккаунты, когда он попросит, ответить на вопросы о бизнесе и сказать «да». На скриншотах реальный проход агента по молодому сайту, ему пара дней.</p>
+<div class="step"><div class="step-n">1</div><div class="step-b"><h3>Запуск и подключение к сайту</h3><p>Пишете одну фразу с адресом сайта. Агент одним сообщением спрашивает о бизнесе и сам находит, где лежит сайт: Vercel, Cloudflare, GitHub или папка на компьютере. Входите в аккаунты вы сами, в окне браузера: пароли агенту не нужны. Перед первой правкой он делает запасную копию сайта.</p><p>Сайт на WordPress, Magento, Shopify, Хорошоп, Тильде или Wix: агент готовит тексты и куски кода и пошагово говорит, в какое поле что вставить, а после публикации сам проверяет живой сайт.</p><figure class="shot"><button class="zoom" data-src="img/q01.jpg" aria-label="Открыть крупно"><img src="img/q01.jpg" alt="Одна фраза с адресом сайта, и агент составляет план" loading="lazy"></button><figcaption>Одна фраза с адресом сайта, и агент составляет план</figcaption></figure><figure class="shot"><button class="zoom" data-src="img/q02.jpg" aria-label="Открыть крупно"><img src="img/q02.jpg" alt="Сайт, с которым работает агент на скриншотах" loading="lazy"></button><figcaption>Сайт, с которым работает агент на скриншотах</figcaption></figure></div></div>
+<div class="step"><div class="step-n">2</div><div class="step-b"><h3>Диагноз: балл от 0 до 100</h3><p>Агент смотрит сайт глазами Google и нейросетей и ставит балл по 9 группам: пускает ли сайт ИИ-ботов, не режет ли их хостинг капчей, нет ли запрета индексации, видит ли ИИ текст без JavaScript, нет ли скрытого текста для нейросетей, разметка, заголовки, структура текста, свежесть, автор и профили.</p><p>Плюс скорость на телефоне и опись всех страниц сайта, а не только меню: битые ссылки, копии сайта на других адресах, превью ссылки в мессенджерах, иконка, заглушки вроде телефона из нулей. Сайт давно в Google, а позиций нет: агент разбирает страницы по группам и находит причины. У сайта на скриншотах было 69 из 100.</p><p>Всё собирается в одну страницу-отчёт: что мешает, по важности и простыми словами. Она открывается в браузере.</p><figure class="shot"><button class="zoom" data-src="img/q03.jpg" aria-label="Открыть крупно"><img src="img/q03.jpg" alt="Диагноз в чате: балл и что мешает" loading="lazy"></button><figcaption>Диагноз в чате: балл и что мешает</figcaption></figure><figure class="shot"><button class="zoom" data-src="img/q04.jpg" aria-label="Открыть крупно"><img src="img/q04.jpg" alt="Страница-отчёт: шаги, статус, все отчёты" loading="lazy"></button><figcaption>Страница-отчёт: шаги, статус, все отчёты</figcaption></figure></div></div>
+<div class="step"><div class="step-n">3</div><div class="step-b"><h3>Замер «до» в нейросетях</h3><p>Агент составляет 5 вопросов так, как их задают живые клиенты, и задаёт их ChatGPT, Google и Perplexity во встроенном браузере, без входа в аккаунт: залогиненный ChatGPT помнит вас и отвечает вам, а не клиенту. Каждый вопрос в новом чате, на каждый ответ скрин. Записывает, назван ли бизнес, есть ли ссылка на сайт и кого советуют вместо вас.</p><p>Можно и самому: агент выдаст вопросы, вы пройдёте по нейросетям и скинете скрины. Так экономятся токены.</p><figure class="shot"><button class="zoom" data-src="img/q05.jpg" aria-label="Открыть крупно"><img src="img/q05.jpg" alt="Агент сам ищет в Google во встроенном браузере" loading="lazy"></button><figcaption>Агент сам ищет в Google во встроенном браузере</figcaption></figure><figure class="shot"><button class="zoom" data-src="img/q06.jpg" aria-label="Открыть крупно"><img src="img/q06.jpg" alt="Тот же вопрос в ChatGPT, без входа в аккаунт" loading="lazy"></button><figcaption>Тот же вопрос в ChatGPT, без входа в аккаунт</figcaption></figure></div></div>
+<div class="step"><div class="step-n">4</div><div class="step-b"><h3>Где просят вход, агент спрашивает вас</h3><p>Perplexity без входа отвечать не стал. Агент не полез в обход, а предложил Copilot от Microsoft: он работает без входа и в Европе им пользуются часто.</p><figure class="shot"><button class="zoom" data-src="img/q07.jpg" aria-label="Открыть крупно"><img src="img/q07.jpg" alt="Perplexity просит войти: агент останавливается" loading="lazy"></button><figcaption>Perplexity просит войти: агент останавливается</figcaption></figure><figure class="shot"><button class="zoom" data-src="img/q08.jpg" aria-label="Открыть крупно"><img src="img/q08.jpg" alt="Замер продолжается в Copilot" loading="lazy"></button><figcaption>Замер продолжается в Copilot</figcaption></figure></div></div>
+<div class="step"><div class="step-n">5</div><div class="step-b"><h3>Итог замера</h3><p>В примере сайт не назвали ни разу. Для нового сайта это нормально: это точка «до». Через 4-8 недель напишите агенту «повтори замер»: он задаст те же вопросы и покажет, что изменилось.</p><figure class="shot"><button class="zoom" data-src="img/q09.jpg" aria-label="Открыть крупно"><img src="img/q09.jpg" alt="Отчёт после замера" loading="lazy"></button><figcaption>Отчёт после замера</figcaption></figure></div></div>
+<div class="step"><div class="step-n">6</div><div class="step-b"><h3>Что ищут клиенты и карта страниц</h3><p>Агент бесплатно собирает подсказки Google и вопросы из блока «Люди также спрашивают». Из этого делает карту: у каждой страницы один главный запрос. Пока вы не скажете «да», правки не начинаются.</p><p>Сайт услуг на 10-100 страниц: в этой версии агент делает технику на всех страницах, главную и 3-5 страниц для пробы. Остальные страницы вы доделаете по образцу пилота.</p><figure class="shot"><button class="zoom" data-src="img/q10.jpg" aria-label="Открыть крупно"><img src="img/q10.jpg" alt="Карта страниц: главный запрос для каждой" loading="lazy"></button><figcaption>Карта страниц: главный запрос для каждой</figcaption></figure></div></div>
+<div class="step"><div class="step-n">7</div><div class="step-b"><h3>Правки и пробная версия</h3><p>Заголовки и описания под запросы, текст главной, частые вопросы, разметка, карта сайта, robots.txt, картинка-превью, иконка, страница 404, переход с http на https. Что на сайте уже хорошо, агент не трогает. Живой сайт пока не меняется: агент собирает копию и открывает её в браузере. Пройдитесь по ней и проверьте, не ушли ли тексты от ваших смыслов.</p><figure class="shot"><button class="zoom" data-src="img/q11.jpg" aria-label="Открыть крупно"><img src="img/q11.jpg" alt="Пробная версия открыта на компьютере (localhost)" loading="lazy"></button><figcaption>Пробная версия открыта на компьютере (localhost)</figcaption></figure></div></div>
+<div class="step"><div class="step-n">8</div><div class="step-b"><h3>«Да», выкладка, проверка живого</h3><p>Пишете «да, выкладывай». Без вашего «да» на живой сайт не попадает ничего. После выкладки агент сам проверяет уже живой сайт: в примере балл стал 92 из 100.</p><figure class="shot"><button class="zoom" data-src="img/q17.jpg" aria-label="Открыть крупно"><img src="img/q17.jpg" alt="Выкладка только после «да»" loading="lazy"></button><figcaption>Выкладка только после «да»</figcaption></figure></div></div>
+<p class="muted">Подключение Search Console и Bing в этом же заходе: следующий раздел.</p>
+<div class="step"><div class="step-n">9</div><div class="step-b"><h3>Юридический минимум</h3><p>В конце агент смотрит юридический минимум по стране: Impressum, политика конфиденциальности, условия, возврат, cookie. Сам юридические тексты не пишет, говорит, что есть и чего не хватает.</p><figure class="shot"><button class="zoom" data-src="img/q24.jpg" aria-label="Открыть крупно"><img src="img/q24.jpg" alt="Проверка юридического минимума" loading="lazy"></button><figcaption>Проверка юридического минимума</figcaption></figure></div></div>
+<div class="step"><div class="step-n">10</div><div class="step-b"><h3>Итог</h3><p>Агент коротко пишет, что сделано, балл «было» и «стало» и чего ждать. Доступ для ИИ открывается сразу после выкладки, первые упоминания в ответах ИИ обычно через 2-8 недель. Через 4-8 недель напишите агенту «повтори замер»: он задаст те же вопросы и покажет, что изменилось.</p></div></div>
+<div class="pager"></div></section><section class="sec" id="s-gsc" data-id="gsc">
+<div class="eyebrow">Шаг 03</div>
+<h1 class="h1">Google Search Console <em>и Bing</em></h1>
+<p class="lead">Сайт должен быть в индексе: без этого ИИ его не найдёт. Пройдите этот путь один раз вместе с агентом, он подскажет каждый клик.</p>
+<div class="h2">Google Search Console</div>
+<div class="step"><div class="step-n">1</div><div class="step-b"><h3>Добавить ресурс</h3><p>Откройте <code>search.google.com/search-console</code>, нажмите «Добавить ресурс».</p><figure class="shot"><button class="zoom" data-src="img/q12.jpg" aria-label="Открыть крупно"><img src="img/q12.jpg" alt="Стартовая страница Search Console: «Добавить сайт»" loading="lazy"></button><figcaption>Стартовая страница Search Console: «Добавить сайт»</figcaption></figure></div></div>
+<div class="step"><div class="step-n">2</div><div class="step-b"><h3>Ресурс с префиксом URL</h3><p>Справа выберите «Ресурс с префиксом URL» и вставьте адрес сайта так, как вам выдал Claude.</p><figure class="shot"><button class="zoom" data-src="img/q13.jpg" aria-label="Открыть крупно"><img src="img/q13.jpg" alt="Выбираем «Ресурс с префиксом URL»" loading="lazy"></button><figcaption>Выбираем «Ресурс с префиксом URL»</figcaption></figure><figure class="shot"><button class="zoom" data-src="img/q14.jpg" aria-label="Открыть крупно"><img src="img/q14.jpg" alt="Вставляем адрес сайта и жмём «Продолжить»" loading="lazy"></button><figcaption>Вставляем адрес сайта и жмём «Продолжить»</figcaption></figure></div></div>
+<div class="step"><div class="step-n">3</div><div class="step-b"><h3>Тег HTML отдаём агенту</h3><p>Откройте вкладку «Тег HTML», скопируйте тег и отдайте агенту. Окно пока не закрывайте: агент вставит тег в код сайта вместе с остальными правками.</p><figure class="shot"><button class="zoom" data-src="img/q15.jpg" aria-label="Открыть крупно"><img src="img/q15.jpg" alt="Вкладка «Тег HTML»: копируем тег" loading="lazy"></button><figcaption>Вкладка «Тег HTML»: копируем тег</figcaption></figure><figure class="shot"><button class="zoom" data-src="img/q16.jpg" aria-label="Открыть крупно"><img src="img/q16.jpg" alt="Вставляем тег в чат агенту" loading="lazy"></button><figcaption>Вставляем тег в чат агенту</figcaption></figure></div></div>
+<div class="step"><div class="step-n">4</div><div class="step-b"><h3>Подтвердить</h3><p>После выкладки вернитесь в Search Console и нажмите «Подтвердить». Google подтвердит, что это ваш сайт.</p><figure class="shot"><button class="zoom" data-src="img/q18.jpg" aria-label="Открыть крупно"><img src="img/q18.jpg" alt="Подтверждение прошло" loading="lazy"></button><figcaption>Подтверждение прошло</figcaption></figure></div></div>
+<div class="step"><div class="step-n">5</div><div class="step-b"><h3>Карта сайта и индексация</h3><p>По подсказке агента отправьте карту сайта и попросите проиндексировать главные страницы через «Проверка URL» и «Запросить индексирование». «URL нет в индексе Google» на новом сайте это нормально.</p><figure class="shot"><button class="zoom" data-src="img/q19.jpg" aria-label="Открыть крупно"><img src="img/q19.jpg" alt="Раздел «Файлы Sitemap»: отправляем карту сайта" loading="lazy"></button><figcaption>Раздел «Файлы Sitemap»: отправляем карту сайта</figcaption></figure><figure class="shot"><button class="zoom" data-src="img/q20.jpg" aria-label="Открыть крупно"><img src="img/q20.jpg" alt="Проверка URL: запрос на индексирование отправлен" loading="lazy"></button><figcaption>Проверка URL: запрос на индексирование отправлен</figcaption></figure></div></div>
+<div class="h2">Bing Webmaster</div>
+<p>На поиск Bing во многом опираются Copilot и поиск в ChatGPT, пропускать не стоит.</p>
+<div class="step"><div class="step-n">6</div><div class="step-b"><h3>Вход и импорт из Search Console</h3><p>Откройте <code>bing.com/webmasters</code>, войдите тем же Google-аккаунтом и нажмите «Импорт» из Search Console. Сайт и карта сайта подтянутся сами.</p><figure class="shot"><button class="zoom" data-src="img/q21.jpg" aria-label="Открыть крупно"><img src="img/q21.jpg" alt="Bing Webmaster: «Get started»" loading="lazy"></button><figcaption>Bing Webmaster: «Get started»</figcaption></figure><figure class="shot"><button class="zoom" data-src="img/q22.jpg" aria-label="Открыть крупно"><img src="img/q22.jpg" alt="Импорт сайта из Google Search Console" loading="lazy"></button><figcaption>Импорт сайта из Google Search Console</figcaption></figure></div></div>
+<div class="step"><div class="step-n">7</div><div class="step-b"><h3>Проверить карту сайта</h3><p>В разделе «Sitemaps» должна стоять ваша карта сайта.</p><figure class="shot"><button class="zoom" data-src="img/q23.jpg" aria-label="Открыть крупно"><img src="img/q23.jpg" alt="Карта сайта в Bing на месте" loading="lazy"></button><figcaption>Карта сайта в Bing на месте</figcaption></figure></div></div>
+<div class="note note-acc"><b>Если в админке что-то непонятно</b><p>Просто закиньте скрин в Claude. Он подскажет по шагам, куда нажимать и что делать.</p></div>
+<div class="pager"></div></section><section class="sec" id="s-rules" data-id="rules">
+<div class="eyebrow">Безопасность</div>
+<h1 class="h1">Что агент делает <em>и чего не делает</em></h1>
+<div class="grid2">
+ <div class="card"><h4>Ваш сайт в безопасности</h4><ul class="list"><li>На живой сайт ничего без вашего «да», сначала пробная версия.</li><li>Запасная копия перед первой правкой.</li><li>Что работает, не заменяет. Чужой код не трогает.</li><li>Ничего не удаляет на хостинге, DNS не меняет, платное не включает.</li><li>Адрес страницы меняет только с переадресацией 301.</li></ul></div>
+ <div class="card"><h4>Только то, что есть у любого</h4><ul class="list"><li>Без платных сервисов и API, даже если ключ лежит на компьютере.</li><li>Без чужих ключей и данных из других папок.</li><li>Пароли и ключи в чат не просит.</li><li>Замер в нейросетях только без входа в аккаунт.</li></ul></div>
+ <div class="card"><h4>Честно</h4><ul class="list"><li>Никаких гарантий трафика, позиций и заявок.</li><li>Первые упоминания в ИИ обычно через 2-8 недель.</li><li>Без скрытого текста для ИИ, без покупки ссылок и накрутки.</li><li>Юридические тексты не пишет.</li><li>Каждый шаг закрывается только с доказательством, проверяет живой сайт.</li></ul></div>
+ <div class="card"><h4>Работает только целиком</h4><ul class="list"><li>Делает быстрый старт, шаги 1-8. Чего нет в его задачах, говорит прямо и подсказывает, как сделать руками.</li><li>Не дописывает себя и не учится по чужим спискам возможностей.</li><li>Не разбирается на части: модули и скрипты работают только внутри агента.</li><li>Файлы агента изменены: он остановится и попросит переустановить.</li></ul></div>
+</div>
+<div class="pager"></div></section><section class="sec" id="s-help" data-id="help">
+<div class="eyebrow">Помощь</div>
+<h1 class="h1">Если что-то <em>не получается</em></h1>
+<div class="faq">
+<details><summary>Не понимаю, куда нажать в админке</summary><p>Закиньте скрин в Claude. Он подскажет по шагам, куда нажимать и что делать.</p></details>
+<details><summary>Закончились токены посреди шага</summary><p>Ничего не потеряется. Вернитесь в ту же папку и напишите «Продолжим SEO/GEO»: агент прочитает файл проекта и продолжит с того же места.</p></details>
+<details><summary>Perplexity или ChatGPT просят войти</summary><p>Агент не обходит вход. Он предложит другую нейросеть без входа (например Copilot) или выдаст вам вопросы, чтобы вы прошли сами и скинули скрины.</p></details>
+<details><summary>Сайт на WordPress, Shopify, Тильде или Wix</summary><p>Агент подготовит все правки, а вставите их вы сами по его подсказкам.</p></details>
+<details><summary>Агент пишет «СТОП: агент изменён или неполный»</summary><p>Какой-то файл агента изменён, удалён или добавлен лишний. Переустановите агента: в его папке <code>git pull</code> или скачайте ZIP с GitHub заново и замените папку целиком. Ваши проекты лежат в рабочих папках сайтов и не пропадут.</p></details>
+</div>
+<p class="muted">Нашли ошибку в агенте: <a href="https://github.com/kotsur-geo/claude-seo-geo-agent/issues">напишите на GitHub</a>.</p>
+<div class="pager"></div></section><section class="sec" id="s-next" data-id="next">
+<div class="eyebrow">Дальше</div>
+<h1 class="h1">Что <em>дальше</em></h1>
+<p class="lead">Через 4-8 недель напишите агенту «повтори замер»: он задаст те же вопросы и покажет, что изменилось. Через неделю загляните в Search Console и Bing: по каким запросам сайт уже видят.</p>
+<div class="card"><h4>Если захотите идти дальше: PRO</h4><p>Версия PRO переписывает продающие страницы (услуги, пакеты, цены) под Google и ИИ, подключает аналитику (Google Analytics, Clarity), через 4 недели делает замер «после» теми же вопросами и даёт рекомендации под ваш сайт.</p><p><a href="https://annakotsur.com/seo-geo-agent/">Подробно о PRO</a></p></div>
+<div class="card contact"><h4>Анна Коцур, SEO и GEO</h4><p>Автор агента.</p><p class="contacts"><span><a href="https://annakotsur.com">annakotsur.com</a></span><span><a href="https://t.me/anettiya">Telegram: @anettiya</a></span><span>info@annakotsur.com</span></p></div>
+<p class="muted">Агент бесплатный для своих сайтов и сайтов клиентов. Менять, разбирать на части, перепродавать и выкладывать его под своим именем нельзя: <a href="https://github.com/kotsur-geo/claude-seo-geo-agent/blob/main/LICENSE.md">лицензия</a>.</p>
+<div class="pager"></div></section>
+</main>
+<div id="lb" role="dialog" aria-label="Скриншот крупно"><img alt=""></div>
+<script>
+const ORDER=["home","who","what","install","quick","gsc","rules","help","next"], T={"home":"Обзор","who":"Для кого инструкция","what":"Что такое SEO и GEO","install":"Установка","quick":"Быстрый старт","gsc":"Search Console и Bing","rules":"Правила агента","help":"Если застряли","next":"Что дальше"};
+const seen=new Set();
+function show(id){
+ if(!ORDER.includes(id)) id="home";
+ document.querySelectorAll(".sec").forEach(s=>s.classList.toggle("on",s.dataset.id===id));
+ document.querySelectorAll(".nav-item").forEach(a=>a.classList.toggle("on",a.dataset.id===id));
+ seen.add(id); const p=Math.round(seen.size/ORDER.length*100);
+ document.getElementById("pct").textContent=p+"%"; document.getElementById("pbar").style.width=p+"%";
+ document.getElementById("tbar").style.width=((ORDER.indexOf(id)+1)/ORDER.length*100)+"%";
+ document.getElementById("mtitle").textContent=T[id];
+ document.getElementById("side").classList.remove("open"); window.scrollTo(0,0);
+}
+document.querySelectorAll(".sec").forEach(s=>{
+ const i=ORDER.indexOf(s.dataset.id), pg=s.querySelector(".pager"); let h="";
+ if(i>0) h+=`<a href="#${ORDER[i-1]}"><small>Назад</small>${T[ORDER[i-1]]}</a>`;
+ if(i<ORDER.length-1) h+=`<a class="nx" href="#${ORDER[i+1]}"><small>Дальше</small>${T[ORDER[i+1]]}</a>`;
+ pg.innerHTML=h;
+});
+addEventListener("hashchange",()=>show(location.hash.slice(1)));
+show(location.hash.slice(1)||"home");
+document.getElementById("burger").onclick=()=>document.getElementById("side").classList.toggle("open");
+const lb=document.getElementById("lb"), lbi=lb.querySelector("img");
+document.querySelectorAll(".zoom").forEach(b=>b.onclick=()=>{lbi.src=b.dataset.src; lbi.alt=b.querySelector("img").alt; lb.classList.add("on")});
+lb.onclick=()=>lb.classList.remove("on");
+addEventListener("keydown",e=>{if(e.key==="Escape") lb.classList.remove("on")});
+document.querySelectorAll(".copy").forEach(b=>b.onclick=()=>{
+ const t=b.nextElementSibling.textContent;
+ const ok=()=>{b.textContent="Скопировано"; setTimeout(()=>b.textContent="Копировать",1500)};
+ (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(ok).catch(()=>{const r=document.createRange(); r.selectNodeContents(b.nextElementSibling); const s=getSelection(); s.removeAllRanges(); s.addRange(r)});
+});
+</script>
