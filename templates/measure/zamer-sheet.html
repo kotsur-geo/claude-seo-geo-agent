@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Лист замера GEO</title>
+<style>
+  :root{--bg:#f7f7f5;--card:#fff;--ink:#1d1f24;--mut:#6a6f7a;--line:#dcdde1;--acc:#2f4858;--ok:#1f7a4d;--bad:#a33a2b;--soft:#eef1f3}
+  @media (prefers-color-scheme: dark){:root{--bg:#15171b;--card:#1d2026;--ink:#e8e9ec;--mut:#9aa0ab;--line:#30343c;--acc:#8fb3c7;--ok:#6cc59a;--bad:#e58b7c;--soft:#252932}}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  main{max-width:1200px;margin:0 auto;padding:24px 16px 64px}
+  h1{font-size:24px;margin:0 0 4px} h2{font-size:18px;margin:0 0 12px}
+  .mut{color:var(--mut);font-size:13px}
+  section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin:16px 0}
+  .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  input,select,textarea{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:5px 8px}
+  input[type=text]{min-width:0}
+  button{font:inherit;border:1px solid var(--acc);background:var(--acc);color:var(--card);border-radius:8px;padding:7px 14px;cursor:pointer}
+  button.ghost{background:transparent;color:var(--acc)}
+  .wrap{overflow-x:auto}
+  table{border-collapse:collapse;width:100%}
+  th,td{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left;vertical-align:top;font-size:13px}
+  th{background:var(--soft);position:sticky;top:0}
+  td input[type=text]{width:100%}
+  .qtext{width:100%}
+  .num{text-align:right;font-variant-numeric:tabular-nums}
+  .big{font-size:28px;font-weight:700}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+  .kpi{border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+  .yes{color:var(--ok);font-weight:600} .no{color:var(--bad)}
+  .note{background:var(--soft);border-radius:8px;padding:10px 12px;font-size:13px}
+  @media print{button,.noprint{display:none} section{break-inside:avoid;border:none} th{position:static}}
+</style>
+</head>
+<body>
+<main>
+  <h1>Лист замера: видят ли ИИ ваш сайт</h1>
+  <p class="mut">Заготовка 3 из 3 GEO AI агента v2. Работает офлайн в браузере. Данные хранятся только в этом браузере; для надёжности скачивайте CSV после каждого прогона и кладите в папку проекта <code>zamer/</code>.</p>
+
+  <section>
+    <h2>Проект</h2>
+    <div class="row">
+      <label>Бренд <input type="text" id="brand" placeholder="название"></label>
+      <label>Сайт <input type="text" id="domain" placeholder="example.com"></label>
+      <button class="ghost" onclick="document.getElementById('file').click()">Загрузить CSV</button>
+      <input type="file" id="file" accept=".csv,text/csv" hidden>
+      <button onclick="exportCSV()">Скачать CSV</button>
+      <button class="ghost" onclick="window.print()">Печать</button>
+      <button class="ghost" onclick="resetAll()">Очистить всё</button>
+    </div>
+    <p class="mut" id="saved"></p>
+  </section>
+
+  <section>
+    <h2>1. Контрольные вопросы (10-15)</h2>
+    <p class="mut">Живым языком, как спрашивают люди. После прогона «до» формулировки не меняются: новый вопрос добавляйте новой строкой.</p>
+    <div class="wrap"><table id="qtable"><thead><tr><th>№</th><th>Вопрос</th><th>Тип</th></tr></thead><tbody></tbody></table></div>
+  </section>
+
+  <section>
+    <h2>2. Прогон</h2>
+    <div class="row">
+      <label>Прогон <select id="run"></select></label>
+      <label>Дата <input type="date" id="rundate"></label>
+      <label>Режим <input type="text" id="mode" value="приватное окно, без входа" size="28"></label>
+      <span class="mut">Движки:</span>
+      <span id="engines"></span>
+    </div>
+    <p class="mut">Упомянут = бренд или сайт назван в тексте ответа. Процитирован = ссылка на ваш сайт в источниках. Реклама под ответом не считается. AI-обзор не показался = «нет ответа».</p>
+    <div class="wrap"><table id="grid"><thead><tr>
+      <th>№</th><th>Движок</th><th>Упомянут</th><th>Процитирован</th><th>Место</th><th>Кто вместо нас (через запятую)</th><th>Источники в ответе (адреса через пробел)</th><th>Наша ссылка</th><th>Скрин</th><th>Заметка</th>
+    </tr></thead><tbody></tbody></table></div>
+  </section>
+
+  <section>
+    <h2>3. Подсчёт</h2>
+    <div class="row noprint">
+      <label>Было <select id="runA"></select></label>
+      <label>Стало <select id="runB"></select></label>
+    </div>
+    <div id="metrics"></div>
+    <p class="note">Один прогон это оценка, а не приговор: ответы ИИ плавают. Выводы не громче данных. Первые цитаты обычно появляются через 2-8 недель после фундамента.</p>
+  </section>
+</main>
+
+<script>
+const ENGINES = ["ChatGPT","Perplexity","Google AI-обзор","Copilot","Gemini"];
+const CORE = ["ChatGPT","Perplexity","Google AI-обзор","Copilot","Gemini"];
+const TYPES = ["что это такое","у меня проблема","сравнение","лучшие","локальный","о бренде"];
+const RUNS = ["до","после","повтор-3","повтор-4","повтор-5"];
+const COLS = ["Прогон","Дата","№","Вопрос","Тип вопроса","Движок","Режим","Упомянут","Процитирован","Место","Кто вместо нас","Источники в ответе","Наша ссылка","Скрин","Заметка"];
+const KEY = "geo-zamer-v2";
+const PLAN = ["что это такое","что это такое","у меня проблема","у меня проблема","у меня проблема","сравнение","сравнение","лучшие","лучшие","локальный","локальный","локальный","о бренде","о бренде","у меня проблема"];
+
+function blank(){
+  return {brand:"",domain:"",engines:CORE.slice(),run:"до",
+    questions:PLAN.map((t,i)=>({n:i+1,text:"",type:t})),
+    runs:{}};
+}
+let S = blank();
+try{ const raw = localStorage.getItem(KEY); if(raw){ S = Object.assign(blank(), JSON.parse(raw)); } }catch(e){}
+
+function save(){
+  try{ localStorage.setItem(KEY, JSON.stringify(S)); document.getElementById("saved").textContent = "Сохранено в браузере: " + new Date().toLocaleTimeString(); }
+  catch(e){ document.getElementById("saved").textContent = "Браузер не даёт сохранить: скачайте CSV."; }
+}
+const esc = s => String(s==null?"":s).replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const yes = v => ["да","yes","ja","так","1","+"].includes(String(v||"").trim().toLowerCase());
+const no = v => ["нет","no","nein","ні","0","-"].includes(String(v||"").trim().toLowerCase());
+const noans = v => String(v||"").trim().toLowerCase().startsWith("нет ответа");
+
+function runData(run){ if(!S.runs[run]) S.runs[run] = {date:"",mode:"приватное окно, без входа",cells:{}}; return S.runs[run]; }
+
+function renderHead(){
+  document.getElementById("brand").value = S.brand;
+  document.getElementById("domain").value = S.domain;
+  const runSel = document.getElementById("run");
+  const allRuns = Array.from(new Set(RUNS.concat(Object.keys(S.runs))));
+  runSel.innerHTML = allRuns.map(r=>`<option ${r===S.run?"selected":""}>${esc(r)}</option>`).join("");
+  const rd = runData(S.run);
+  document.getElementById("rundate").value = rd.date || "";
+  document.getElementById("mode").value = rd.mode || "";
+  document.getElementById("engines").innerHTML = ENGINES.map(e=>
+    `<label><input type="checkbox" data-eng="${esc(e)}" ${S.engines.includes(e)?"checked":""}> ${esc(e)}${CORE.includes(e)?"":" (по желанию)"}</label>`).join(" ");
+  const opts = sel => Object.keys(S.runs).map(r=>`<option ${r===sel?"selected":""}>${esc(r)}</option>`).join("");
+  const keys = Object.keys(S.runs);
+  document.getElementById("runA").innerHTML = opts(S.runA || keys[0]);
+  document.getElementById("runB").innerHTML = opts(S.runB || keys[keys.length-1]);
+}
+
+function renderQuestions(){
+  const tb = document.querySelector("#qtable tbody");
+  tb.innerHTML = S.questions.map((q,i)=>`<tr>
+    <td class="num">${q.n}</td>
+    <td><input class="qtext" type="text" data-q="${i}" value="${esc(q.text)}" placeholder="вопрос как его задаёт клиент"></td>
+    <td><select data-qt="${i}">${TYPES.map(t=>`<option ${t===q.type?"selected":""}>${t}</option>`).join("")}</select></td></tr>`).join("")
+    + `<tr><td></td><td><button class="ghost" onclick="addQ()">+ вопрос</button></td><td></td></tr>`;
+}
+function addQ(){ S.questions.push({n:S.questions.length+1,text:"",type:"у меня проблема"}); save(); renderQuestions(); renderGrid(); }
+
+function renderGrid(){
+  const rd = runData(S.run);
+  const tb = document.querySelector("#grid tbody");
+  const qs = S.questions.filter(q=>q.text.trim());
+  if(!qs.length){ tb.innerHTML = `<tr><td colspan="10" class="mut">Сначала впишите вопросы в раздел 1.</td></tr>`; return; }
+  let h = "";
+  for(const q of qs){
+    for(const e of S.engines){
+      const k = q.n + "|" + e, c = rd.cells[k] || {};
+      const sel = (f, list) => `<select data-k="${esc(k)}" data-f="${f}"><option></option>${list.map(v=>`<option ${c[f]===v?"selected":""}>${v}</option>`).join("")}</select>`;
+      const inp = (f, w) => `<input type="text" data-k="${esc(k)}" data-f="${f}" value="${esc(c[f]||"")}" ${w?`size="${w}"`:""}>`;
+      h += `<tr><td class="num" title="${esc(q.text)}">${q.n}</td><td>${esc(e)}</td>
+        <td>${sel("men",["да","нет","нет ответа"])}</td><td>${sel("cit",["да","нет"])}</td>
+        <td>${inp("place",3)}</td><td>${inp("who")}</td><td>${inp("src")}</td><td>${inp("our")}</td>
+        <td>${inp("shot")}</td><td>${inp("note")}</td></tr>`;
+    }
+  }
+  tb.innerHTML = h;
+}
+
+function cellsOf(run){
+  const rd = S.runs[run]; if(!rd) return [];
+  const out = [];
+  for(const [k,c] of Object.entries(rd.cells)){
+    const [n, e] = [k.split("|")[0], k.split("|").slice(1).join("|")];
+    const q = S.questions.find(x=>String(x.n)===String(n)) || {};
+    out.push(Object.assign({n, engine:e, type:q.type||"", text:q.text||""}, c));
+  }
+  return out;
+}
+function stats(rows){
+  let ans=0,men=0,cit=0,na=0,empty=0;
+  for(const r of rows){
+    if(noans(r.men)){na++;continue;}
+    if(!yes(r.men) && !no(r.men)){empty++;continue;}
+    ans++; if(yes(r.men)) men++; if(yes(r.cit)) cit++;
+  }
+  return {ans,men,cit,na,empty};
+}
+const pct = (a,b) => b ? Math.round(100*a/b)+"%" : "н/д";
+function host(u){ try{ if(!/^https?:/.test(u)) u = "https://"+u; return new URL(u).hostname.replace(/^www\./,""); }catch(e){ return ""; } }
+function counter(rows, f, split){
+  const m = new Map();
+  for(const r of rows){ for(let x of String(r[f]||"").split(split)){ x = f==="src" ? host(x.trim()) : x.trim(); if(x && !["-","нет","никого"].includes(x.toLowerCase())) m.set(x,(m.get(x)||0)+1); } }
+  return Array.from(m.entries()).sort((a,b)=>b[1]-a[1]).slice(0,8);
+}
+
+function renderMetrics(){
+  const A = document.getElementById("runA").value, B = document.getElementById("runB").value;
+  S.runA = A; S.runB = B;
+  const runs = Array.from(new Set([A,B].filter(Boolean)));
+  if(!runs.length){ document.getElementById("metrics").innerHTML = `<p class="mut">Нет данных прогонов.</p>`; return; }
+  let h = `<div class="kpis">`;
+  for(const r of runs){
+    const s = stats(cellsOf(r));
+    h += `<div class="kpi"><div class="mut">«${esc(r)}» ${esc((S.runs[r]||{}).date||"")}</div>
+      <div class="big">${pct(s.men,s.ans)}</div><div class="mut">доля упоминаний (${s.men} из ${s.ans})</div>
+      <div class="big">${pct(s.cit,s.ans)}</div><div class="mut">доля цитат (${s.cit} из ${s.ans})</div>
+      <div class="mut">нет ответа: ${s.na}${s.empty?` · <span class="no">не заполнено: ${s.empty}</span>`:""}</div></div>`;
+  }
+  h += `</div>`;
+  const table = (title, field, keys) => {
+    let t = `<h3>${title}</h3><div class="wrap"><table><thead><tr><th></th>`;
+    for(const r of runs) t += `<th>упоминания «${esc(r)}»</th><th>цитаты «${esc(r)}»</th>`;
+    t += `</tr></thead><tbody>`;
+    for(const k of keys){
+      t += `<tr><td>${esc(k)}</td>`;
+      for(const r of runs){ const s = stats(cellsOf(r).filter(x=>x[field]===k)); t += `<td class="num">${pct(s.men,s.ans)}</td><td class="num">${pct(s.cit,s.ans)}</td>`; }
+      t += `</tr>`;
+    }
+    return t + `</tbody></table></div>`;
+  };
+  h += table("По движкам","engine",ENGINES.filter(e=>runs.some(r=>cellsOf(r).some(x=>x.engine===e))));
+  h += table("По типам вопросов","type",TYPES);
+  for(const r of runs){
+    const rows = cellsOf(r);
+    const lead = counter(rows,"who",/[,;]/), src = counter(rows,"src",/\s+/);
+    h += `<h3>«${esc(r)}»: кто вместо нас и чьи источники</h3><div class="row">
+      <div style="flex:1;min-width:240px"><table><thead><tr><th>Кого называют</th><th class="num">раз</th></tr></thead><tbody>${lead.map(x=>`<tr><td>${esc(x[0])}</td><td class="num">${x[1]}</td></tr>`).join("")||`<tr><td class="mut" colspan="2">нет данных</td></tr>`}</tbody></table></div>
+      <div style="flex:1;min-width:240px"><table><thead><tr><th>Источник</th><th class="num">раз</th></tr></thead><tbody>${src.map(x=>`<tr><td>${esc(x[0])}</td><td class="num">${x[1]}</td></tr>`).join("")||`<tr><td class="mut" colspan="2">нет данных</td></tr>`}</tbody></table></div></div>`;
+  }
+  if(A && B && A!==B){
+    const a = S.runs[A].cells, b = S.runs[B].cells;
+    const ch = Object.keys(b).filter(k=>a[k] && (a[k].men||"")!==(b[k].men||"") && b[k].men);
+    h += `<h3>Было / стало по вопросам: изменилось ${ch.length}</h3>`;
+    if(ch.length) h += `<table><thead><tr><th>№</th><th>Движок</th><th>Было</th><th>Стало</th></tr></thead><tbody>${ch.map(k=>`<tr><td>${esc(k.split("|")[0])}</td><td>${esc(k.split("|").slice(1).join("|"))}</td><td>${esc(a[k].men||"пусто")}</td><td class="${yes(b[k].men)?"yes":""}">${esc(b[k].men)}</td></tr>`).join("")}</tbody></table>`;
+  }
+  document.getElementById("metrics").innerHTML = h;
+}
+
+function renderAll(){ renderHead(); renderQuestions(); renderGrid(); renderMetrics(); }
+
+document.addEventListener("input", ev=>{
+  const t = ev.target;
+  if(t.id==="brand") S.brand = t.value;
+  else if(t.id==="domain") S.domain = t.value;
+  else if(t.id==="rundate") runData(S.run).date = t.value;
+  else if(t.id==="mode") runData(S.run).mode = t.value;
+  else if(t.dataset.q!==undefined) S.questions[+t.dataset.q].text = t.value;
+  else if(t.dataset.k){ const rd = runData(S.run); rd.cells[t.dataset.k] = rd.cells[t.dataset.k] || {}; rd.cells[t.dataset.k][t.dataset.f] = t.value; }
+  save();
+});
+document.addEventListener("change", ev=>{
+  const t = ev.target;
+  if(t.id==="run"){ S.run = t.value; runData(S.run); save(); renderAll(); return; }
+  if(t.id==="runA"||t.id==="runB"){ renderMetrics(); save(); return; }
+  if(t.dataset.qt!==undefined){ S.questions[+t.dataset.qt].type = t.value; save(); renderMetrics(); return; }
+  if(t.dataset.eng){ const e=t.dataset.eng; S.engines = t.checked ? ENGINES.filter(x=>S.engines.includes(x)||x===e) : S.engines.filter(x=>x!==e); save(); renderGrid(); return; }
+  if(t.dataset.k){ const rd = runData(S.run); rd.cells[t.dataset.k] = rd.cells[t.dataset.k] || {}; rd.cells[t.dataset.k][t.dataset.f] = t.value; save(); renderHead(); renderMetrics(); }
+  if(t.id==="file" && t.files[0]){ const fr = new FileReader(); fr.onload = ()=>importCSV(fr.result); fr.readAsText(t.files[0],"utf-8"); t.value=""; }
+});
+
+function parseCSV(text){
+  text = text.replace(/^﻿/,"");
+  const first = text.split(/\r?\n/)[0];
+  const d = (first.split(";").length >= first.split(",").length) ? ";" : ",";
+  const rows = []; let row = [], cur = "", q = false;
+  for(let i=0;i<text.length;i++){
+    const c = text[i];
+    if(q){ if(c==='"'){ if(text[i+1]==='"'){cur+='"';i++;} else q=false; } else cur+=c; }
+    else if(c==='"') q = true;
+    else if(c===d){ row.push(cur); cur=""; }
+    else if(c==="\n"){ row.push(cur.replace(/\r$/,"")); rows.push(row); row=[]; cur=""; }
+    else cur += c;
+  }
+  if(cur || row.length){ row.push(cur); rows.push(row); }
+  return rows.filter(r=>r.some(x=>x.trim()));
+}
+function importCSV(text){
+  const rows = parseCSV(text); const hdr = rows.shift() || [];
+  const ix = n => hdr.findIndex(h=>h.trim()===n);
+  if(ix("Прогон")<0 || ix("Движок")<0 || ix("Упомянут")<0){ alert("Не похоже на таблицу замера: нет колонок Прогон / Движок / Упомянут."); return; }
+  const get = (r,n) => { const i = ix(n); return i<0 ? "" : (r[i]||"").trim(); };
+  const qs = new Map(S.questions.filter(q=>q.text.trim()).map(q=>[String(q.n), q]));
+  const runs = {};
+  for(const r of rows){
+    const run = get(r,"Прогон"), n = get(r,"№"), e = get(r,"Движок");
+    if(!run || !n || !e) continue;
+    const text = get(r,"Вопрос");
+    if(text && !/^<вопрос/.test(text)) qs.set(n, {n:+n, text, type:get(r,"Тип вопроса")||"у меня проблема"});
+    runs[run] = runs[run] || {date:"",mode:"",cells:{}};
+    if(get(r,"Дата")) runs[run].date = get(r,"Дата");
+    if(get(r,"Режим")) runs[run].mode = get(r,"Режим");
+    runs[run].cells[n+"|"+e] = {men:get(r,"Упомянут"),cit:get(r,"Процитирован"),place:get(r,"Место"),who:get(r,"Кто вместо нас"),src:get(r,"Источники в ответе"),our:get(r,"Наша ссылка"),shot:get(r,"Скрин"),note:get(r,"Заметка")};
+    if(!S.engines.includes(e) && ENGINES.includes(e)) S.engines.push(e);
+  }
+  const list = Array.from(qs.values()).sort((a,b)=>a.n-b.n);
+  if(list.length) S.questions = list;
+  Object.assign(S.runs, runs);
+  const rk = Object.keys(runs); if(rk.length){ S.run = rk[0]; S.runA = Object.keys(S.runs)[0]; S.runB = rk[rk.length-1]; }
+  save(); renderAll();
+}
+function exportCSV(){
+  const q = v => { v = String(v==null?"":v); return /[;"\n]/.test(v) ? '"' + v.replace(/"/g,'""') + '"' : v; };
+  const lines = [COLS.join(";")];
+  for(const [run, rd] of Object.entries(S.runs)){
+    for(const [k,c] of Object.entries(rd.cells)){
+      const n = k.split("|")[0], e = k.split("|").slice(1).join("|");
+      const qq = S.questions.find(x=>String(x.n)===n) || {};
+      lines.push([run, rd.date, n, qq.text, qq.type, e, rd.mode, c.men, c.cit, c.place, c.who, c.src, c.our, c.shot, c.note].map(q).join(";"));
+    }
+  }
+  const blob = new Blob(["﻿" + lines.join("\r\n")], {type:"text/csv;charset=utf-8"});
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob);
+  a.download = "zamer-table-" + (S.domain||"site").replace(/[^\w.-]+/g,"_") + ".csv"; a.click();
+}
+function resetAll(){ if(confirm("Стереть все данные листа в этом браузере? Сначала скачайте CSV.")){ S = blank(); save(); renderAll(); } }
+
+renderAll();
+</script>
+</body>
+</html>

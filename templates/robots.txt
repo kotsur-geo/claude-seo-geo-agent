@@ -1,0 +1,69 @@
+# robots.txt: SEO/GEO агент, шаг Б5 «Правки»
+# Для сайта, где robots.txt ещё НЕТ. Если файл уже есть, этот шаблон не использовать (см. references/b5-fixes.md).
+# Замените <ВАШ-ДОМЕН> на свой домен в последней строке. Все строки с # в готовом файле удалить.
+# Положите файл в КОРЕНЬ сайта (рядом с index.html). Проверка: https://<ВАШ-ДОМЕН>/robots.txt
+
+User-agent: *
+Allow: /
+
+# OpenAI / ChatGPT
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+# Perplexity
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+# Google: Googlebot = обычный поиск, AI Overviews и AI Mode.
+# Google-Extended = обучение моделей и ответы вне поиска (приложение Gemini); на AI Overviews и AI Mode не влияет.
+User-agent: Googlebot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Google-GeminiNotebook
+Allow: /
+
+# Anthropic / Claude
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+# Microsoft: обычный поиск Bing и Copilot
+User-agent: Bingbot
+Allow: /
+
+# Common Crawl (на нём учатся многие модели)
+User-agent: CCBot
+Allow: /
+
+# Apple: обычный поиск и Apple Intelligence
+User-agent: Applebot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+# Прочие ИИ-агенты
+User-agent: Meta-ExternalAgent
+Allow: /
+
+User-agent: Amazonbot
+Allow: /
+
+Sitemap: https://<ВАШ-ДОМЕН>/sitemap.xml

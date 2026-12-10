@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GEO AI агент v2 · чек-лист шага «Фундамент»</title>
+<style>
+  :root{--bg:#0e0f13;--card:#16181f;--line:#272a33;--txt:#e9eaee;--mut:#9396a1;
+    --accent:#6b6ef0;--ok:#37c971}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--txt);
+    font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.55}
+  .wrap{max-width:760px;margin:0 auto;padding:40px 20px 80px}
+  h1{font-size:26px;margin:0 0 4px}
+  .sub{color:var(--mut);margin:0 0 24px;font-size:15px}
+  .bar{height:10px;background:var(--card);border-radius:99px;overflow:hidden;margin:0 0 6px;border:1px solid var(--line)}
+  .bar > i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),#9a8cff);transition:width .3s}
+  .count{color:var(--mut);font-size:13px;margin:0 0 28px}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:13px;
+    padding:16px 18px;margin:0 0 12px;display:flex;gap:14px;align-items:flex-start;transition:.2s}
+  .step:hover{border-color:#3a3e4c}
+  .step.done{opacity:.62}
+  .step.done .title{text-decoration:line-through}
+  .step input{appearance:none;min-width:24px;height:24px;margin:2px 0 0;border:2px solid #4a4e5c;
+    border-radius:7px;cursor:pointer;position:relative;background:transparent}
+  .step input:checked{background:var(--ok);border-color:var(--ok)}
+  .step input:checked::after{content:"";position:absolute;left:7px;top:3px;width:5px;height:10px;
+    border:solid #0e0f13;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+  .body{flex:1}
+  .title{font-weight:650;font-size:16px;margin:0 0 3px}
+  .how{color:var(--mut);font-size:14px;margin:0}
+  .how code{background:#0b0c10;border:1px solid var(--line);border-radius:5px;padding:1px 6px;font-size:13px;color:#c9cbe0}
+  .how a{color:#9aa0ff}
+  .tag{display:inline-block;font-size:11px;font-weight:700;color:var(--accent);
+    border:1px solid #34374a;border-radius:6px;padding:1px 7px;margin-right:8px;vertical-align:1px}
+  .note{background:#15181f;border-left:3px solid var(--accent);border-radius:8px;
+    padding:12px 16px;color:var(--mut);font-size:13.5px;margin:24px 0 0}
+  .reset{margin-top:20px;background:transparent;border:1px solid var(--line);color:var(--mut);
+    padding:8px 14px;border-radius:8px;cursor:pointer;font-size:13px}
+  .reset:hover{color:var(--txt)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>🛠️ GEO AI агент v2 · чек-лист шага «Фундамент»</h1>
+  <p class="sub">9 шагов, чтобы ваш Vercel-сайт стал видимым для нейросетей. Галочки сохраняются в браузере.</p>
+
+  <div class="bar"><i id="bar"></i></div>
+  <p class="count"><span id="done">0</span> из 9 готово</p>
+
+  <div id="list">
+
+    <label class="step">
+      <input type="checkbox">
+      <div class="body">
+        <p class="title"><span class="tag">1</span>robots.txt с AI-ботами</p>
+        <p class="how">Положили <code>robots.txt</code> в корень, заменили домен. Проверка: откройте <code>https://ваш-домен/robots.txt</code>: видны GPTBot, PerplexityBot и др.</p>
+      </div>
+    </label>
+
+    <label class="step">
+      <input type="checkbox">
+      <div class="body">
+        <p class="title"><span class="tag">2</span>sitemap.xml отдаёт 200</p>
+        <p class="how">Положили <code>sitemap.xml</code> в корень, вписали свои страницы. Проверка: <code>https://ваш-домен/sitemap.xml</code> открывается без ошибки.</p>
+      </div>
+    </label>
+
+    <label class="step">
+      <input type="checkbox">
+      <div class="body">
+        <p class="title"><span class="tag">3</span>schema (JSON-LD) валидна</p>
+        <p class="how">Вставили <code>schema-snippet.html</code> в <code>&lt;head&gt;</code>, заполнили данные. Проверка: <a href="https://validator.schema.org/" target="_blank">validator.schema.org</a>: 0 ошибок, видны Organization, Person, Service, FAQPage, WebSite.</p>
+      </div>
+    </label>
+
+    <label class="step">
+      <input type="checkbox">
+      <div class="body">
+        <p class="title"><span class="tag">5</span>Окно согласия на cookie</p>
+        <p class="how">Нужно, если на сайт заходят люди из ЕС. Вставили БЛОК 2 перед <code>&lt;/body&gt;</code> и добавили страницу <code>/privacy</code>. Проверка: в инкогнито видно окно, после «Принять» оно исчезает.</p>
+      </div>
+    </label>
+
+    <label class="step">
+      <input type="checkbox">
+      <div class="body">
+        <p class="title"><span class="tag">6</span>Google Search Console + sitemap + Request Indexing</p>
+        <p class="how"><a href="https://search.google.com/search-console" target="_blank">search.google.com/search-console</a>: подтвердили сайт, отправили sitemap, нажали Request Indexing для главной.</p>
+      </div>
+    </label>
+
+    <label class="step">
+      <input type="checkbox">
+      <div class="body">
+        <p class="title"><span class="tag">7</span>Bing Webmaster verify (важно для ChatGPT)</p>
+        <p class="how">ChatGPT-поиск работает на индексе Bing. <a href="https://www.bing.com/webmasters" target="_blank">bing.com/webmasters</a>: добавили сайт (можно импортом из GSC), отправили sitemap.</p>
+      </div>
+    </label>
+
+    <label class="step">
+      <input type="checkbox">
+      <div class="body">
+        <p class="title"><span class="tag">8</span>Microsoft Clarity (опционально)</p>
+        <p class="how">Бесплатные тепловые карты и записи сессий. <a href="https://clarity.microsoft.com" target="_blank">clarity.microsoft.com</a>: создали проект, вставили код. Можно пропустить.</p>
+      </div>
+    </label>
+
+    <label class="step">
+      <input type="checkbox">
+      <div class="body">
+        <p class="title"><span class="tag">9</span>Передеплой и финальная проверка</p>
+        <p class="how">Залили все файлы и нажали Deploy в Vercel. Проверка: robots, sitemap и schema открываются на живом домене.</p>
+      </div>
+    </label>
+
+  </div>
+
+  <button class="reset" onclick="ccReset()">Сбросить галочки</button>
+
+  <p class="note">⚠️ Честно: набор делает сайт <b>видимым</b> для ИИ. Реальные цитаты в ответах
+  нейросетей приходят от качественного контента и занимают 2-8 недель: ИИ переиндексирует
+  медленнее Google. Это нормально.</p>
+</div>
+
+<script>
+  var KEY='geoKitChecklist';
+  var boxes=[].slice.call(document.querySelectorAll('.step input'));
+  function render(){
+    var n=0;
+    boxes.forEach(function(b,i){
+      b.closest('.step').classList.toggle('done', b.checked);
+      if(b.checked) n++;
+    });
+    document.getElementById('done').textContent=n;
+    document.getElementById('bar').style.width=(n/9*100)+'%';
+  }
+  function save(){ localStorage.setItem(KEY, JSON.stringify(boxes.map(function(b){return b.checked}))); }
+  try{
+    var st=JSON.parse(localStorage.getItem(KEY)||'null');
+    if(st) boxes.forEach(function(b,i){ b.checked=!!st[i]; });
+  }catch(e){}
+  boxes.forEach(function(b){ b.addEventListener('change', function(){ save(); render(); }); });
+  window.ccReset=function(){ boxes.forEach(function(b){b.checked=false}); save(); render(); };
+  render();
+</script>
+</body>
+</html>

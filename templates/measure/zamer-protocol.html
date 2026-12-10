@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Порядок прогона замера</title>
+<style>
+  :root{--bg:#f7f7f5;--card:#fff;--ink:#1d1f24;--mut:#6a6f7a;--line:#dcdde1;--acc:#2f4858;--soft:#eef1f3}
+  @media (prefers-color-scheme: dark){:root{--bg:#15171b;--card:#1d2026;--ink:#e8e9ec;--mut:#9aa0ab;--line:#30343c;--acc:#8fb3c7;--soft:#252932}}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  main{max-width:820px;margin:0 auto;padding:28px 16px 64px}
+  h1{font-size:26px;margin:0 0 6px} h2{font-size:19px;margin:28px 0 10px}
+  .mut{color:var(--mut);font-size:14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:12px 0}
+  label{display:flex;gap:10px;align-items:flex-start;padding:6px 0;cursor:pointer}
+  input[type=checkbox]{margin-top:5px;width:18px;height:18px;flex:none}
+  table{border-collapse:collapse;width:100%;font-size:14px}
+  th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+  th{background:var(--soft)}
+  code{background:var(--soft);padding:1px 5px;border-radius:5px}
+  .warn{border-left:4px solid var(--acc);background:var(--soft);padding:10px 14px;border-radius:6px}
+  @media print{body{background:#fff;color:#000} .card{border:1px solid #bbb} .noprint{display:none}}
+</style>
+</head>
+<body>
+<main>
+  <h1>Порядок прогона замера</h1>
+  <p class="mut">Заготовка 2 из 3 GEO AI агента v2. Распечатайте или держите открытой рядом, пока задаёте вопросы. Одинаковый порядок «до» и «после» это то, что делает «было / стало» честным.</p>
+
+  <h2>Перед прогоном</h2>
+  <div class="card">
+    <label><input type="checkbox"> 10-15 контрольных вопросов записаны в таблицу замера. Живым языком, все типы: что это такое, у меня проблема, сравнение, «лучшие», локальные, о бренде.</label>
+    <label><input type="checkbox"> Замер «до» делаю <b>раньше любых правок на сайте</b>.</label>
+    <label><input type="checkbox"> Замер «после»: вопросы те же, слово в слово. Новые вопросы только новыми номерами.</label>
+    <label><input type="checkbox"> Создана папка для скринов: <code>zamer/do/</code> (или <code>zamer/posle/</code>).</label>
+    <label><input type="checkbox"> Записано, из какой страны делаю прогон (для локальных вопросов это важно).</label>
+  </div>
+
+  <h2>Движки</h2>
+  <div class="card">
+    <table>
+      <tr><th>Движок</th><th>Где</th><th>Как</th></tr>
+      <tr><td><b>ChatGPT</b></td><td>chatgpt.com</td><td>приватное окно, без входа. Нужен вход: «временный чат», память выключена</td></tr>
+      <tr><td><b>Perplexity</b></td><td>perplexity.ai</td><td>приватное окно, без входа</td></tr>
+      <tr><td><b>Google AI-обзор</b></td><td>google.com (обычный поиск)</td><td>приватное окно, без входа. Блок AI-обзора сверху. Нет блока: «нет ответа»; если в стране доступен режим ИИ (AI Mode), можно задать там и записать режим</td></tr>
+      <tr><td><b>Copilot</b></td><td>copilot.microsoft.com</td><td>приватное окно, без входа</td></tr>
+      <tr><td><b>Gemini</b></td><td>gemini.google.com</td><td>приватное окно, без входа. Без входа не пускает: вход, новый чат, персонализация и история выключены, режим записать</td></tr>
+    </table>
+  </div>
+
+  <h2>Каждый вопрос в каждом движке</h2>
+  <div class="card">
+    <label><input type="checkbox"> Новое приватное окно (или новый чат) на каждый движок. Не продолжаю старый разговор.</label>
+    <label><input type="checkbox"> Копирую текст вопроса из таблицы. Не перепечатываю по памяти.</label>
+    <label><input type="checkbox"> Не задаю уточнений и не жму «сгенерировать заново». Записываю первый ответ.</label>
+    <label><input type="checkbox"> Скрин всего ответа вместе с источниками. Имя: <code>Q03-perplexity.png</code> (номер вопроса, движок).</label>
+    <label><input type="checkbox"> Заполняю строку сразу, пока ответ перед глазами.</label>
+  </div>
+
+  <h2>Как заполнять строку</h2>
+  <div class="card">
+    <table>
+      <tr><th>Колонка</th><th>Правило</th></tr>
+      <tr><td>Упомянут</td><td><b>да</b>, если бренд или сайт назван в тексте ответа · <b>нет</b> · <b>нет ответа</b>, если движок не ответил или AI-обзор не показался</td></tr>
+      <tr><td>Процитирован</td><td><b>да</b>, если ссылка на ваш сайт стоит в источниках ответа</td></tr>
+      <tr><td>Место</td><td>если ответ списком: на каком месте вы; иначе пусто</td></tr>
+      <tr><td>Кто вместо нас</td><td>кого ИИ советует, через запятую. Одно и то же название пишите одинаково в каждой строке, иначе подсчёт разъедется</td></tr>
+      <tr><td>Источники в ответе</td><td>адреса сайтов из источников, через пробел. Это будущий список площадок для упоминаний</td></tr>
+      <tr><td>Заметка</td><td>ошибка ИИ о вас, устаревшие данные, рекламный блок</td></tr>
+    </table>
+    <p class="warn">Реклама в ChatGPT показывается отдельным блоком под ответом. Рекламу и спонсорские карточки не считаем ни упоминанием, ни цитатой.</p>
+  </div>
+
+  <h2>После прогона</h2>
+  <div class="card">
+    <label><input type="checkbox"> Весь прогон уложился в 1-2 дня, дата стоит в каждой строке.</label>
+    <label><input type="checkbox"> Нет пустых строк в колонке «Упомянут».</label>
+    <label><input type="checkbox"> Посчитаны доли упоминаний и цитат (лист замера, xlsx или скрипт).</label>
+    <label><input type="checkbox"> Выписаны лидеры «кто вместо нас» и источники-лидеры.</label>
+    <label><input type="checkbox"> Цифры записаны в файл проекта. Следующий повтор: через 2-4 недели, те же вопросы.</label>
+  </div>
+
+  <h2>Как читать результат</h2>
+  <div class="card">
+    <p>Один прогон это оценка, а не приговор: ответы ИИ плавают от раза к разу. Смотрим картину по всем вопросам и движкам, а не на один ответ.</p>
+    <p>На свежем сайте в замере «до» почти всегда ноль. Это нормально, это и есть точка отсчёта. Первые цитаты обычно появляются через 2-8 недель после того, как сайт открыт для ИИ. Если к замеру «после» цитат ещё нет, в «стало» пишем то, что уже изменилось фактически: сайт открыт ботам, страницы в индексе, появились показы, ИИ находит страницу по точному отрывку.</p>
+  </div>
+</main>
+</body>
+</html>

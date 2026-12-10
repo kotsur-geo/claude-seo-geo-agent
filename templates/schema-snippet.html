@@ -1,0 +1,133 @@
+<!--
+  ════════════════════════════════════════════════════════════════
+  schema-snippet.html: JSON-LD разметка (@graph) для ИИ
+  ════════════════════════════════════════════════════════════════
+  Что это: машинно-читаемая «визитка» вашего бренда. Из неё нейросети понимают,
+  КТО вы, ЧЕМ занимаетесь, СКОЛЬКО стоит и ЧТО вы отвечаете на частые вопросы.
+
+  Куда вставить: целиком скопируйте блок <script ...>...</script> ниже
+  и вставьте в <head> вашей главной страницы (index.html), перед </head>.
+
+  Что заменить: всё, что в УГЛОВЫХ СКОБКАХ <...>. Удалите лишние услуги/вопросы
+  или скопируйте блоки, если их больше.
+
+  Проверка: после деплоя вставьте URL сайта в https://validator.schema.org/ -
+  должно быть 0 ошибок и видны типы Organization, Person, Service, FAQPage, WebSite.
+
+  Валюта: замените priceCurrency на свою (UAH, EUR, USD, KZT...). Цены ставьте только те, что видны на сайте.
+  Нет основателя, логотипа или профилей: удалите эти блоки и строки целиком.
+-->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+
+    {
+      "@type": "Organization",
+      "@id": "https://<ВАШ-ДОМЕН>/#organization",
+      "name": "<НАЗВАНИЕ БРЕНДА>",
+      "url": "https://<ВАШ-ДОМЕН>/",
+      "logo": "https://<ВАШ-ДОМЕН>/logo.png",
+      "description": "<Одна-две фразы: чем занимаетесь и для кого>",
+      "email": "<your@email.com>",
+      "telephone": "<+код страны номер>",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "<улица, дом (если есть офис)>",
+        "addressLocality": "<город>",
+        "addressCountry": "<код страны: UA, DE, KZ...>"
+      },
+      "areaServed": "<Город, страна или регион (например: Германия, ЕС)>",
+      "sameAs": [
+        "<https://instagram.com/ваш_профиль>",
+        "<https://linkedin.com/in/ваш_профиль>",
+        "<https://t.me/ваш_канал>"
+      ]
+    },
+
+    {
+      "@type": "Person",
+      "@id": "https://<ВАШ-ДОМЕН>/#founder",
+      "name": "<Имя Фамилия основателя>",
+      "jobTitle": "<Должность, например: основатель, маркетолог>",
+      "worksFor": { "@id": "https://<ВАШ-ДОМЕН>/#organization" },
+      "url": "https://<ВАШ-ДОМЕН>/",
+      "sameAs": [
+        "<https://instagram.com/ваш_личный_профиль>",
+        "<https://linkedin.com/in/ваш_личный_профиль>"
+      ]
+    },
+
+    {
+      "@type": "Service",
+      "@id": "https://<ВАШ-ДОМЕН>/#service-1",
+      "name": "<Название услуги 1>",
+      "description": "<Что входит в услугу, для кого, какой результат>",
+      "provider": { "@id": "https://<ВАШ-ДОМЕН>/#organization" },
+      "areaServed": "<Регион>",
+      "offers": {
+        "@type": "Offer",
+        "price": "<цена числом, например 120>",
+        "priceCurrency": "<UAH | EUR | USD ...>",
+        "url": "https://<ВАШ-ДОМЕН>/"
+      }
+    },
+
+    {
+      "@type": "Service",
+      "@id": "https://<ВАШ-ДОМЕН>/#service-2",
+      "name": "<Название услуги 2>",
+      "description": "<Описание услуги 2>",
+      "provider": { "@id": "https://<ВАШ-ДОМЕН>/#organization" },
+      "areaServed": "<Регион>",
+      "offers": {
+        "@type": "Offer",
+        "price": "<цена>",
+        "priceCurrency": "<UAH | EUR | USD ...>",
+        "url": "https://<ВАШ-ДОМЕН>/"
+      }
+    },
+
+    {
+      "@type": "FAQPage",
+      "@id": "https://<ВАШ-ДОМЕН>/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "<Вопрос 1, который часто задают клиенты>",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "<Прямой ответ 40-60 слов. Конкретно и фактами, без воды. Так, чтобы ИИ мог вытащить кусок прямо в свой ответ.>"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "<Вопрос 2>",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "<Ответ 2 (40-60 слов)>"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "<Вопрос 3>",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "<Ответ 3 (40-60 слов)>"
+          }
+        }
+      ]
+    },
+
+    {
+      "@type": "WebSite",
+      "@id": "https://<ВАШ-ДОМЕН>/#website",
+      "url": "https://<ВАШ-ДОМЕН>/",
+      "name": "<НАЗВАНИЕ БРЕНДА>",
+      "publisher": { "@id": "https://<ВАШ-ДОМЕН>/#organization" },
+      "inLanguage": "<ru / uk / de>"
+    }
+
+  ]
+}
+</script>

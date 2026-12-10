@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  sitemap.xml: карта сайта для поисковиков и ИИ. Только для сайта, где карты ещё НЕТ.
+  ШАГ 1: замените <ВАШ-ДОМЕН> на свой домен.
+  ШАГ 2: впишите сегодняшнюю дату в <lastmod> (формат ГГГГ-ММ-ДД).
+  ШАГ 3: скопируйте блок <url>...</url> для каждой своей страницы.
+  ШАГ 4 (только если у вас несколько языков): оставьте строки hreflang и поправьте ссылки.
+         Если сайт на одном языке, удалите все строки <xhtml:link ...>.
+  Этот комментарий в готовом файле удалить.
+  Положите файл в КОРЕНЬ сайта. Проверка: https://<ВАШ-ДОМЕН>/sitemap.xml должен открыться.
+-->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+
+  <url>
+    <loc>https://<ВАШ-ДОМЕН>/</loc>
+    <lastmod>2026-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://<ВАШ-ДОМЕН>/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://<ВАШ-ДОМЕН>/uk/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://<ВАШ-ДОМЕН>/de/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://<ВАШ-ДОМЕН>/"/>
+  </url>
+
+  <url>
+    <loc>https://<ВАШ-ДОМЕН>/uslugi/</loc>
+    <lastmod>2026-01-01</lastmod>
+  </url>
+
+</urlset>
