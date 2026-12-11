@@ -19,17 +19,6 @@
   --paths работает и с --dir: проверка только выбранных страниц (большой сайт).
   Скептик: «исследования показывают», «по статистике», «эксперты считают» без внешней ссылки в том же
   абзаце: в статье БЛОК, на других страницах ВНИМАНИЕ.
-  --sales /путь1/,/путь2/ (шаг ПП, references/pp-sales-pages.md): продающие страницы. Абзац-ответ под H1
-  в коридоре; текст абзацами без простыни (больше 1500 слов без ответов FAQ = БЛОК); разметка услуги или товара;
-  есть действие (форма, кнопка, WhatsApp, Telegram, звонок, почта); кнопки-пустышки (ссылка без адреса
-  или на «#») = БЛОК; цены или «по запросу» нет = ВНИМАНИЕ; частых вопросов нет = ВНИМАНИЕ.
-  Повторы (текст после H1 без шапки, меню, подвала, сайдбара и форм): одно предложение от 6 слов дважды
-  на странице = БЛОК (ВНИМАНИЕ, если так было до правок по --before; не считаются строки списков и таблиц
-  между собой, подписи без точки, адрес, телефон и часы работы); один и тот же блок от 20 слов на другой
-  продающей странице: 2+ блока или 15%+ слов страницы = БЛОК, один блок = ВНИМАНИЕ, общие условия
-  (предоплата, отмена) до двух блоков = ВНИМАНИЕ; одинаковый ответ FAQ на 3+ продающих = БЛОК; текст на 40%+
-  совпадает с любой другой страницей сайта (папка целиком или files/pages.csv / карта сайта, --compare-max) = БЛОК.
-  Блоки, которые есть на трёх и больше страницах вне пачки (или на половине), считаются частью сайта и не сравниваются.
   --voice <SKILL.md скилла голоса> (после шага ПГ): фразы из его раздела «## Запреты» в зонах
   агента и в тексте статей = БЛОК, в старом тексте других страниц = ВНИМАНИЕ; в журнал «голос: <имя>».
 ВНИМАНИЕ = посмотреть и решить, записать решение в files/changes.md.
@@ -46,7 +35,6 @@ seo-geo-project.md, если он в текущей папке). project_status.
 """
 import os as _os, sys as _sys; _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__))); import _guard; _guard.check()  # целостность версии агента
 import argparse
-import csv
 import datetime as dt
 import hashlib
 import html
@@ -67,22 +55,7 @@ TITLE = {"goal": (40, 60), "hard": (25, 70)}
 DESC = {"goal": (120, 160), "hard": (70, 180)}
 HOME_P1 = {"goal": (40, 80), "hard": (20, 120)}
 HOME_MIN_WORDS = 300
-SALES_P1 = {"goal": (40, 80), "hard": (20, 120)}
-SALES_WORDS = {"goal": (150, 700), "hard": (60, 1500)}  # текст абзацами на продающей странице без ответов FAQ: без простыни
-SALES_TYPES = {"Service", "Product", "Offer", "AggregateOffer", "OfferCatalog", "Event", "Course", "TouristTrip", "ItemList"}
-# Действие на продающей странице: схема связи, мессенджер или запись (внешние домены только эти),
-# либо ссылка на свою страницу заявки, где слово стоит отдельным куском пути (/contact, /booking/, /zakaz.html).
-# 10.12.2026: «book» в facebook.com, «form» в /information/, «order» в border больше не считаются.
-ACTION_SCHEME = re.compile(r"^(tel:|mailto:|sms:|whatsapp:|viber:)", re.I)
-ACTION_HOSTS = {"wa.me", "api.whatsapp.com", "whatsapp.com", "t.me", "telegram.me", "m.me", "calendly.com", "cal.com"}
-ACTION_PATH = re.compile(r"(^|[/_-])(contacts?|kontakt[a-zа-я]*|booking|book|bron[a-z]*|order|zakaz[a-z]*|zayav[a-z]*|"
-                         r"forms?|reserv[a-z]*|anfrage|termin|enquir[a-z]*|inquir[a-z]*|request|quote|"
-                         r"contacto|contatti|contato|contatto|reserva[a-z]*|prenota[a-z]*|rendez-vous|rdv|devis|presupuesto|preventivo|orcamento|"
-                         r"afspraak|offerte|iletisim|randevu|rezerwacj[a-z]*|wycen[a-z]*|zapytanie|"
-                         r"контакт[а-я]*|заказ[а-я]*|заявк[а-я]*|бронь|запись)([/_.?#-]|$)", re.I)
 import lang_words as LW  # слова проверок на всех языках (3.6.0)
-PRICE = re.compile(r"(\d[\d\s.,]*\s?(\$|€|£|₴|₽|₺|zł|kč|usd|eur|uah|chf|czk|ron|lei|sek|nok|dkk|kr\b|tl\b|brl|r\$|mxn|idr|rp\.?|грн|руб|тыс|млн|k\b|jt\b)|"
-                   r"(\$|€|£|₴|₽|₺|chf|r\$|rp\.?|idr|usd|eur)\s?\d|" + LW.ON_REQUEST_ALT + ")", re.I)
 BLOCK_TAGS = {"p", "li", "td", "dd", "blockquote"}
 CHROME_TAGS = {"header", "nav", "footer", "aside", "form"}
 BTN_CLASS = re.compile(r"\b(btn|button|cta)\b", re.I)
@@ -139,7 +112,7 @@ class Page(HTMLParser):
         self.imgs_no_alt = 0
         self.body_imgs, self.body_imgs_no_alt, self.videos = 0, 0, []  # после H1, видимые
         self.contacts = []  # mailto: / tel: из ссылок
-        # 10.12.2026: блоки текста после H1 для проверки повторов (--sales); шапка, меню, подвал, сайдбар, формы не в счёт
+        # 10.12.2026: блоки текста после H1; шапка, меню, подвал, сайдбар, формы не в счёт
         self.blocks, self.block_tags, self._bstack, self._chrome = [], [], [], 0
         self.dead_buttons, self.forms = [], 0  # ссылки-кнопки без адреса (их id, классы, data-*); формы с отправкой
         self._in_form = 0
@@ -423,7 +396,7 @@ def markers_in(text):
     return [m for m in VOICE_MARKERS if re.search(r"(?<![\w-])" + re.escape(m) + r"(?![\w-])", t)]
 
 
-def check_page(path, raw, brands, is_home, is_article, mode, allow=(), voice=(), is_sales=False):
+def check_page(path, raw, brands, is_home, is_article, mode, allow=(), voice=()):
     B, W = [], []
     p = Page()
     try:
@@ -567,64 +540,6 @@ def check_page(path, raw, brands, is_home, is_article, mode, allow=(), voice=(),
             B.append("на главной нет разметки организации")
         if graphs and not find_key(graphs, "dateModified"):
             W.append("нет dateModified в разметке")
-
-    if is_sales:
-        if not p1:
-            B.append("продающая страница: нет абзаца-ответа под H1 (что, для кого, где, цена «от»)")
-        else:
-            corridor(words(p1), SALES_P1, "абзац-ответ продающей страницы", "слов", B, W)
-        # ответы частых вопросов не простыня: их ИИ и берёт в ответ, в длину не считаем
-        faq_ans = " ".join(norm(re.sub(r"<[^>]+>", " ", a or "")) for _, a in faq)
-        body = sum(words(x) for x in p.paras_after_h1 if not (norm(x) and norm(x) in faq_ans))
-        if body > SALES_WORDS["hard"][1]:
-            B.append(f"продающая страница: текста абзацами {body} слов без ответов частых вопросов, больше {SALES_WORDS['hard'][1]}: простыня. "
-                     "Факты в таблицу или список, лишнее в частые вопросы или в статью (references/pp-sales-pages.md, пункт 3)")
-        elif body > SALES_WORDS["goal"][1]:
-            W.append(f"продающая страница: текста абзацами {body} слов без ответов частых вопросов, цель до {SALES_WORDS['goal'][1]}")
-        elif body < SALES_WORDS["hard"][0]:
-            W.append(f"продающая страница: текста абзацами {body} слов: ответа на вопросы клиента почти нет")
-        if not graphs or not has_type(graphs, SALES_TYPES):
-            B.append("продающая страница: нет разметки услуги или товара (Service, Product, Offer; страница-список услуг: ItemList)")
-        soft = 0
-        if p.dead_buttons:
-            # 10.12.2026: смягчаем только кнопку, которую скрипт находит по её id, классу или data-атрибуту
-            # (любой обработчик click на странице, бургер или аналитика, кнопку не оживляет)
-            js = " ".join(re.findall(r"<script(?![^>]*ld\+json)[^>]*>(.*?)</script>", raw, re.S | re.I))
-            def wired(b):
-                pats = []
-                if b["id"]:
-                    pats += [r"#" + re.escape(b["id"]) + r"\b", r"getElementById\(\s*[\"']" + re.escape(b["id"]) + r"[\"']"]
-                pats += [r"\." + re.escape(c) + r"(?![\w-])" for c in b["cls"]]
-                for d in b["data"]:
-                    pats += [r"\[data-" + re.escape(d) + r"\b", r"dataset\." + re.escape(d.replace("-", "")) + r"\b"]
-                return any(re.search(x, js) for x in pats)
-            soft = sum(1 for b in p.dead_buttons if wired(b))
-            hard = len(p.dead_buttons) - soft
-            if soft:
-                W.append(f"продающая страница: кнопок с адресом «#»: {soft}, срабатывают только через скрипт. "
-                         "Человек нажмёт, а Google и ИИ ссылку на заявку не видят: лучше настоящий адрес прямо в HTML")
-            if hard:
-                B.append(f"продающая страница: кнопок-пустышек: {hard} (выглядят как кнопка, а адреса нет или «#», скрипт их не находит): "
-                         "дать настоящий адрес заявки или убрать вид кнопки")
-        own = urllib.parse.urlparse(p.canonical or "").netloc.lower().removeprefix("www.")
-        def is_action(h):
-            if ACTION_SCHEME.match(h):
-                return True
-            u = urllib.parse.urlparse(h)
-            host = u.netloc.lower().removeprefix("www.")
-            if host:
-                if host in ACTION_HOSTS:
-                    return True
-                if not own or host != own:
-                    return False  # чужой сайт: facebook.com/booking.com и т.п. не действие
-            return bool(u.path and ACTION_PATH.search(urllib.parse.unquote(u.path)))
-        # кнопка «#», которую скрипт оживляет (WhatsApp по нажатию), для человека действие есть: выше уже ВНИМАНИЕ
-        if not p.forms and not soft and not any(is_action(h) for h in p.links):
-            B.append("продающая страница: нет действия (формы, кнопки, WhatsApp, Telegram, звонка, почты, ссылки на заявку)")
-        if not PRICE.search(vis) and not (graphs and find_key(graphs, "price")):
-            W.append("продающая страница: не видно цены, «от» или «по запросу». Цена есть: показать; нет: так и написать")
-        if not faq:
-            W.append("продающая страница: нет частых вопросов с разметкой FAQPage")
 
     if is_article:
         first = re.split(r"(?<=[.!?])\s", p1, maxsplit=1)[0] if p1 else ""
@@ -902,74 +817,6 @@ def exists_in_dir(root, path):
     return os.path.isfile(f) or os.path.isfile(f + ".html") or os.path.isfile(os.path.join(f, "index.html"))
 
 
-# ---------- 10.12.2026: повторы на продающих страницах (--sales) ----------
-TERMS = LW.TERMS_RE
-
-
-# Контакты и часы работы (адрес, телефон, «Mo-Fr 8:00–18:00») повторяются на любой странице услуг: это не повтор факта
-NAP = re.compile(r"(\+?\d[\d\s()–-]{7,}\d|\b\d{1,2}[:.]\d{2}\s*[–—-]\s*\d{1,2}[:.]\d{2}|\b\d{4,5}\s+[A-ZА-ЯЁІЇЄ][\w-]+)")
-
-
-def nap_like(s):
-    return bool(NAP.search(s)) and len(norm_words(s)) <= 30
-
-
-def norm_words(s):
-    return re.findall(r"\w+", (s or "").lower().replace("ё", "е"))
-
-
-def gram_set(words_, n=5):
-    return {" ".join(words_[i:i + n]) for i in range(max(0, len(words_) - n + 1))}
-
-
-def contain(s1, s2):
-    """Доля меньшего набора шинглов, которая есть в большем."""
-    if not s1 or not s2:
-        return 0.0
-    small, big = (s1, s2) if len(s1) <= len(s2) else (s2, s1)
-    return len(small & big) / len(small)
-
-
-def page_blocks(raw):
-    """Блоки текста после H1 без шапки, меню, подвала, сайдбара и форм; ответы FAQ из разметки."""
-    p = Page()
-    try:
-        p.feed(raw)
-        p.close()
-    except Exception:
-        return [], [], []
-    faq = []
-    for blob in p.jsonld:
-        try:
-            walk_questions(json.loads(blob), faq)
-        except ValueError:
-            pass
-    return p.blocks, [norm(re.sub(r"<[^>]+>", " ", a or "")) for _, a in faq], p.block_tags
-
-
-def repeated_sentences(blocks, tags=()):
-    """Одно и то же предложение от 6 слов (или 80%+ его 5-словных шинглов) дважды на странице.
-    Повтор только между пунктами списков и ячейками таблиц не считается: это колонки сравнения
-    (одна и та же строка «что входит» в каждом пакете), а не повтор факта в тексте."""
-    sents = []
-    for k, b in enumerate(blocks):
-        tag = tags[k] if k < len(tags) else "p"
-        for s in re.split(r"(?<=[.!?…])\s+", b):
-            w = norm_words(s)
-            if len(w) >= 6 and not nap_like(s):
-                # подпись (должность врача, «что входит» строкой): до 12 слов без точки в конце
-                label = len(w) <= 12 and not re.search(r"[.!?…]\s*$", s.strip())
-                sents.append((" ".join(w), gram_set(w), s.strip(), tag in ("li", "td"), label))
-    found = {}
-    for i in range(len(sents)):
-        for j in range(i + 1, len(sents)):
-            if (sents[i][3] and sents[j][3]) or (sents[i][4] and sents[j][4]):
-                continue  # колонки сравнения или две одинаковые подписи: не повтор факта в тексте
-            if sents[i][0] == sents[j][0] or contain(sents[i][1], sents[j][1]) >= 0.8:
-                found.setdefault(sents[i][0], sents[i][2])
-    return found  # нормализованное -> как на странице
-
-
 def load_dir(root):
     pages = {}
     for d, dirs, files in os.walk(root):
@@ -1079,8 +926,6 @@ def main():
     ap.add_argument("--log", default="")
     ap.add_argument("--before", default="", help="папка копии сайта ДО правок (бэкап из Б1): ловит переписывание того, что было в норме")
     ap.add_argument("--allow", default="", help="через запятую: заглушки, которые пользователь ЯВНО велел оставить (решение записать в «Решения»)")
-    ap.add_argument("--compare-max", type=int, default=80, help="с --sales и --url: сколько других страниц сайта загрузить для поиска копий")
-    ap.add_argument("--sales", default="", help="через запятую: продающие страницы (шаг ПП): длина, кнопка, разметка услуги, цена")
     ap.add_argument("--voice", default="", help="SKILL.md скилла голоса (шаг ПГ): его «Запреты» в текстах = БЛОК")
     a = ap.parse_args()
     voice_name, voice = "", []
@@ -1092,7 +937,6 @@ def main():
 
     brands = [b.strip() for b in a.brand.split(",") if b.strip()]
     articles = {fix_path(x) for x in a.articles.split(",") if x.strip()}
-    sales = {npath(fix_path(x)) for x in a.sales.split(",") if x.strip()}
     log_path = a.log or ("files/gate-log.txt" if os.path.isfile("seo-geo-project.md") else "")
     blogs = [fix_path(x) for x in a.blog.split(",") if x.strip()]
     allow = [x.strip() for x in a.allow.split(",") if x.strip()]
@@ -1104,7 +948,6 @@ def main():
             print(f"Нет папки: {root}")
             return 2
         pages = load_dir(root)
-        all_dir_pages = dict(pages)
         if a.paths:
             want = {npath(fix_path(x)) for x in a.paths.split(",") if x.strip()} | {npath(b) for b in blogs}
             pages = {k: v for k, v in pages.items() if npath(k) in want}
@@ -1177,7 +1020,6 @@ def main():
     metas = {}
 
     total_b, total_w, lines = 0, 0, []
-    sales_data = {}  # путь -> (блоки текста, ответы FAQ), только продающие
     print(f"Гейт страниц · режим: {mode} · {target}" + (" · сравнение с копией до правок" if before else "")
           + (f" · голос: {voice_name}, запретов {len(voice)}" if voice_name else ""))
     for path in sorted(pages, key=lambda x: (x != "/", x)):
@@ -1186,18 +1028,7 @@ def main():
             B, W = [f"страница не открылась (не 200)"], []
             digest = "-"
         else:
-            B, W = check_page(path, raw, brands, path == "/", path in articles, mode, allow, voice, npath(path) in sales)
-            if npath(path) in sales:
-                blk, fans, btags = page_blocks(raw)
-                sales_data[path] = (blk, fans)
-                reps = repeated_sentences(blk, btags)
-                if reps:
-                    old_reps = repeated_sentences(*[page_blocks(before_raw[path])[i] for i in (0, 2)]) if path in before_raw else {}
-                    new_reps = [v for k, v in reps.items() if k not in old_reps]
-                    for v in list(reps.values())[:3] if not new_reps else new_reps[:3]:
-                        msg = (f"продающая страница: одно и то же предложение повторяется на странице: «{v[:90]}». "
-                               "Каждый факт один раз: оставь там, где он нужнее (абзац-ответ, факты или вопрос)")
-                        (B if new_reps else W).append(msg + ("" if new_reps else " (так было до правок)"))
+            B, W = check_page(path, raw, brands, path == "/", path in articles, mode, allow, voice)
             if "<!--gate:header-noindex-->" in raw:
                 B.append("заголовок ответа X-Robots-Tag: noindex на живом сайте")
             if LEGAL.search(path) and any("noindex" in x for x in B):
@@ -1242,7 +1073,7 @@ def main():
             print("   БЛОК      " + x)
         for x in W:
             print("   внимание  " + x)
-        lines.append(f"{path} sha:{digest} блок:{len(B)} внимание:{len(W)}" + (" [продающая]" if npath(path) in sales else ""))
+        lines.append(f"{path} sha:{digest} блок:{len(B)} внимание:{len(W)}")
     if a.dir or a.live:
         SB, SW = site_checks(robots, sitemap, mode)
     else:
@@ -1357,98 +1188,6 @@ def main():
         bb, bw = blog_checks(metas, articles, blogs, "" if a.dir else urllib.parse.urlparse(base).netloc)
         SB += bb
         SW += bw
-    if sales_data:
-        # сравнительный набор: все страницы папки или страницы услуг сайта (files/pages.csv, иначе карта сайта)
-        compare = {}
-        if a.dir:
-            compare = {k: v for k, v in all_dir_pages.items() if k not in sales_data}
-        else:
-            want = []
-            pcsv = os.path.join(os.path.dirname(os.path.abspath(log_path)) if log_path else "files", "pages.csv")
-            if os.path.isfile(pcsv):
-                with open(pcsv, encoding="utf-8-sig", newline="") as fh:
-                    want = [r.get("Адрес", "") for r in csv.DictReader(fh, delimiter=";")
-                            if r.get("Тип", "") in ("услуга", "служебная") and str(r.get("Код", "200")) == "200"]
-            elif sitemap:
-                want = [urllib.parse.urlparse(x).path for x in sitemap_locs(sitemap)]
-            want = [w_ for w_ in dict.fromkeys(fix_path(x) for x in want if x)
-                    if npath(w_) not in {npath(s_) for s_ in sales_data}][:a.compare_max]
-            for w_ in want:
-                if w_ in pages and pages[w_]:
-                    compare[w_] = pages[w_]
-                    continue
-                c_, _, body_ = fetch(base + w_)
-                if c_ == 200:
-                    compare[w_] = body_
-        comp_blocks = {k: page_blocks(v)[0] for k, v in compare.items()}
-        everyone = {**{k: v[0] for k, v in sales_data.items()}, **comp_blocks}
-        gsets = {k: [(b, gram_set(norm_words(b))) for b in v if len(norm_words(b)) >= 20 and not nap_like(b)] for k, v in everyone.items()}
-
-        def on_pages(gs, skip):
-            return [k for k, lst in gsets.items() if k != skip and any(contain(gs, g2) >= 0.85 for _, g2 in lst)]
-        # блок сайта (как подвал): есть на половине и больше ДРУГИХ страниц сайта (не из пачки), от 3 таких страниц.
-        # Совпадения только между страницами пачки шаблоном не считаются: это и есть повтор, который ищем.
-        template = set()
-        others = [k for k in gsets if k not in sales_data]
-        if len(others) >= 3:
-            for k, lst in gsets.items():
-                for b, gs in lst:
-                    hits = len([x for x in on_pages(gs, k) if x in others]) + (k in others)
-                    # кусок сайта (подвал, блок «как заказать», перекрёстный блок пакетов): на половине других страниц
-                    # или хотя бы на трёх страницах вне пачки. Совпадения только внутри пачки шаблоном не считаются
-                    if hits >= 3 or hits >= len(others) / 2:
-                        template.add(b)
-        # 2. одинаковые блоки на разных продающих страницах пачки
-        sales_keys = list(sales_data)
-        for k in sales_keys:
-            terms, other = [], []
-            for b, gs in gsets[k]:
-                if b in template:
-                    continue
-                if [x for x in on_pages(gs, k) if x in sales_data]:
-                    (terms if TERMS.search(b) else other).append(b)
-            # один общий блок (карточка врача, блок «как мы работаем») на странице услуг бывает нормой: ВНИМАНИЕ.
-            # Два и больше, или общий текст от 15% слов страницы: это уже копия, БЛОК
-            page_words = max(1, sum(len(norm_words(x)) for x in sales_data[k][0]))
-            shared_words = sum(len(norm_words(x)) for x in other)
-            if len(other) >= 2 or (other and shared_words / page_words >= 0.15) or len(terms) > 2:
-                for b in (other or terms)[:2]:
-                    SB.append(f"{k}: такой же блок текста есть на другой продающей странице пачки: «{b[:80]}». "
-                              "У каждой страницы свои факты; общие условия (предоплата, отмена) не больше двух блоков")
-            elif other:
-                SW.append(f"{k}: один блок текста такой же, как на другой продающей странице пачки: «{other[0][:70]}». "
-                          "Если это общий блок (врач, как мы работаем), можно; если факты услуги, переписать под эту страницу")
-            elif terms:
-                SW.append(f"{k}: общие условия теми же словами, что на других страницах пачки ({len(terms)}): «{terms[0][:60]}». Можно, если это правда общие условия")
-        # одинаковый ответ FAQ на 3 и больше продающих страницах
-        fsets = [(k, ans, gram_set(norm_words(ans))) for k, (_, fa) in sales_data.items() for ans in fa if len(norm_words(ans)) >= 6]
-        seen_f = set()
-        for k, ans, gs in fsets:
-            if ans in seen_f:
-                continue
-            same = sorted({k2 for k2, a2, g2 in fsets if contain(gs, g2) >= 0.85})
-            if len(same) >= 3:
-                seen_f.update(a2 for k2, a2, g2 in fsets if contain(gs, g2) >= 0.85)
-                SB.append(f"одинаковый ответ в частых вопросах на {len(same)} продающих страницах ({', '.join(same[:5])}): «{ans[:70]}». "
-                          "Ответ под услугу этой страницы, общее вынести на одну страницу (условия, FAQ)")
-        # 3. продающая страница почти копирует другую страницу сайта, в том числе вне пачки
-        full = {k: gram_set(norm_words(" ".join(b for b in v if b not in template))) for k, v in everyone.items()}
-        done_pairs = set()
-        for k in sales_keys:
-            for k2, g2 in full.items():
-                if k2 == k or (k2, k) in done_pairs or len(full[k]) < 30 or len(g2) < 30:
-                    continue
-                share = len(full[k] & g2) / max(1, len(full[k] | g2))
-                if share >= 0.4:
-                    done_pairs.add((k, k2))
-                    SB.append(f"{k}: текст почти совпадает со страницей {k2} ({round(share * 100)}%): это копия с заменой названия. "
-                              "Своя страница: свои факты, свой ответ, свои вопросы")
-        if compare:
-            SW.append(f"повторы проверены по {len(sales_data)} продающим и {len(compare)} другим страницам сайта"
-                      + (f"; общих блоков сайта (как подвал) не считали: {len(template)}" if template else ""))
-    # 10.12.2026: адрес из --sales, которого нет среди проверенных страниц (опечатка, не попал в --paths), не засчитываем молча
-    for miss in sorted(sales - {npath(x) for x in pages}):
-        SB.append(f"продающая страница {miss} из --sales не проверялась (нет в --paths или опечатка в адресе)")
     print("\nСайт целиком  [%s]" % ("БЛОК" if SB else ("внимание" if SW else "ок")))
     for x in SB:
         print("   БЛОК      " + x)
@@ -1460,8 +1199,7 @@ def main():
     ok = total_b == 0
     verdict = "ПРОЙДЕНО" if ok else "НЕ ПРОЙДЕНО"
     print(f"\nИТОГ: {verdict} · БЛОК {total_b} · внимание {total_w} · страниц {len(pages)}"
-          + (f" · статей {len(articles & set(pages))}" if articles else "")
-          + (f" · продающих {len(sales & {npath(x) for x in pages})}" if sales else ""))
+          + (f" · статей {len(articles & set(pages))}" if articles else ""))
     if not ok:
         print("Пока есть БЛОК: не показывать пробную версию, не выкладывать, шаг не закрывать. Чинить и запускать снова.")
     else:
@@ -1473,7 +1211,6 @@ def main():
         with open(log, "a", encoding="utf-8") as f:
             f.write(f"=== {dt.datetime.now():%Y-%m-%d %H:%M} · режим: {mode} · цель: {target} · итог: {verdict} · "
                     f"блок {total_b} · внимание {total_w} · страниц {len(pages)} · статей {len(articles & set(pages))}"
-                    + (f" · продающих {len(sales & {npath(x) for x in pages})}" if sales else "")
                     + (f" · разрешено пользователем: {', '.join(allow)}" if allow else "")
                     + (f" · голос: {voice_name}" if voice_name else "") + "\n")
             for l in lines:

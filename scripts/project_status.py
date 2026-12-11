@@ -26,9 +26,6 @@ project_status.py: сверка файла проекта seo-geo-project.md (н
     Б2 без описи; Б4 без главного запроса у страниц услуг и районов; Б6 без выложенного пилота;
     страница «выложена» без «ПРОЙДЕНО» живого сайта, где она проверена; две пачки в работе сразу;
     пачка больше 10 страниц (пилот больше 5). Печатает прогресс по страницам.
-  - продающие страницы (шаг ПП, references/pp-sales-pages.md), любой масштаб, если есть files/pages.csv:
-    страница пачки «ПП-…» «выложена» без «ПРОЙДЕНО» живого сайта, где она проверена с --sales (строка «[продающая]»);
-    две пачки в работе сразу; пачка больше 10 страниц. Печатает прогресс продающих страниц.
 
 Запуск:
     py project_status.py путь/к/seo-geo-project.md [--open]
@@ -427,8 +424,8 @@ def evidence_problems(step, base, proof, voice_done=False):
 WORK_TYPES = ("услуга", "город/район")
 
 
-def live_checked_paths(base, sales=False):
-    """Адреса, проверенные text_gate.py на живом сайте с итогом ПРОЙДЕНО (sales: только строки страниц с отметкой «[продающая]», шаг ПП)."""
+def live_checked_paths(base):
+    """Адреса, проверенные text_gate.py на живом сайте с итогом ПРОЙДЕНО."""
     out, cur = set(), False
     log = os.path.join(base, "files", "gate-log.txt")
     if not os.path.isfile(log):
@@ -436,7 +433,7 @@ def live_checked_paths(base, sales=False):
     for line in open(log, encoding="utf-8", errors="replace"):
         if line.startswith("==="):
             cur = "режим: живой" in line and "итог: ПРОЙДЕНО" in line
-        elif cur and line.strip() and (not sales or "[продающая]" in line):
+        elif cur and line.strip():
             out.add(norm_path(line.split()[0]))
     return out
 
@@ -448,40 +445,6 @@ def norm_path(x):
     if x.endswith(".html"):
         x = x[:-5]
     return x.rstrip("/") or "/"
-
-
-def is_pp(r):
-    return r.get("Пачка", "").strip().upper().startswith("ПП")
-
-
-def sales_pages(base):
-    """Шаг ПП: проверки и прогресс продающих страниц по files/pages.csv (пачки «ПП-1», «ПП-2», ...)."""
-    problems, info = [], []
-    f = os.path.join(base, "files", "pages.csv")
-    if not os.path.isfile(f):
-        return problems, info
-    with open(f, encoding="utf-8-sig", newline="") as fh:
-        pages = [r for r in csv.DictReader(fh, delimiter=";") if is_pp(r)]
-    if not pages:
-        return problems, info
-    checked = live_checked_paths(base, sales=True)
-    unchecked = [r["Адрес"] for r in pages if r.get("Статус") == "выложена" and norm_path(r["Адрес"]) not in checked]
-    if unchecked:
-        problems.append("продающие страницы «выложена» без «ПРОЙДЕНО» живого сайта с --sales в files/gate-log.txt: %s. "
-                        "Запусти text_gate.py --url ... --live --sales ... --paths ..." % ", ".join(unchecked[:8]))
-    open_b = sorted({r.get("Пачка", "").strip() for r in pages if r.get("Статус") in ("в работе", "на пробной")})
-    if len(open_b) > 1:
-        problems.append("продающие страницы: в работе сразу несколько пачек (%s), сначала доведи одну до «выложена»" % ", ".join(open_b))
-    sizes = {}
-    for r in pages:
-        sizes[r["Пачка"].strip()] = sizes.get(r["Пачка"].strip(), 0) + 1
-    for b, n in sizes.items():
-        if n > 10:
-            problems.append("пачка продающих страниц «%s»: %d страниц, предел 10" % (b, n))
-    cnt = lambda st: sum(1 for r in pages if r.get("Статус") == st)
-    info.append("Продающие страницы (ПП): %d · выложено %d · на пробной %d · в работе %d"
-                % (len(pages), cnt("выложена"), cnt("на пробной"), cnt("в работе")))
-    return problems, info
 
 
 def whole_site(base, rows_by_step):
@@ -595,8 +558,6 @@ def main(argv):
     if scale and not scale.group(1).strip().startswith("<") and "весь сайт" in scale.group(1).lower():
         ws_problems, ws_info = whole_site(base, {r["step"]: r for r in rows})
         problems.extend(ws_problems)
-    pp_problems, pp_info = sales_pages(base)
-    problems.extend(pp_problems)
     domain = re.search(r"Домен:\s*(\S+)", passport)
     track = re.search(r"Чей сайт:\s*(.+)", passport)
     journal = [l.strip("- ").strip() for l in section(text, "Журнал сессий").splitlines() if l.strip().startswith("-")]
@@ -621,8 +582,6 @@ def main(argv):
             print("ДАЛЬШЕ ПО СТРАНИЦАМ: следующая пачка (references/w-whole-site.md), параллельно с полным путём, если пользователь его выбрал")
         else:
             print("ДАЛЬШЕ ПО СТРАНИЦАМ: остальные страницы владелец доделывает по образцу пилота (references/w-whole-site.md, раздел 4)")
-    for line in pp_info:
-        print(line)
     print("Последняя сессия: %s" % (journal[-1] if journal else "журнал пуст"))
     print("Открытых вопросов: %d" % len(questions))
     # отчёт для человека собирается при каждой сверке: .md и .csv человеку не показываем

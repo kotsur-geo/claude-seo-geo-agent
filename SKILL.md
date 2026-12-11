@@ -2,7 +2,7 @@
 name: seo-geo-agent
 description: "SEO/GEO агент, быстрый старт: делает сайт видимым в Google и в ответах ИИ (ChatGPT, Google AI-режим, Perplexity, Gemini, Copilot) за один заход. Подключается к сайту (Vercel, Cloudflare, GitHub или папка на компьютере), ставит диагноз баллом 0-100, делает короткий замер «до», собирает семантику, пишет title, description и H1 для главной и основных страниц (сайт услуг на 10-100 страниц: вся техника, главная и пилот из 3-5 страниц), готовит robots.txt, sitemap.xml, разметку и тексты, выкладывает сначала на пробную ссылку и только после «да» на живой сайт, проводит через подключение Google Search Console и Bing, проверяет юридический минимум по стране. По просьбе повторяет замер через 4-8 недель. Помнит прогресс в файле проекта. Запускай, когда пользователь пишет: 'вот мой сайт, сделай SEO', 'сделай SEO и GEO', 'SEO/GEO агент', 'мой сайт не видят нейросети', 'хочу, чтобы ChatGPT советовал мой бизнес', 'продолжим SEO/GEO', 'на каком я шаге', 'повтори замер'. Also triggers in English: 'do SEO for my site', 'SEO and GEO for my website', 'AI SEO audit', 'my site is not visible in ChatGPT', 'get my business recommended by ChatGPT', 'continue SEO/GEO', 'which step am I on', 'repeat the measurement'."
 metadata:
-  version: 3.6.5-free
+  version: 3.6.6-free
   author: "Anna Kotsur · SEO & GEO (annakotsur.com)"
   license: "PolyForm Shield 1.0.0 с дополнительными разрешениями и условиями, см. LICENSE.md и ADDITIONAL-PERMISSIONS.md: работать с агентом на своих и клиентских сайтах можно, в том числе за деньги; продавать, раздавать, выкладывать агента или его переделки и выдавать за своего нельзя."
   audience: "Предприниматели и маркетологи без технических знаний. Свой сайт или сайт клиента."

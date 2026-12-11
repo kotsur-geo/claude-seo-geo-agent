@@ -1,5 +1,11 @@
 # Changelog · Изменения
 
+## 3.6.6-free · 2026-12-11
+
+Removed leftover code of paid-edition checks (sales pages, page batches) that the quick start never used. Nothing changes in steps 1-8; the sms/WhatsApp/Viber fix from 3.6.5 stays.
+
+Убран код проверок платной версии (продающие страницы, пачки страниц), который быстрый старт не использовал. В шагах 1-8 ничего не меняется, исправление кнопок sms/WhatsApp/Viber из 3.6.5 на месте.
+
 ## 3.6.5-free · 2026-12-11
 
 Contact buttons like `sms:+1…`, WhatsApp, Viber or Telegram links are no longer reported as broken internal links (they blocked step B5). Any link with its own scheme other than http/https is now treated as an action button, not a page of the site. Real broken internal links are still caught.
