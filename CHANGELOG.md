@@ -1,5 +1,11 @@
 # Changelog · Изменения
 
+## 3.6.5-free · 2026-12-11
+
+Contact buttons like `sms:+1…`, WhatsApp, Viber or Telegram links are no longer reported as broken internal links (they blocked step B5). Any link with its own scheme other than http/https is now treated as an action button, not a page of the site. Real broken internal links are still caught.
+
+Кнопки `sms:+1…`, WhatsApp, Viber, Telegram больше не считаются битыми внутренними ссылками (из-за этого не закрывался шаг Б5). Любая ссылка со своей схемой, кроме http/https, теперь кнопка-действие, а не страница сайта. Настоящие битые ссылки по-прежнему ловятся.
+
 ## 3.6.4-free · 2026-12-10
 
 License clarified with the author's [additional permissions and conditions](ADDITIONAL-PERMISSIONS.md): SEO and GEO services for your clients, including paid ones, are allowed; selling, giving away or publishing the agent or changed versions of it, renaming it or presenting it as your own are not. The author attribution in the license files stays. Installable as a Claude Code plugin: `/plugin marketplace add kotsur-geo/claude-seo-geo-agent`, then `/plugin install kotsur-seo-geo@kotsur-geo`.

@@ -878,7 +878,12 @@ def internal_targets(path, links, host=""):
     out = set()
     for href in links:
         h = href.split("#")[0].split("?")[0]
-        if not h or h.lower().startswith(("mailto:", "tel:", "javascript:", "data:")):
+        if not h:
+            continue
+        # 11.12.2026: любая схема, кроме http/https (sms:, whatsapp:, viber:, tg:, mailto:, tel:...),
+        # это кнопка-действие, а не страница сайта: не проверять как внутреннюю ссылку
+        sch = re.match(r"^([a-z][a-z0-9+.-]*):", h, re.I)
+        if sch and sch.group(1).lower() not in ("http", "https"):
             continue
         u = urllib.parse.urlparse(urllib.parse.urljoin("https://site.local" + path, h))
         if u.netloc not in ("site.local", host):
