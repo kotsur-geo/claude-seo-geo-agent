@@ -54,7 +54,7 @@ Continue SEO/GEO
 ```
 The agent talks to you in your language and builds its report (`REPORT.html`) in your language too. Its text checks know 11 languages: English, German, Polish, Spanish, French, Italian, Portuguese, Dutch, Turkish, Ukrainian, Russian. Its internal instructions are in Russian; you never need to read them. Progress is saved in `seo-geo-project.md` in your folder, so you can stop and come back any time.
 
-Update: `git pull` inside `.claude/skills/seo-geo-agent` (plugin: `/plugin marketplace update kotsur-geo`).
+Update: the agent checks for a new version itself at the start of a session and updates after your "yes". By hand: `git pull` inside `.claude/skills/seo-geo-agent` (plugin: `/plugin marketplace update kotsur-geo`).
 
 ## Safe by design
 
@@ -118,7 +118,7 @@ git clone https://github.com/kotsur-geo/claude-seo-geo-agent.git ~/.claude/skill
 ```
 Вот мой сайт: https://ваш-сайт.com. Сделай SEO и GEO.
 ```
-В следующий раз в той же папке: `Продолжим SEO/GEO`. Обновление: `git pull` в папке агента (плагин: `/plugin marketplace update kotsur-geo`).
+В следующий раз в той же папке: `Продолжим SEO/GEO`. Обновление: агент сам проверяет новую версию в начале работы и обновляется после вашего «да». Вручную: `git pull` в папке агента (плагин: `/plugin marketplace update kotsur-geo`).
 
 ## Дальше: PRO
 

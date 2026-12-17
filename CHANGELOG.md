@@ -1,5 +1,13 @@
 # Changelog · Изменения
 
+## 3.6.10-free · 2026-12-17
+
+- **Admin panel guides for 10 CMS:** WordPress (built-in, Yoast, Rank Math), Joomla, PrestaShop, Tilda, Wix, Webflow, Shopify, Horoshop, OpenCart, Magento. On a CMS site the agent tells you exactly which field to use for title, description, canonical, noindex, robots.txt, sitemap, languages, 301 redirects, schema, FAQ, verification code, favicon and llms.txt. Field missing, another version or a CMS not on the list: it asks for a screenshot and never guesses the path.
+- **It doesn't break pages that already bring traffic.** New code check `scripts/meta_rewrite.py` for title, description and H1 changes: a page with clicks or 50+ impressions in Search Console can't be rewritten without its real queries; words like "buy", "price", the city or query words from the old title can't silently disappear; one phrase copied word for word into all three fields is blocked (brand, place or model names are fine).
+- **The agent checks for a new version itself** once at the start of a session, tells you what's new and updates only after your "yes" (`scripts/update_check.py`, works for git and ZIP installs). Your project file stays in your site folder and is not touched. Copies on 3.6.6 and older: run `git pull` once.
+
+Справочники по админкам 10 CMS: агент говорит, в какое поле что вставить, а если поля нет, просит скриншот и путь не выдумывает. Новая проверка `meta_rewrite.py`: рабочие страницы (клики или от 50 показов в Search Console) не переписываются вслепую, коммерческие слова, город и слова запросов из старого title не теряются, одна фраза слово в слово в title, description и H1 не проходит (названия брендов и мест не в счёт). Агент сам проверяет, вышла ли новая версия, и обновляется только после «да». Версии 3.6.6 и старше: один раз `git pull`.
+
 ## 3.6.6-free · 2026-12-11
 
 Removed leftover code of paid-edition checks (sales pages, page batches) that the quick start never used. Nothing changes in steps 1-8; the sms/WhatsApp/Viber fix from 3.6.5 stays.

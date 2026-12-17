@@ -927,6 +927,11 @@ def main():
     ap.add_argument("--before", default="", help="папка копии сайта ДО правок (бэкап из Б1): ловит переписывание того, что было в норме")
     ap.add_argument("--allow", default="", help="через запятую: заглушки, которые пользователь ЯВНО велел оставить (решение записать в «Решения»)")
     ap.add_argument("--voice", default="", help="SKILL.md скилла голоса (шаг ПГ): его «Запреты» в текстах = БЛОК")
+    ap.add_argument("--page-map", default="", help="задание: files/page-map.md (по умолчанию из папки проекта)")
+    ap.add_argument("--gsc", default="", help="выгрузка Search Console: папка gsc_api.py или ZIP (по умолчанию свежая в files/)")
+    ap.add_argument("--no-gsc", default="", help="причина, почему данных Search Console нет (сайт новый, ресурса нет)")
+    ap.add_argument("--min-clicks", type=int, default=1, help="с какого числа кликов в Search Console страница рабочая (по умолчанию 1)")
+    ap.add_argument("--min-impr", type=int, default=50, help="или с какого числа показов за период выгрузки (по умолчанию 50)")
     a = ap.parse_args()
     voice_name, voice = "", []
     if a.voice:
@@ -1212,7 +1217,8 @@ def main():
             f.write(f"=== {dt.datetime.now():%Y-%m-%d %H:%M} · режим: {mode} · цель: {target} · итог: {verdict} · "
                     f"блок {total_b} · внимание {total_w} · страниц {len(pages)} · статей {len(articles & set(pages))}"
                     + (f" · разрешено пользователем: {', '.join(allow)}" if allow else "")
-                    + (f" · голос: {voice_name}" if voice_name else "") + "\n")
+                    + (f" · голос: {voice_name}" if voice_name else "")
+                    + (f" · без Search Console: {a.no_gsc}" if a.no_gsc else "") + "\n")
             for l in lines:
                 f.write("    " + l + "\n")
         print(f"Записано в журнал: {log}")

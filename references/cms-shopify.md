@@ -1,0 +1,48 @@
+# Shopify · где что лежит в админке
+
+Версии: Shopify (облако, одна версия у всех), темы Online Store 2.0 (Dawn и наследники) · Проверено по документации: 2026-12-15
+Как узнать: в коде страницы `cdn.shopify.com`, `Shopify.theme = {...}` (там же имя темы в `schema_name`), `myshopify`. Версии нет, есть тема: имя видно в `Shopify.theme`.
+Нет поля / другая версия / путь не совпал → попроси скриншот экрана, путь не придумывай.
+
+| Что | Где (путь в админке) | Ловушка | Источник |
+|---|---|---|---|
+| title, description главной | Online Store → Preferences → блок Social sharing image and SEO → title и meta description → Save | Пустой title: тема сама склеит имя магазина и название страницы | [help](https://help.shopify.com/en/manual/promoting-marketing/seo/adding-keywords) |
+| title, description товара | Products → товар → блок Search engine listing → значок Edit → Page title (до 70), Meta description (до 160), URL handle | Handle не менять часто: товар может выпасть из выдачи | [help](https://help.shopify.com/en/manual/products/add-update-products) |
+| title, description страницы | Online Store → Pages → страница → Search engine listing preview → Edit website SEO → Page title, Description | При смене URL handle галочка Create a URL redirect стоит по умолчанию: не снимать | [help](https://help.shopify.com/en/manual/online-store/add-edit-pages) |
+| title, description коллекции и статьи блога | Products → Collections → коллекция / Online Store → Blog posts → статья → Search engine listing | Документация говорит только, что поле есть у коллекций и статей; точный клик → скриншот | [help](https://help.shopify.com/en/manual/promoting-marketing/seo/adding-keywords) |
+| H1 | Поле Title товара / коллекции / страницы / статьи = H1 | H1 и SEO title разные поля: правишь одно, второе не меняется | [help](https://help.shopify.com/en/manual/promoting-marketing/seo/adding-keywords) |
+| Шаблон title | Нет поля в админке. Собирается в теме: `layout/theme.liquid` через объект `page_title` | Правка темы = код, только через Edit code | [dev](https://shopify.dev/docs/storefronts/themes/seo/metadata) |
+| canonical | Автоматически на всех страницах. В теме: `{{ canonical_url }}` в `theme.liquid`. Поля в админке нет | Market-версии получают свой canonical (на себя) | [help](https://help.shopify.com/en/manual/promoting-marketing/seo/seo-overview), [markets](https://help.shopify.com/en/manual/markets/seo) |
+| noindex товара | Products → товар → статус Unlisted: ставит noindex, nofollow и убирает из sitemap, страница открывается по прямой ссылке | Unlisted прячет товар и из коллекций, поиска магазина, рекомендаций | [help](https://help.shopify.com/en/manual/promoting-marketing/seo/hide-a-page-from-search-engines) |
+| noindex (seo.hidden) | Settings → Metafields and metaobjects → Products / Pages / Blog posts → Add definition: namespace and key `seo.hidden`, тип Integer, max 1. Потом в товаре / странице / статье блок Metafields → SEO Hidden = 1 → Save | Прячет из sitemap, поиска и поиска магазина, но товар остаётся в коллекциях и рекомендациях. «Namespace and key are already taken» = ключ занят приложением | [help](https://help.shopify.com/en/manual/promoting-marketing/seo/hide-a-page-from-search-engines) |
+| noindex кодом | Online Store → тема → … → Edit code → `layout/theme.liquid` → в `<head>`: `{% if handle contains 'handle' %}<meta name="robots" content="noindex">{% endif %}` | Не убирает из sitemap (документация не обещает) | [help](https://help.shopify.com/en/manual/promoting-marketing/seo/hide-a-page-from-search-engines) |
+| robots.txt | Создаётся автоматически. Править: Online Store → тема → … → Edit code → Add a new template → robots → Create template → `robots.txt.liquid` | Неподдерживаемая правка, поддержка не помогает. «Can result in loss of all traffic». Не заменять шаблон простым текстом. При загрузке темы файл не переносится | [help](https://help.shopify.com/en/manual/promoting-marketing/seo/editing-robots-txt) |
+| robots.txt по умолчанию | Disallow: /admin, /cart/, /checkout, /checkouts/, /account, /orders, /collections/*+* (фильтры), /collections/*sort_by* (сортировки) | Старый шаблон темы может ещё закрывать /search и /policies/: удалить шаблон, чтобы вернуть текущий дефолт | [help](https://help.shopify.com/en/manual/promoting-marketing/seo/editing-robots-txt) |
+| sitemap.xml | Автоматически, включать не надо: `домен/sitemap.xml`. Разбит на товары (с главным фото), коллекции, страницы, статьи | Магазин на пароле (private mode): Google не видит sitemap | [help](https://help.shopify.com/en/manual/promoting-marketing/seo/find-site-map) |
+| hreflang, мультиязычность | Языки: приложение Translate & Adapt (ставится само при добавлении языка). URL рынка: Markets → рынок → Market settings → Languages and domains → Manage domains → Use subfolders (Domain suffix) / separate domain / subdomain. hreflang ставится автоматически | Отключить авто-hreflang: Online Store → Preferences → Social sharing image and SEO → Automatic hreflang tags. Свои теги поверх авто = дубли и конфликт | [dev](https://shopify.dev/docs/storefronts/themes/seo/hreflang), [help](https://help.shopify.com/en/manual/international/managing-international-domains) |
+| 301-редиректы | Content → Menus → URL redirects → Create URL redirect (Redirect from / Redirect to). Пачкой: URL redirects → Import (CSV) | Работает только с битых адресов (404). Нельзя с /products, /collections, /apps, /cart и т.п. Лимит 100 000 (Plus 200 000 000) | [help](https://help.shopify.com/en/manual/online-store/menus-and-links/url-redirect) |
+| JSON-LD | Dawn сам выводит в `sections/main-product.liquid`: `{{ product \| structured_data }}` → Product (без вариантов) или ProductGroup. Для статей Article. Своё: Edit code → `theme.liquid` или секция | Другая тема может не выводить: проверять на живой странице. Приложение + тема = двойная разметка | [dev](https://shopify.dev/docs/api/liquid/filters/structured_data), [Dawn](https://github.com/Shopify/dawn/blob/main/sections/main-product.liquid) |
+| FAQ-блок | в документации не нашла → попросить скриншот (в редакторе темы Add section, искать секцию Collapsible content; не офиц.) | FAQPage штатно не генерируется (не нашла); вставлять JSON-LD кодом | [help](https://help.shopify.com/en/manual/online-store/themes/theme-structure/sections-and-blocks) |
+| Google Search Console | DNS или HTML-тег: Online Store → тема → Edit code → `layout/theme.liquid` → вставить meta-тег сразу под `<head>` → Save. Свойство URL prefix с `https://` | На каждый домен рынка отдельное свойство и свой sitemap | [help](https://help.shopify.com/en/manual/promoting-marketing/seo/find-site-map) |
+| Bing | в документации не нашла → тот же способ, meta-тег в `theme.liquid` (не офиц.) | | |
+| favicon | Online Store → Edit theme → Theme settings → Logo (или Favicon) → Favicon image → Select image → Done → Save. 32×32 | Название раздела зависит от версии темы | [help](https://help.shopify.com/en/manual/online-store/themes/customizing-themes/theme-editor/theme-settings) |
+| llms.txt | Есть штатно (с 29.05.2026): `/llms.txt`, `/llms-full.txt`, `/agents.md` отдают одно содержимое, генерирует Shopify. Своё: Edit code → в Templates создать `llms.txt.liquid` (только /llms.txt) или `agents.md.liquid` (все три) | Внутри шаблона доступны только объекты `request` и `agents`, `shop` и коллекции нет. Файл только на основном домене без префикса рынка. Своё = сам обновляешь | [dev](https://shopify.dev/docs/storefronts/themes/architecture/templates/llms-txt-liquid), [changelog](https://shopify.dev/changelog/posts/customize-llmstxt-llms-fulltxt-and-agentsmd) |
+
+## Ловушки
+- **/collections/x/products/y.** Тема строит такие ссылки фильтром `within`. Shopify сам пишет, что это «same content on separate URLs». canonical стоит автоматически, но ссылки лучше вести на `/products/handle`. Редиректом /collections/... не закрыть: системные пути редиректить нельзя.
+- **Редирект молчит, если страница жива.** Сначала удалить / скрыть старое, потом редирект. Скрытая коллекция снова видима → её редирект удаляется сам.
+- **robots.txt автоматический.** Не создавать `robots.txt.liquid` без нужды. Если создан давно: в нём могут сидеть устаревшие правила (/search, /policies/).
+- **Фильтры и сортировки** коллекций закрыты в robots по умолчанию: не открывать.
+- **Рынки.** Два домена на один язык = дубли. Лишние домены редиректить на основной. Подпапки рынка вида `/en-de` (у вторичных рынков только язык+страна, `/fr` нельзя). Смена основного домена меняет и адреса подпапок.
+- **Автоматический редирект по рынку** не трогает известных поисковых ботов.
+- **Пароль на магазине** (private mode): Google не видит sitemap, проверка Search Console может не пройти.
+- **Handle** меняется → без галочки Create a URL redirect старый адрес даёт 404.
+- **llms.txt уже есть у каждого магазина** (не 404): сначала открыть `домен/llms.txt` и посмотреть, что там, потом решать, нужен ли свой шаблон. Исключение: headless-витрины (Hydrogen и др.) могут отдавать 404 (по сообщениям сообщества, не офиц.), проверить `curl`.
+
+## Не подтверждено документацией
+- Точный клик для Search engine listing коллекции и статьи блога (только общая фраза, что поле есть).
+- Переводятся ли SEO title / description / handle в Translate & Adapt: в документации приложения не нашла.
+- Штатная секция FAQ и FAQPage: в документации Shopify не нашла.
+- Bing Webmaster: инструкции Shopify нет.
+- Что `canonical_url` отдаёт на `/collections/x/products/y` и на страницах пагинации: в справке объекта не описано.
+- Путь Markets: в справке «Markets → рынок»; в каком месте меню он у конкретного магазина (отдельный пункт или Settings) → скриншот.
